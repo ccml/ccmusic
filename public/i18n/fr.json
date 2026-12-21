@@ -254,7 +254,14 @@
     "navigation": "Navigation principale",
     "timbre": "Timbre",
     "synthe": "Synthé",
-    "sons": "Mes sons"
+    "sons": "Mes sons",
+    "solfege": "Solfège",
+    "analogique": "Analogique",
+    "modulaire": "Modulaire",
+    "ouvrir": "Ouvrir le menu",
+    "fermer": "Fermer le menu",
+    "replier": "Replier",
+    "deplier": "Déplier le menu"
   },
   "audio": {
     "plaque": "Écouter (plaqué)",

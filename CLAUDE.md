@@ -42,7 +42,9 @@ section n'a pas été reprise : en cas de doute, lire leur `CLAUDE.md` /
 - Le **moteur additif complet** de TimbreExplorer est repris dans le synthé
   (modulaire et analogique), sans étape `PeriodicWave`.
 - Le **playground** de MyPianoTool **n'est pas repris**.
-- **Menu** sur une seule ligne (logo, sections, clavier MIDI, langue). La section
+- **Menu en colonne à gauche** (logo, sections avec leurs pages, clavier MIDI, langue),
+  repliable aux icônes (`ccmusic.menu.replie`) ; sous 900 px, barre de 56 px en haut et menu
+  en tiroir. Maquettes : canevas « Menu CCMusic » (claude.ai). La section
   **Pratique** est une page **cachée** : ni au menu ni à l'accueil, `noindex`
   (`data: { cachee: true }` sur la route), joignable par son adresse (`/hour-tracker`) seulement.
 

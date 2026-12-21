@@ -186,6 +186,13 @@ menu.navigation,Navigation principale,Main navigation,Navigazione principale,,,
 menu.timbre,Timbre,Timbre,Timbro,,,
 menu.synthe,Synthé,Synth,Synth,,,
 menu.sons,Mes sons,My sounds,I miei suoni,,,
+menu.solfege,Solfège,Theory,Teoria,,,nouvelle
+menu.analogique,Analogique,Analog,Analogico,,,nouvelle
+menu.modulaire,Modulaire,Modular,Modulare,,,nouvelle
+menu.ouvrir,Ouvrir le menu,Open the menu,Apri il menu,,,nouvelle
+menu.fermer,Fermer le menu,Close the menu,Chiudi il menu,,,nouvelle
+menu.replier,Replier,Collapse,Comprimi,,,nouvelle
+menu.deplier,Déplier le menu,Expand the menu,Espandi il menu,,,nouvelle
 audio.plaque,Écouter (plaqué),Listen (block chord),Ascolta (accordo plaqué),,,
 audio.arpege,Écouter (arpège),Listen (arpeggio),Ascolta (arpeggio),,,
 audio.gamme,Écouter la gamme,Listen to the scale,Ascolta la scala,,,

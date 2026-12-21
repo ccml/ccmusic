@@ -254,7 +254,14 @@
     "navigation": "Main navigation",
     "timbre": "Timbre",
     "synthe": "Synth",
-    "sons": "My sounds"
+    "sons": "My sounds",
+    "solfege": "Theory",
+    "analogique": "Analog",
+    "modulaire": "Modular",
+    "ouvrir": "Open the menu",
+    "fermer": "Close the menu",
+    "replier": "Collapse",
+    "deplier": "Expand the menu"
   },
   "audio": {
     "plaque": "Listen (block chord)",

@@ -254,7 +254,14 @@
     "navigation": "Navigazione principale",
     "timbre": "Timbro",
     "synthe": "Synth",
-    "sons": "I miei suoni"
+    "sons": "I miei suoni",
+    "solfege": "Teoria",
+    "analogique": "Analogico",
+    "modulaire": "Modulare",
+    "ouvrir": "Apri il menu",
+    "fermer": "Chiudi il menu",
+    "replier": "Comprimi",
+    "deplier": "Espandi il menu"
   },
   "audio": {
     "plaque": "Ascolta (accordo plaqué)",

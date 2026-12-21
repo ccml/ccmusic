@@ -1,50 +1,127 @@
-.site-header {
-  border-bottom: 1px solid var(--line);
+/*
+ * Coque : menu en colonne à gauche (repliable aux icônes) ; sous 900 px, une barre en haut
+ * et le menu en tiroir par-dessus la page. Seuil repris dans app.ts (MOBILE).
+ */
+.coque {
+  --menu-w: 248px;
+  display: flex;
+  min-height: 100dvh;
+
+  &.replie {
+    --menu-w: 72px;
+  }
 }
 
-.barre {
+.contenu {
+  flex: 1;
+  min-width: 0;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// ---------- Colonne ----------
+
+.menu {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  flex: none;
+  width: var(--menu-w);
+  height: 100dvh;
+  padding: 24px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 20;
+}
+
+.menu-tete {
   display: flex;
   align-items: center;
-  gap: 12px clamp(20px, 3vw, 36px);
-  min-height: 64px;
-  flex-wrap: wrap;
+  min-height: 40px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 0 8px;
   color: var(--ink);
+  text-decoration: none;
 
   img {
     height: 30px;
     border-radius: 6px;
   }
 
-  span {
+  .libelle {
     font-size: 16px;
     font-weight: 600;
     letter-spacing: 0.01em;
   }
 }
 
-.tabs {
+.sections {
   display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 28px;
   flex: 1;
-  align-self: stretch;
-  gap: clamp(16px, 2.5vw, 28px);
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 
-.tab {
+.section {
   display: flex;
   align-items: center;
-  padding: 0;
+  gap: 12px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
   font-size: 15px;
   font-weight: 500;
   color: var(--ink2);
+  text-decoration: none;
   white-space: nowrap;
+
+  svg {
+    flex: none;
+  }
+
+  &:hover {
+    color: var(--ink);
+    background: var(--surface2);
+  }
+
+  &.active {
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--accentSoft);
+  }
+}
+
+.pages {
+  display: flex;
+  flex-direction: column;
+  margin: 2px 0 8px 29px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.page {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  font-size: 14px;
+  color: var(--ink2);
+  text-decoration: none;
 
   &:hover {
     color: var(--ink);
@@ -52,38 +129,188 @@
 
   &.active {
     font-weight: 600;
-    color: var(--ink);
-    box-shadow: inset 0 -2px 0 0 var(--accent);
+    color: var(--accentInk);
   }
 }
 
-.entete-droite {
-  display: inline-flex;
+.menu-pied {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 16px;
 }
 
-/* Écran étroit : les onglets passent sous le logo, sur toute la largeur. */
-@media (max-width: 900px) {
-  .barre {
-    padding-top: 12px;
-    column-gap: 12px;
-  }
-  .tabs {
-    order: 3;
-    flex-basis: 100%;
-    min-height: 44px;
-  }
-  .entete-droite {
-    margin-left: auto;
-    gap: 8px;
+.replier {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  margin-top: 2px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ink);
   }
 }
 
-/* Très étroit : le logo seul, sans le nom (il reste dans le titre de la page). */
-@media (max-width: 400px) {
-  .brand span {
+// Colonne repliée : les icônes seules (le nom de la section en infobulle).
+.replie .menu {
+  padding-left: 12px;
+  padding-right: 12px;
+
+  .libelle {
     display: none;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 0;
+    width: 100%;
+  }
+
+  .section {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+// ---------- Téléphone ----------
+
+.barre-mobile {
+  display: none;
+}
+
+.voile {
+  display: none;
+}
+
+.icone-bouton {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface2);
+  }
+
+  svg {
+    stroke-width: 1.8;
+  }
+}
+
+@media (max-width: 900px) {
+  .coque {
+    display: block;
+  }
+
+  .barre-mobile {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 56px;
+    padding: 0 8px 0 4px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+
+    .logo {
+      display: flex;
+
+      img {
+        border-radius: 6px;
+      }
+    }
+
+    .lieu {
+      margin-left: 6px;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lieu-section {
+      font-weight: 600;
+    }
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(300px, 86vw);
+    height: 100dvh;
+    padding: 6px 16px 20px;
+    box-shadow: 16px 0 40px rgba(0, 0, 0, 0.45);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+      transform 0.22s ease,
+      visibility 0s linear 0.22s;
+
+    &.ouvert {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.22s ease;
+    }
+  }
+
+  .menu-tete {
+    min-height: 50px;
+
+    .fermer {
+      margin-left: auto;
+      color: var(--ink2);
+    }
+  }
+
+  .sections {
+    margin-top: 14px;
+  }
+
+  .section {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .page {
+    height: 40px;
+    font-size: 15px;
+  }
+
+  .voile {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    padding: 0;
+    border: 0;
+    background: rgba(8, 7, 5, 0.62);
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu.ouvert {
+    transition: none;
   }
 }
