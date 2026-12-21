@@ -1,0 +1,32 @@
+<h1 class="visually-hidden-h1">{{ 'theorie.lecons.accords.titrePage1' | translate }}</h1>
+<div class="wrap lesson">
+
+    <section>
+        <h2>{{ 'theorie.lecons.accords.titre1' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.accords.texte1' | translate"></div>
+        <app-clavier [touches]="clavierPiano" size="chord" [showFn]="true" [tooltips]="true" [lit]="isInchord" audioId="accord-do" />
+        <div class="listen">
+            <app-ecouter [notes]="doMajeur" mode="plaque" audioId="accord-do">{{ 'audio.plaque' | translate }}</app-ecouter>
+            <app-ecouter [notes]="doMajeur" mode="arpege" audioId="accord-do">{{ 'audio.arpege' | translate }}</app-ecouter>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.accords.titre2' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.accords.texte2' | translate"></div>
+        <div class="listen">
+            <app-ecouter [notes]="doMajeur" mode="arpege">{{ 'audio.theorie.accordDoMajeur' | translate }}</app-ecouter>
+            <app-ecouter [notes]="doMineur" mode="arpege">{{ 'audio.theorie.accordDoMineur' | translate }}</app-ecouter>
+        </div>
+        <div class="card-s link-box">
+            <p>
+                {{ 'theorie.lecons.accords.lienAvant' | translate }}<a [routerLink]="['/theorie/accords']">{{ 'menu.accords' | translate }}</a>{{ 'theorie.lecons.accords.lienApres' | translate }}
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.accords.titre3' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.accords.texte3' | translate"></div>
+    </section>
+</div>

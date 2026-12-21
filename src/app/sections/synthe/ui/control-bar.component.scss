@@ -1,0 +1,241 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(16, 17, 22, 0.82);
+  border: 1px solid #2c2e36;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  font-size: 13px;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+  border-right: 1px solid #2c2e36;
+
+  &:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4a1d1d;
+
+  &.on {
+    background: #7dffb0;
+    box-shadow: 0 0 8px #7dffb0;
+  }
+}
+
+.label,
+.status {
+  color: #a9abb5;
+}
+
+.value {
+  min-width: 72px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+select {
+  font: inherit;
+  color: #e8e8ec;
+  background: #23252c;
+  border: 1px solid #3a3d47;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #ff8a3d;
+  }
+}
+
+.danger:hover {
+  border-color: #ff4d4d;
+  color: #ff8080;
+}
+
+button.active {
+  color: #111;
+  background: #ffb02e;
+  border-color: #ffb02e;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.save {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  input {
+    width: 10em;
+  }
+}
+
+.modified {
+  color: #ffb02e;
+  font-size: 11px;
+  font-style: italic;
+}
+
+.segmented {
+  display: flex;
+
+  button {
+    border-radius: 0;
+
+    &:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+
+    &:last-child {
+      border-radius: 0 6px 6px 0;
+      margin-left: -1px;
+    }
+  }
+}
+
+.tabs button {
+  font-weight: 600;
+  padding: 4px 14px;
+}
+
+.routing {
+  position: relative;
+
+  summary {
+    cursor: pointer;
+    color: #e8e8ec;
+    list-style: none;
+    padding: 4px 10px;
+    border: 1px solid #3a3d47;
+    border-radius: 6px;
+    background: #23252c;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: ' ▾';
+      color: #a9abb5;
+    }
+
+    &:hover {
+      border-color: #ff8a3d;
+    }
+  }
+
+  &[open] summary::after {
+    content: ' ▴';
+  }
+}
+
+.popover {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #16171c;
+  border: 1px solid #3a3d47;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hint {
+  margin: 0;
+  color: #a9abb5;
+  font-size: 12px;
+}
+
+.route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &.offline .name {
+    color: #6b6d76;
+    text-decoration: line-through;
+  }
+}
+
+/* Tablette : barre plus dense, cibles tactiles conservées (≥ 32 px). */
+@media (max-width: 1100px) {
+  .bar {
+    gap: 6px 10px;
+    padding: 6px 8px;
+  }
+
+  .group {
+    gap: 6px;
+    padding-right: 10px;
+  }
+
+  button,
+  select,
+  .routing summary {
+    min-height: 32px;
+    box-sizing: border-box;
+  }
+
+  .value {
+    min-width: 60px;
+  }
+}
+
+@media (pointer: coarse) {
+  button,
+  select,
+  .routing summary {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}
+
+/* Barre repliée : une seule ligne, l'instrument récupère la hauteur. */
+.bar.collapsed .extra {
+  display: none;
+}
+
+.toggle {
+  border-right: none;
+  padding-right: 0;
+
+  .collapsed & {
+    margin-left: auto;
+  }
+}
+
+.version {
+  margin-left: auto;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #7c7e88;
+}

@@ -1,0 +1,148 @@
+{
+  "instrument": "Button Accordion HN — FreePats (CC0), accordéon diatonique Hohner, son tenu (boucles)",
+  "source": "https://raw.githubusercontent.com/freepats/button-accordion-HN/d70d16456fd99305d1c24c612b205ab38846eb0f/",
+  "commit": "d70d16456fd99305d1c24c612b205ab38846eb0f",
+  "sfz": "PRESET Button Accordion HN tuned.sfz",
+  "formats": [
+    "flac"
+  ],
+  "relachement": 0.13,
+  "echantillons": [
+    {
+      "midi": 47.34,
+      "nom": "accordeon-047",
+      "boucle": {
+        "debut": 0.816735,
+        "fin": 1.420748
+      }
+    },
+    {
+      "midi": 50.38,
+      "nom": "accordeon-050",
+      "boucle": {
+        "debut": 1.128141,
+        "fin": 1.568118
+      }
+    },
+    {
+      "midi": 54.23,
+      "nom": "accordeon-054",
+      "boucle": {
+        "debut": 1.052449,
+        "fin": 1.799728
+      }
+    },
+    {
+      "midi": 55.3,
+      "nom": "accordeon-055",
+      "boucle": {
+        "debut": 1.508912,
+        "fin": 2.115442
+      }
+    },
+    {
+      "midi": 57.32,
+      "nom": "accordeon-057",
+      "boucle": {
+        "debut": 1.368844,
+        "fin": 1.69034
+      }
+    },
+    {
+      "midi": 59.19,
+      "nom": "accordeon-059",
+      "boucle": {
+        "debut": 1.72644,
+        "fin": 2.065374
+      }
+    },
+    {
+      "midi": 60.28,
+      "nom": "accordeon-060",
+      "boucle": {
+        "debut": 1.653651,
+        "fin": 1.954671
+      }
+    },
+    {
+      "midi": 62.26,
+      "nom": "accordeon-062",
+      "boucle": {
+        "debut": 1.65551,
+        "fin": 1.956122
+      }
+    },
+    {
+      "midi": 64.3,
+      "nom": "accordeon-064",
+      "boucle": {
+        "debut": 1.494512,
+        "fin": 1.899887
+      }
+    },
+    {
+      "midi": 66.26,
+      "nom": "accordeon-066",
+      "boucle": {
+        "debut": 1.927732,
+        "fin": 2.146122
+      }
+    },
+    {
+      "midi": 67.29,
+      "nom": "accordeon-067",
+      "boucle": {
+        "debut": 1.785329,
+        "fin": 2.20449
+      }
+    },
+    {
+      "midi": 69.2,
+      "nom": "accordeon-069",
+      "boucle": {
+        "debut": 1.933379,
+        "fin": 2.119138
+      }
+    },
+    {
+      "midi": 71.07,
+      "nom": "accordeon-071",
+      "boucle": {
+        "debut": 1.708231,
+        "fin": 1.865624
+      }
+    },
+    {
+      "midi": 72.26,
+      "nom": "accordeon-072",
+      "boucle": {
+        "debut": 2.311134,
+        "fin": 2.468866
+      }
+    },
+    {
+      "midi": 74.16,
+      "nom": "accordeon-074",
+      "boucle": {
+        "debut": 1.14712,
+        "fin": 1.34873
+      }
+    },
+    {
+      "midi": 76.22,
+      "nom": "accordeon-076",
+      "boucle": {
+        "debut": 1.964649,
+        "fin": 2.110975
+      }
+    },
+    {
+      "midi": 79.1,
+      "nom": "accordeon-079",
+      "boucle": {
+        "debut": 1.330113,
+        "fin": 1.441179
+      }
+    }
+  ]
+}

@@ -1,0 +1,904 @@
+/* Section « Partition » — mêmes jetons que le reste du site (voir src/styles.scss). */
+
+:host { display: block; padding-bottom: clamp(48px, 6vw, 80px); }
+
+.pt-head {
+  position: relative;
+  h1 {
+    font-size: clamp(34px, 4.4vw, 54px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: baseline;
+    justify-content: center;
+  }
+}
+
+.titre-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0 2px;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  cursor: pointer;
+  &:hover { border-bottom-color: var(--accent); }
+  .chevron { color: var(--ink2); }
+}
+
+/* Popover de tonalité, repris du Playground */
+.pop-fond { position: fixed; inset: 0; z-index: 30; }
+.pop {
+  position: relative;
+  z-index: 31;
+  max-width: 560px;
+  margin: 18px auto 0;
+  padding: 18px 20px 20px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7);
+  .eyebrow { margin-top: 14px; &:first-child { margin-top: 0; } }
+  .chips { margin-top: 8px; }
+  .chip.note, .chip.alt { min-width: 48px; text-align: center; }
+  .armure-aide { margin-top: 14px; font-size: 13px; }
+}
+
+/* ---------- Transport ---------- */
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  .tempo { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; }
+  .tempo input[type="range"] { flex: 1 1 120px; accent-color: var(--accent); }
+  .mains { display: flex; align-items: center; gap: 6px; }
+  .pg-lbl { margin-right: 4px; }
+}
+
+.chip.rond {
+  width: 38px;
+  padding: 9px 0;
+  text-align: center;
+  font-size: 15px;
+}
+.chip.petit { padding: 6px 11px; font-size: 12px; }
+
+/* ---------- Lecteur MIDI ---------- */
+.ouvrir-pan {
+  .midi-fichier, .midi-transport, .midi-pistes, .midi-vitesse, .midi-position {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+  .midi-fichier { font-size: 14px; }
+  .midi-titre { font-weight: 600; }
+  .midi-transport { margin-top: 14px; }
+  .midi-position { flex: 1 1 280px; flex-wrap: nowrap; }
+  .midi-position input[type="range"] { flex: 1 1 120px; min-width: 0; accent-color: var(--accent); }
+  .midi-pistes { margin-top: 12px; }
+  .midi-pistes .chip:disabled { opacity: .55; cursor: default; }
+  .pg-lbl { margin-right: 4px; }
+  app-clavier { display: block; margin-top: 16px; }
+  .midi-erreur, .midi-aide { margin: 10px 0 0; font-size: 13px; }
+  .midi-import {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .midi-rapport { margin-top: 12px; }
+}
+
+/* ---------- Carte partition ---------- */
+.partition-carte {
+  margin-top: 16px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.doc-row, .outils-row, .etat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-row {
+  .doc-titre { font-size: 17px; font-weight: 500; margin-right: 4px; }
+  .etat { font-size: 11px; color: var(--ink2); }
+  .etat.modifiee::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+.pousse { flex: 1 1 auto; }
+.sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+
+.outil {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 8px;
+  font-size: 16px;
+  color: var(--ink2);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .12s, color .12s, background .12s;
+  &:hover:not(:disabled) { border-color: #4a443a; color: var(--ink); }
+  &.on { border-color: var(--accent); background: var(--accentSoft); color: var(--ink); }
+  &:disabled { opacity: .35; cursor: default; }
+  &.figure svg { display: block; }
+}
+
+.etat-row {
+  font-size: 13px;
+  .aide { flex: 0 1 auto; }
+  .groupe {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    .mono { font-size: 11px; padding: 0 6px; color: var(--ink2); }
+  }
+  /* Sélecteur d'aimant : la division du temps sur laquelle une note posée vient tomber. */
+  .groupe.aimant .pg-lbl.petit {
+    margin: 0 4px 0 6px;
+    font-size: 11px;
+    color: var(--ink2);
+  }
+}
+
+app-pt-portee { padding: 18px 0 8px; }
+
+.message { padding: 0 20px 14px; font-size: 13px; }
+
+/* ---------- Clavier et panneau ---------- */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .duo { grid-template-columns: minmax(0, 1fr); }
+}
+
+.carte-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+/* Sélecteur d'instrument, à la place du réglage « Son ». */
+.instrument-row { align-items: center; }
+.instrument {
+  display: inline-flex;
+  /* Sept timbres depuis l'ajout des deux pianos : sans `wrap`, `overflow: hidden` rognerait les
+     derniers boutons, qui deviendraient invisibles et incliquables. */
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  button {
+    height: 32px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: var(--ink2);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    & + button { border-left: 1px solid var(--line); }
+    &:hover:not(.on) { color: var(--ink); }
+    &.on { background: var(--accentSoft); color: var(--ink); font-weight: 600; }
+  }
+  /* Les timbres de « Mes sons », à la suite des boutons. */
+  .mes-sons {
+    height: 32px;
+    max-width: 14em;
+    padding: 0 10px;
+    border: 0;
+    border-left: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink2);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    &.on { background: var(--accentSoft); color: var(--ink); font-weight: 600; }
+  }
+}
+.volumes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  font-size: 13px;
+  .volume {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink2);
+  }
+  input[type='range'] {
+    width: 90px;
+    accent-color: var(--accentInk);
+  }
+  .valeur {
+    min-width: 3.5em;
+    text-align: right;
+  }
+}
+.etat-son .voyant {
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--accentInk);
+  vertical-align: 1px;
+}
+
+.legende {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 12px;
+  font-size: 12px;
+  .pastille {
+    display: inline-block;
+    width: 9px; height: 9px;
+    margin-right: 7px;
+    border-radius: 2px;
+    background: var(--accent);
+    &.tenue { background: var(--accentSoft); border: 1px solid var(--accent); }
+    /* Légende du manche : des pastilles rondes, comme sur les cordes. */
+    &.rond { border-radius: 50%; width: 11px; height: 11px; vertical-align: -1px; }
+    &.tenue.rond { background: #cfd9ea; border: 0; }
+    &.autre { background: var(--surface); border: 1.5px solid var(--accentInk); }
+  }
+}
+
+.panneau {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  .note-tete {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    .gros { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; }
+    .mono { font-size: 13px; }
+  }
+  .accord li {
+    display: grid;
+    grid-template-columns: 24px 54px minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+    padding: 4px 0;
+    &.moi { color: var(--ink); font-weight: 600; }
+    .degre { color: var(--accentInk); font-size: 12px; }
+  }
+  .sur-manche {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    p { margin: 0; }
+    .montree { font-size: 15px; }
+    .autres { font-size: 14px; line-height: 1.55; }
+  }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; }
+  .vide { font-size: 14px; line-height: 1.6; }
+}
+
+/* ---------- Réglages ---------- */
+.reglages { margin-top: 34px; }
+
+.xml-actions { margin-top: 16px; }
+.etat-son { font-size: 12px; }
+.rapport { margin-top: 10px; font-size: 14px; }
+.rule-box .kv-list li { line-height: 1.6; }
+
+/* ---------- Scan d'une photo ---------- */
+/*
+ * La reconnaissance dure une à plusieurs minutes : la fenêtre ne montre pas un
+ * sablier mais l'étape en cours et une barre, pour qu'on sache que ça avance.
+ */
+.ouvrir-pan {
+  .rule-box + .rule-box,
+  .rule-box + .scan-apercu { margin-top: 14px; }
+  .rule-box.erreur { border-color: var(--accent); }
+}
+
+.scan-progres {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+
+  .barre {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      /* La progression d'oemer avance par paliers : la transition les lisse. */
+      transition: width .4s ease;
+    }
+  }
+}
+
+.mesures-suspectes { margin-top: 8px; }
+
+.scan-apercu {
+  margin-top: 14px;
+  summary { cursor: pointer; font-size: 13px; }
+  img {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+}
+
+/* Bande d'état : les mesures à relire après un scan, cliquables pour y aller. */
+.a-verifier {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink2);
+}
+
+/* ---------- Fenêtre d'édition d'une mesure ---------- */
+/*
+ * L'écriture a quitté la page : on clique une mesure, elle s'ouvre ici, gravée seule donc
+ * deux à trois fois plus grande — c'est ce qui rend la saisie tenable (un degré passe de 5 px
+ * à une quinzaine), au doigt comme à la souris.
+ */
+.editeur {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  .outils-row,
+  .etat-row {
+    padding: 10px 0;
+    border-bottom: none;
+  }
+
+  .outils-row {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Réglages d'écriture et aide : au-dessus de la mesure, à la suite des outils. */
+  .editeur-reglages {
+    margin-top: -8px;
+    padding-top: 0;
+  }
+}
+
+.editeur-corps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.editeur-portee {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nav-mesure {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  &:disabled { opacity: 0.35; cursor: default; }
+}
+
+.editeur-bande {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  opacity: 0.85;
+
+  .eyebrow { margin-bottom: 4px; }
+}
+
+@media (max-width: 700px) {
+  .nav-mesure { width: 38px; height: 38px; font-size: 19px; }
+  .editeur-corps { gap: 4px; }
+}
+
+/* Le panneau « Note sélectionnée » est masqué par la fenêtre : la note choisie s'y rappelle en un mot. */
+.editeur-reglages .note-vue {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--mono);
+}
+
+/* Pendant les cinq secondes où le reclic efface, l'aide le dit — le geste ne dépend pas d'une horloge invisible. */
+.editeur-reglages .aide-effacer { color: var(--accent); }
+
+/* La gomme s'annonce comme l'effacement fraîchement posé, mais dans sa propre couleur. */
+.editeur-reglages .aide-gomme { color: #d94f4f; }
+
+/* ---------- Fenêtre « Texte » ---------- */
+.texte-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  .onglets { gap: 6px; }
+  .nb-erreurs { color: #ff9b8a; }
+
+  .zone-texte {
+    width: 100%;
+    min-height: 46vh;
+    resize: vertical;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    white-space: pre;
+    overflow: auto;
+    tab-size: 2;
+    &:focus { outline: none; border-color: var(--accent); }
+  }
+
+  .erreurs {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    max-height: 22vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .erreur {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-left: 3px solid #e0654f;
+    padding: 4px 10px;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    &:hover { background: var(--surface2); }
+    .ligne { color: var(--ink2); font-size: 12px; margin-right: 8px; }
+  }
+  .ok { margin-top: 10px; font-size: 14px; }
+  .aide-texte { margin-top: 12px; font-size: 13px; line-height: 1.6; }
+  .avertissement { font-size: 14px; margin-bottom: 10px; }
+  .lien {
+    background: none; border: 0; padding: 0;
+    color: var(--accentInk); text-decoration: underline; cursor: pointer;
+  }
+}
+.modal-footer .chip[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* Onglet « Aide » de la fenêtre Texte */
+.texte-corps .onglet-aide {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 14px;
+  line-height: 1.6;
+
+  h3 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+  p { margin: 0 0 8px; }
+  .forme { color: var(--accentInk); }
+  .note { margin-top: 8px; font-size: 13px; }
+  .exemple {
+    margin: 8px 0 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow-x: auto;
+  }
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td.mono { color: var(--accentInk); white-space: nowrap; width: 1%; padding-right: 18px; }
+  }
+}
+.texte-corps .transport-apercu { align-items: center; gap: 12px; margin-bottom: 10px; }
+
+/* ---------- Entraînement au clavier MIDI ---------- */
+.entrainement {
+  font-size: 13px;
+  color: var(--ink);
+  strong { font-weight: 600; }
+  .fausse { color: #e5484d; font-weight: 600; }
+  &.faux strong { color: #e5484d; }
+  &.fini { color: var(--accent-ink, var(--accent)); font-weight: 500; }
+}
+
+/* ---------- Vue concentrée : pendant la lecture ----------
+ *
+ * Tant que ça joue, il n'y a que trois choses à voir : où on en est (Pause), la partition, et
+ * l'instrument qui la joue. Le reste de la page est masqué, la barre de transport se colle en haut
+ * et l'instrument en bas — la partition occupe tout l'espace entre les deux, et défile toute seule
+ * (« suivreMesure » sur la portée). Rien n'est démonté : tout revient tel quel à la pause.
+ */
+:host(.concentre) {
+  /* Place pour l'instrument fixé en bas : la fin de la partition ne doit pas passer dessous. */
+  padding-bottom: clamp(150px, 26vh, 260px);
+
+  .pt-head,
+  .reglages,
+  .doc-row,
+  .etat-row,
+  .message,
+  .panneau { display: none; }
+
+  /* Barre de transport : le bouton de lecture et le rappel du morceau, rien d'autre. */
+  .transport {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    margin-top: 0;
+    justify-content: center;
+    border-radius: 0 0 14px 14px;
+    border-top: 0;
+    padding: 12px 20px;
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .8);
+
+    > *:not(.play):not(.rappel):not(.plein) { display: none; }
+  }
+
+  /* Titre, auteur, tempo et mesure en cours : ce que l'en-tête masqué disait. */
+  .rappel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+    min-width: 0;
+    font-size: 13px;
+
+    /* Un titre long ne doit pas repousser le tempo et la mesure hors de la barre. */
+    .titre-vu {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: min(46vw, 420px);
+    }
+
+    /* En exercice, l'indication prime : le titre lui cède la place. */
+    &.exercice .titre-vu { max-width: min(26vw, 220px); }
+    .entrainement { min-width: 0; }
+  }
+
+  app-pt-portee { padding-top: 10px; }
+
+  /* L'instrument suit l'œil : fixé au bas de la fenêtre, sans son en-tête ni sa légende. */
+  .duo { display: block; margin-top: 0; }
+  .instrument-carte {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    padding: 10px clamp(12px, 4vw, 24px) calc(10px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -16px 34px -20px rgba(0, 0, 0, .9);
+
+    .carte-tete,
+    .legende { display: none; }
+  }
+}
+
+/* ---------- Plein écran ----------
+ *
+ * L'hôte devient l'élément plein écran : il faut lui donner le fond de la page (celui du plein
+ * écran est noir par défaut) et le défilement, que le `<body>` assurait jusque-là.
+ */
+:host(.plein-ecran) {
+  background: var(--bg);
+  overflow-y: auto;
+  padding-left: clamp(8px, 2vw, 24px);
+  padding-right: clamp(8px, 2vw, 24px);
+}
+
+/* Plus de barre d'URL ni d'en-tête de site : l'instrument fixé en bas demande moins de réserve. */
+:host(.plein-ecran.concentre) { padding-bottom: clamp(140px, 24vh, 240px); }
+
+/* Popover du titre : réglage des clés, une ligne par main. */
+.pop .cle-main {
+    min-width: 92px;
+    font-size: .82rem;
+}
+
+/* Lien d'action dans une ligne d'aide (retirer un changement). */
+.pop .lien {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* Barres de reprise de la mesure courante, dans la rangée d'état. */
+.etat-row .reprises {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.etat-row .reprises .fois {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: .8rem;
+}
+
+.etat-row .reprises .champ-fois {
+    width: 48px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 2px 4px;
+    font: inherit;
+}
+
+/* ---------- Barre de document : Ouvrir · Enregistrer · Partager ---------- */
+/*
+ * Le bouton « Enregistrer » est scindé : la moitié gauche enregistre ici sans rien ouvrir, la
+ * flèche montre les destinations. À jour, la gauche s'éteint — mais la flèche reste ouvrable,
+ * sinon on ne pourrait plus enregistrer en fichier une partition qu'on vient de sauver.
+ */
+.scinde {
+  display: inline-flex;
+  align-items: stretch;
+
+  .chip { border-radius: 0; }
+  .chip.gauche { border-radius: 999px 0 0 999px; padding-right: 13px; }
+  .chip.droite {
+    border-radius: 0 999px 999px 0;
+    padding: 0 12px;
+    border-left-color: rgb(255 255 255 / 28%);
+  }
+  .chip.gauche:disabled {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink2);
+    cursor: default;
+  }
+}
+
+/* Ce qu'un import — fichier, MIDI ou photo — n'a pas pu reprendre. */
+.rapport-import {
+  font-size: 13px;
+
+  summary { cursor: pointer; }
+  .rapport { margin: 8px 0 0; }
+  .chip { margin-top: 8px; }
+}
+
+/* ---------- Fenêtre « Ouvrir » : un rail de provenances, un panneau ---------- */
+.ouvrir-corps {
+  display: flex;
+  gap: 0;
+  padding: 0;
+}
+
+.ouvrir-rail {
+  flex: 0 0 216px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 16px 12px;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+
+  .rail-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink2);
+    font: 500 14px/1.3 var(--font);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover { color: var(--ink); background: var(--surface); }
+    &.on {
+      color: var(--ink);
+      background: var(--surface2);
+      border-color: #3d382d;
+    }
+  }
+  .rail-sep { height: 1px; margin: 8px 6px; background: var(--line); }
+}
+
+.ouvrir-pan {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 18px 22px 20px;
+
+  > .muted:first-child { margin-bottom: 14px; }
+}
+
+/* Les exemples du site : ils étaient en bas de page, dans les réglages. */
+.ouvrir-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  .ouvrir-ligne {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover { border-color: #4a443a; background: var(--surface2); }
+  }
+}
+
+.ligne-titre { font: 500 15px/1.3 var(--font); color: var(--ink); }
+
+/* Le fichier ou la photo choisi(e) : un cadre en pointillés, qui dit ce qu'on attend. */
+.depot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  border: 1px dashed #4a443a;
+  border-radius: 12px;
+
+  .depot-texte { flex: 1 1 220px; min-width: 0; }
+}
+
+.ouvrir-pan .ecoute, .ouvrir-pan .conversion { margin-top: 14px; }
+
+.ecoute-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ouvrir-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Fenêtre d'enregistrement ---------- */
+/*
+ * Un seul nom en haut : il sert de titre dans « Mes partitions » et de nom de fichier. En
+ * dessous, les destinations. « Exporter » n'existe plus — exporter, c'est enregistrer dans un
+ * format précis.
+ */
+.enr-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.enr-nom {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  .enr-champ {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #4a443a;
+    border-radius: 11px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 500 17px/1.3 var(--font);
+
+    &:focus-visible { outline: 2px solid var(--accentInk); outline-offset: 1px; }
+  }
+  .aide { margin: 0; font-size: 12px; }
+}
+
+.enr-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+
+  .aide { margin: 0; font-size: 12px; }
+}
+
+.enr-groupe .formats { gap: 8px; }
+
+.format {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 54px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover { border-color: #4a443a; background: var(--surface2); }
+
+  .format-nom { font: 500 14px/1.2 var(--font); color: var(--ink); }
+}

@@ -1,0 +1,30 @@
+<div class="keys">
+  @for (t of touches(); track $index) {
+    <div class="key"
+         [class.black]="isBlack(t)"
+         [class.on]="lit()(t, $index)"
+         [class.playable]="playable()"
+         [class.sounding]="isSounding(t, $index)"
+         (pointerdown)="play(t, $index, $event)"
+         [ngbTooltip]="tooltips() ? tip : null"
+         container="body">
+      @if (hasLabel(t)) {
+        <!-- Notation internationale dans toutes les langues, voulue : l'utilisateur s'y habitue. -->
+        <div class="name">{{ t.note.noteNonAlteree }}<sup>{{ alt(t) }}</sup></div>
+        @if (showFr()) {
+          <div class="fr">{{ (t.note.noteNonAlteree) | noteName: 'solfege' }}<sup>{{ alt(t) }}</sup></div>
+        }
+        @if (showFnLabel()) {
+          <div class="fr">{{ ('solfege.fonctionNote.' + t.note.fonctionNote) | translate }}</div>
+        }
+      }
+      @if (showFn()) {
+        <div class="fn">{{ fnOverride()(t.note.fonctionNote) }}</div>
+      }
+      <ng-template #tip>
+        <div>{{ t.note.noteNonAlteree }}<sup>{{ alt(t) }}</sup></div>
+        <div>{{ ('solfege.fonctionNote.' + fnOverride()(t.note.fonctionNote)) | translate }}</div>
+      </ng-template>
+    </div>
+  }
+</div>

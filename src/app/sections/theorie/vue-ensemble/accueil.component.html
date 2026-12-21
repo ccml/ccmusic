@@ -1,0 +1,72 @@
+<div class="wrap hero">
+    <div class="eyebrow wide liens-theorie">
+        @for (lien of liens; track lien.path; let dernier = $last) {
+            <a [routerLink]="lien.path">{{ lien.cle | translate }}</a>
+            @if (!dernier) {
+                <span aria-hidden="true"> · </span>
+            }
+        }
+    </div>
+    <h1>{{ 'theorie.accueil.titre' | translate }}</h1>
+    <p class="lead-text">
+        {{ 'theorie.accueil.intro' | translate }}
+    </p>
+</div>
+
+<div class="wrap home-keys">
+    <app-clavier [touches]="clavierPiano" size="home" labels="white" [showFr]="true" />
+</div>
+
+<nav class="wrap entries" [attr.aria-label]="'theorie.accueil.pagesAria' | translate">
+    @for (entry of entries; track entry.path) {
+        <a class="entry" [routerLink]="[entry.path]">
+            <div>
+                <h2>{{ entry.titleKey | translate }}</h2>
+                <p>{{ entry.body | translate }}</p>
+            </div>
+            <span class="open">{{ 'theorie.accueil.ouvrir' | translate }}</span>
+        </a>
+    }
+</nav>
+
+<div class="wrap extras">
+    <div>
+        <div class="eyebrow">{{ 'menu.learn' | translate }}</div>
+        <p class="txt">
+            {{ 'theorie.accueil.sites' | translate }}
+        </p>
+        <div class="partners">
+            <a href="https://www.mypianopop.com/" target="_blank" rel="nofollow">
+                <img src="assets/images/mypianopop.webp" [alt]="'theorie.accueil.leSite' | translate: { name: 'MyPianoPop' }" />
+            </a>
+            <a href="https://www.jejouedelamusique.net/" target="_blank" rel="nofollow">
+                <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/themes/2666447/settings_images/s7peXOFQQqJZjRC0aoGP_JJDLM-logo-final-coul-2-ligne.png" [alt]="'theorie.accueil.leSite' | translate: { name: 'Je joue de la musique' }" />
+            </a>
+            <a href="https://deschansonsauboutdesdoigts.com" target="_blank" rel="nofollow">
+                <img src="https://d1yei2z3i6k35z.cloudfront.net/807826/635faa5a13b98_Lololologogogo.png" [alt]="'theorie.accueil.leSite' | translate: { name: 'Des chansons au bout des doigts' }" />
+            </a>
+        </div>
+        <p class="txt">
+            {{ 'theorie.accueil.cours' | translate }}
+        </p>
+    </div>
+    <div>
+        <div class="eyebrow">{{ 'theorie.accueil.horsLigne' | translate }}</div>
+        <p class="txt">
+            {{ 'theorie.accueil.horsLigneTexte' | translate }}
+        </p>
+        <p class="txt">
+            {{ 'theorie.accueil.installer' | translate }}
+        </p>
+        <img class="install" src="assets/images/installapp.png" alt="" />
+    </div>
+</div>
+
+<footer class="wrap site-footer">
+    <div class="author">
+        <span>{{ 'theorie.accueil.auteur' | translate: { name: 'Claude Catonio' } }}</span>
+        <a href="https://www.linkedin.com/in/claude-catonio-292b6848/" target="_blank" rel="nofollow">
+            <img src="assets/images/icon-linkedin.png" [alt]="'theorie.accueil.linkedin' | translate: { name: 'Claude Catonio' }" />
+        </a>
+    </div>
+</footer>

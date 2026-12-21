@@ -1,0 +1,83 @@
+<section aria-labelledby="tour-title">
+  <div class="top">
+    <h2 id="tour-title" #heading tabindex="-1">
+      {{ index() + 1 }}. {{ lesson().title | translate }}
+    </h2>
+    <ol [attr.aria-label]="'timbre.parcours.etapes' | translate">
+      @for (step of tour.lessons; track step.id) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-current]="$index === index() ? 'step' : null"
+            [attr.aria-label]="
+              'timbre.parcours.etape' | translate: { n: $index + 1, title: step.title | translate }
+            "
+            [title]="step.title | translate"
+            (click)="tour.goTo($index)"
+          >
+            {{ $index + 1 }}
+          </button>
+        </li>
+      }
+    </ol>
+    <button type="button" [title]="'timbre.ui.quitterAide' | translate" (click)="tour.quit()">
+      {{ 'timbre.ui.quitter' | translate }}
+    </button>
+  </div>
+
+  <div class="texts">
+    <div>
+      <p><app-rich-text [source]="lesson().intro | translate" /></p>
+      <p class="task">{{ lesson().task | translate }}</p>
+    </div>
+    <div class="why">
+      <p class="sizer" aria-hidden="true">{{ plainExplanation() }}</p>
+      <p role="status">
+        @if (tour.done()) {
+          <app-rich-text [source]="lesson().explanation | translate" />
+        } @else {
+          <span class="pending">{{ 'timbre.parcours.attente' | translate }}</span>
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="actions">
+    @if (lesson().edit === 'bars') {
+      <button
+        type="button"
+        class="main"
+        [attr.aria-pressed]="tour.playing() === HELD"
+        (click)="tour.toggleHeld()"
+      >
+        {{ 'timbre.parcours.tenir' | translate }}
+      </button>
+    } @else if (lesson().edit) {
+      <button
+        type="button"
+        class="main"
+        [attr.aria-pressed]="tour.playing() === 'version'"
+        (click)="tour.listenToVersion()"
+      >
+        {{ 'timbre.parcours.rejouer' | translate }}
+      </button>
+    }
+    @for (sound of lesson().sounds; track sound.id) {
+      <button
+        type="button"
+        [attr.aria-pressed]="tour.playing() === sound.id"
+        (click)="tour.listen(sound)"
+      >
+        {{ sound.label | translate }}
+      </button>
+    }
+    <span class="nav">
+      <button type="button" [disabled]="index() === 0" (click)="tour.goTo(index() - 1)">
+        {{ 'timbre.parcours.precedent' | translate }}
+      </button>
+      <button type="button" [class.ready]="tour.done()" (click)="next()">
+        {{ (last() ? 'timbre.parcours.terminer' : 'timbre.parcours.suivant') | translate }}
+      </button>
+    </span>
+  </div>
+</section>

@@ -1,0 +1,484 @@
+/* CCMusic — thème commun (repris de MyPianoTool) */
+
+/* Bootstrap : coque commune, modales, tooltips */
+@use 'bootstrap';
+@use 'styles/instruments';
+
+:root {
+  --bg: #15140f;
+  --surface: #1d1b16;
+  --surface2: #262319;
+  --line: #332f26;
+  --ink: #f6f3ea;
+  --ink2: #9d968a;
+  --accent: #0d6efd;
+  --accentInk: #7fb3ff;
+  --accentSoft: rgba(13, 110, 253, 0.18);
+  --accentDeep: color-mix(in srgb, var(--accent) 62%, #000);
+  --keyW: #f3efe4;
+  --keyWInk: #15140f;
+  --keyB: #0c0b08;
+  --keyBInk: #ded8cb;
+  --font: 'Work Sans', system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gutter: clamp(20px, 4vw, 44px);
+
+  /* Alignement des variables Bootstrap sur le thème */
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--font);
+  --bs-border-color: var(--line);
+  --bs-link-color: var(--accentInk);
+  --bs-link-hover-color: #a9caff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+button {
+  font-family: inherit;
+}
+sup {
+  font-size: 0.65em;
+}
+
+a {
+  color: var(--accentInk);
+  text-decoration: none;
+}
+a:hover {
+  color: #a9caff;
+}
+
+::-webkit-scrollbar {
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: #3d382d;
+  border-radius: 6px;
+}
+
+/* ---------- Mise en page ---------- */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+.muted {
+  color: var(--ink2);
+}
+.accent-ink {
+  color: var(--accentInk);
+}
+.strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  &.wide {
+    letter-spacing: 0.2em;
+  }
+  &.accent {
+    color: var(--accentInk);
+  }
+}
+
+.page-head {
+  padding-top: clamp(40px, 6vw, 60px);
+  text-align: center;
+  h1 {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-top: 16px;
+    text-wrap: pretty;
+  }
+  .meta {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: clamp(14px, 2vw, 22px);
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 15px;
+  }
+}
+
+/* ---------- Puces (chips) ---------- */
+.chip {
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink2);
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    background 0.15s;
+  &:hover {
+    border-color: #4a443a;
+    color: var(--ink);
+  }
+  &.on {
+    font-weight: 600;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+  &.soft {
+    border-color: var(--accent);
+    background: var(--accentSoft);
+    color: var(--ink);
+  }
+  .sub {
+    font-weight: 400;
+    opacity: 0.6;
+  }
+}
+a.chip {
+  display: inline-block;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.chips .spacer {
+  width: 12px;
+}
+
+.pill {
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* Ligne d'options : libellé à gauche, puces à droite */
+.opt-row {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  > .eyebrow {
+    letter-spacing: 0.14em;
+    padding-top: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .opt-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .opt-row > .eyebrow {
+    padding-top: 0;
+  }
+}
+
+/* ---------- Surfaces ---------- */
+.surface-band {
+  margin-top: 30px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.card-s {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.rule-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 14px 14px 0;
+  padding: 20px 22px;
+  margin-top: 22px;
+  max-width: 68ch;
+  p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-top: 10px;
+  }
+}
+
+.kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 15px;
+}
+
+/* ---------- Contenu éditorial (théorie) ---------- */
+.lesson {
+  padding-top: clamp(36px, 5vw, 56px);
+  padding-bottom: clamp(48px, 6vw, 80px);
+  section {
+    padding-top: 8px;
+  }
+  section + section {
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  h3 {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 600;
+    margin-top: 34px;
+  }
+}
+
+.prose {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink2);
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  b {
+    color: var(--ink);
+  }
+  &.tight {
+    margin-top: 10px;
+  }
+}
+
+/* ---------- Tableaux ---------- */
+.table-scroll {
+  margin-top: 18px;
+  overflow-x: auto;
+}
+table.data {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    font-weight: 400;
+    border-bottom: 1px solid var(--line);
+  }
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  td.code {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accentInk);
+  }
+  td.num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink2);
+  }
+}
+
+/* ---------- Bootstrap (modales / tooltips) ---------- */
+.modal-content {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.modal-header,
+.modal-footer {
+  border-color: var(--line);
+}
+.btn-close {
+  filter: invert(1) grayscale(1);
+}
+.tooltip {
+  --bs-tooltip-bg: var(--surface2);
+  --bs-tooltip-color: var(--ink);
+  font-family: var(--font);
+}
+
+.visually-hidden-h1 {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Boutons d'écoute (accords, gammes) */
+.listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 18px;
+  .hint {
+    font-size: 13px;
+    margin-left: 8px;
+  }
+}
+.chip.ecouter {
+  &.compact {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  &.on {
+    background: var(--accent);
+    color: #fff;
+  }
+}
+.lesson .listen {
+  padding-top: 4px;
+  padding-bottom: 8px;
+}
+
+/* Bouton principal (lecture) */
+.chip.play {
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  &.stop {
+    background: var(--accentSoft);
+    color: var(--ink);
+  }
+}
+.mini {
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink2);
+  &.on {
+    border-color: var(--accent);
+    background: var(--accentSoft);
+    color: var(--ink);
+  }
+}
+
+/* ---------- Encre du papier ---------- */
+/*
+ * Une partition se lit en noir sur blanc, à l'écran comme sur la feuille : la portée ne suit pas
+ * le thème sombre du site. Ces variables sont celles de `pt-musique` ; elles sont posées ici, une
+ * seule fois, pour la portée de l'écran (`pt-portee`) comme pour les feuilles de l'impression
+ * (`pt-impression`) — deux jeux auraient divergé au premier ajout.
+ */
+/*
+ * Seule l'encre est partagée. Le support, lui, diffère : blanc franc sur la feuille à imprimer,
+ * papier feutré à l'écran (voir `pt-portee`). Chacun pose donc son fond.
+ */
+.encre-papier {
+  --pt-ligne: #000;
+  --pt-barre: #000;
+  --pt-barre-forte: #000;
+  --pt-encre: #000;
+  /* La voix 2 n'est plus distinguée par un gris : sa hampe opposée suffit, et le gris
+     s'imprime mal. */
+  --pt-encre-v2: #000;
+  --pt-aide: #555;
+  /*
+   * Les doigtés gardent la couleur d'accent : c'est le repère pédagogique du site, et une
+   * imprimante noir et blanc les rend simplement plus clairs que les notes — ce que fait
+   * aussi une édition.
+   */
+  --pt-doigte: var(--accent);
+}
+
+/* ---------- Impression de la partition ---------- */
+/*
+ * La vue d'impression (`app-pt-impression`) est déplacée sous <body>, hors de <app-root> : le
+ * navigateur imprime le document entier, et c'est le seul moyen de n'imprimer qu'elle. La règle
+ * doit donc être globale — les styles d'un composant n'atteignent pas `app-root`.
+ */
+@media print {
+  body.impression-partition > app-root {
+    display: none !important;
+  }
+  body.impression-partition {
+    margin: 0;
+    background: #fff;
+  }
+}
+
+/* ---------- Coque ---------- */
+.update-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 1080;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+}

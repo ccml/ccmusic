@@ -1,0 +1,131 @@
+@if (selectedAccord; as accord) {
+    @let root = accord.notes[0];
+    @let typeKey = 'typeAccords.' + accord.type.nom;
+    <div class="wrap page-head">
+        <div class="eyebrow wide">{{ 'labels.accord' | translate }}</div>
+        <h1 class="chord-title">
+            {{ (root.noteNonAlteree) | noteName: 'upper' }}{{ glyph(root.alteration) }}
+            {{ (typeKey + '.nom') | translate }}
+        </h1>
+        <div class="meta">
+            <span class="accent-ink">{{ root.noteNonAlteree }}{{ root.alteration }}{{ (typeKey + '.suffixeCourt') | translate }}</span>
+            <span class="muted">{{ accord.type.formule.join(' · ') }}</span>
+            <span class="muted">
+                @for (note of accord.notes; track $index; let last = $last) {
+                    {{ note.noteNonAlteree }}<sup>{{ alt(note) }}</sup>{{ last ? '' : ' + ' }}
+                }
+            </span>
+        </div>
+    </div>
+
+    <div class="wrap listen">
+        <button type="button" class="chip soft" (click)="ecouter(false)">▶ {{ 'audio.plaque' | translate }}</button>
+        <button type="button" class="chip soft" (click)="ecouter(true)">▶ {{ 'audio.arpege' | translate }}</button>
+        @if (audio.lecture() === audioId) {
+            <button type="button" class="chip" (click)="audio.stop()">■ {{ 'audio.stop' | translate }}</button>
+        }
+        <span class="muted hint">{{ 'audio.astuce' | translate }}</span>
+    </div>
+
+    <div class="wrap keyboard">
+        <app-clavier [touches]="clavierPiano" size="explore" [centered]="true" [audioId]="audioId"
+                     [showFn]="true" [tooltips]="true"
+                     [lit]="isLit" [fnOverride]="fnOverride" />
+    </div>
+}
+
+<form class="wrap" [formGroup]="selectionForm">
+    <div class="opt-row">
+        <div class="eyebrow">{{ 'labels.fondamentale' | translate }}</div>
+        <div class="chips">
+            @for (note of notes; track note) {
+                <button type="button" class="chip" [class.on]="note === selectionForm.controls.note.value" (click)="setNote(note)">
+                    {{ note }} <span class="sub">{{ (note) | noteName: 'upper' }}</span>
+                </button>
+            }
+            <span class="spacer"></span>
+            @for (a of alterationChoices; track a.value) {
+                <button type="button" class="chip" [class.on]="a.value === selectionForm.controls.alteration.value"
+                        [attr.aria-label]="('labels.alteration' | translate) + ' ' + (('solfege.alteration.' + a.value) | translate)"
+                        (click)="setAlteration(a.value)">{{ a.label }}</button>
+            }
+        </div>
+    </div>
+
+    @for (group of typeGroups; track group.titre) {
+        <div class="opt-row">
+            <div class="eyebrow">{{ group.titre | translate }}</div>
+            <div class="chips">
+                @for (typeAccord of group.types; track typeAccord.nom) {
+                    <button type="button" class="chip"
+                            [class.on]="typeAccord.nom === selectionForm.controls.selectedTypeAccord.value.nom"
+                            (click)="selectTypeAccord(typeAccord)">
+                        {{ ('typeAccords.' + typeAccord.nom + '.Nom') | translate }}
+                    </button>
+                }
+            </div>
+        </div>
+    }
+</form>
+
+@if (selectedAccord; as accord) {
+    @let root = accord.notes[0];
+    @let typeKey = 'typeAccords.' + accord.type.nom;
+    <div class="surface-band">
+        <div class="wrap details">
+            <div>
+                <div class="eyebrow">Notes de l'accord</div>
+                <div class="kv-list">
+                    @for (note of accord.notes; track $index) {
+                        <div class="note-line">
+                            <span class="mono accent-ink fn">{{ note.fonctionNote }}</span>
+                            <span class="strong">{{ (note.noteNonAlteree) | noteName: 'upper' }}<sup>{{ alt(note) }}</sup></span>
+                            <span class="muted">{{ ('solfege.fonctionNote.' + note.fonctionNote) | translate }}</span>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div>
+                <div class="eyebrow">{{ 'labels.notationEU' | translate }}</div>
+                <div class="kv-list">
+                    <div>
+                        <span class="muted">{{ 'labels.prononce' | translate }}</span>&nbsp;
+                        {{ (root.noteNonAlteree) | noteName: 'upper' }}
+                        {{ ('solfege.alteration.' + (root.alteration ?? ' ')) | translate }}
+                        {{ (typeKey + '.nom') | translate }}
+                    </div>
+                    <div>
+                        <span class="muted">{{ 'labels.ecrit' | translate }}</span>&nbsp;
+                        {{ (root.noteNonAlteree) | noteName: 'upper' }}<sup>{{ alt(root) }}</sup>
+                        <sub>{{ (typeKey + '.suffixe') | translate }}</sub>
+                    </div>
+                    <div>
+                        <span class="muted">{{ 'labels.formule' | translate }}</span>&nbsp;
+                        @for (note of accord.notes; track $index; let last = $last) {
+                            {{ (note.noteNonAlteree) | noteName: 'upper' }}<sup>{{ alt(note) }}</sup>{{ last ? '' : ' + ' }}
+                        }
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="eyebrow">{{ 'labels.notationIntl' | translate }}</div>
+                <div class="kv-list mono">
+                    <div>
+                        <span class="muted label">{{ 'labels.ecrit' | translate }}</span>&nbsp;
+                        {{ root.noteNonAlteree }}<sup>{{ alt(root) }}</sup>{{ (typeKey + '.suffixe') | translate }}
+                    </div>
+                    <div>
+                        <span class="muted label">{{ 'theorie.accords.abrege' | translate }}</span>&nbsp;
+                        {{ root.noteNonAlteree }}<sup>{{ alt(root) }}</sup>{{ (typeKey + '.suffixeCourt') | translate }}
+                    </div>
+                    <div>
+                        <span class="muted label">{{ 'labels.formule' | translate }}</span>&nbsp;
+                        @for (note of accord.notes; track $index; let last = $last) {
+                            {{ note.noteNonAlteree }}<sup>{{ alt(note) }}</sup>{{ last ? '' : ' + ' }}
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

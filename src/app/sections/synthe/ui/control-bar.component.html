@@ -1,0 +1,134 @@
+<section class="bar" [class.collapsed]="collapsed()" [attr.aria-label]="'synthe.barre.controles' | translate">
+  <div class="group">
+    <div class="segmented tabs" role="tablist" [attr.aria-label]="'synthe.barre.instrument' | translate">
+      <button type="button" role="tab" [class.active]="workspace.screen() === 'analog'"
+        [attr.aria-selected]="workspace.screen() === 'analog'" (click)="show('analog')">{{ 'synthe.analogique' | translate }}</button>
+      <button type="button" role="tab" [class.active]="workspace.screen() === 'modular'"
+        [attr.aria-selected]="workspace.screen() === 'modular'" (click)="show('modular')">{{ 'synthe.modulaire' | translate }}</button>
+    </div>
+  </div>
+
+  <div class="group extra">
+    <span class="led" [class.on]="midi.status() === 'ready'"></span>
+    @if (midi.status() === 'ready' && midi.inputs().length > 0) {
+      <details class="routing">
+        <summary>{{ statusLabel() }}</summary>
+        <div class="popover" role="group" [attr.aria-label]="'synthe.midi.routage' | translate">
+          <p class="hint">{{ 'synthe.midi.routageAide' | translate }}</p>
+          @for (input of midi.inputs(); track input.id) {
+            <label class="route" [class.offline]="!input.connected">
+              <span class="name" [title]="input.manufacturer">{{ input.name || ('synthe.midi.entree' | translate) }}</span>
+              <select [attr.aria-label]="'synthe.midi.destination' | translate: { nom: input.name }" [value]="routing.routeOf(input.id)"
+                (change)="setRoute(input.id, $event)">
+                @for (route of routes; track route.id) {
+                  <option [value]="route.id">{{ 'synthe.midi.route.' + route.id | translate }}</option>
+                }
+              </select>
+            </label>
+          }
+        </div>
+      </details>
+    } @else {
+      <span class="status">{{ statusLabel() }}</span>
+      @if (midi.status() !== 'unsupported' && midi.status() !== 'ready') {
+        <button type="button" (click)="connectMidi()">{{ 'synthe.midi.connecter' | translate }}</button>
+      }
+    }
+  </div>
+
+  <div class="group extra">
+    <span class="label">{{ 'synthe.barre.clavierPc' | translate }}</span>
+    <button type="button" [attr.aria-label]="'synthe.barre.octaveMoins' | translate" (click)="keyboard.shiftOctave(-1)">−</button>
+    <span class="value">{{ octaveRange() }}</span>
+    <button type="button" [attr.aria-label]="'synthe.barre.octavePlus' | translate" (click)="keyboard.shiftOctave(1)">+</button>
+  </div>
+
+  @if (workspace.screen() === 'analog') {
+    <div class="group extra">
+      <button type="button" [class.active]="mapping.learning()" [attr.aria-pressed]="mapping.learning()" (click)="mapping.toggleLearning()"
+        [title]="'synthe.midi.learnAide' | translate">
+        MIDI Learn
+      </button>
+      @if (mapping.learning()) {
+        <button type="button" [disabled]="!mapping.learnTarget()" (click)="mapping.clearTarget()">{{ 'synthe.midi.dissocier' | translate }}</button>
+        <button type="button" (click)="mapping.restoreDefaults()">{{ 'synthe.midi.defaut' | translate }}</button>
+        <button type="button" class="danger" (click)="mapping.clearAll()">{{ 'synthe.midi.toutEffacer' | translate }}</button>
+      }
+    </div>
+
+    <div class="group extra">
+      <span class="label">{{ 'synthe.barre.preset' | translate }}</span>
+      <select [attr.aria-label]="'synthe.barre.preset' | translate" [value]="store.preset()?.id ?? ''" (change)="selectPreset($event)">
+        <option value="" disabled>—</option>
+        @for (preset of presets; track preset.id) {
+          <option [value]="preset.id">{{ 'synthe.presets.' + preset.id | translate }}</option>
+        }
+      </select>
+      @if (store.modified()) {
+        <span class="modified" [title]="'synthe.barre.modifieAide' | translate">{{ 'synthe.barre.modifie' | translate }}</span>
+      }
+      <button type="button" (click)="resetPatch()">{{ 'synthe.barre.initPatch' | translate }}</button>
+    </div>
+  } @else {
+    <div class="group extra">
+      <select [attr.aria-label]="'synthe.rack.ajouter' | translate" (change)="addModule($event)">
+        <option value="" selected>{{ 'synthe.rack.ajouterOption' | translate }}</option>
+        @for (def of moduleDefs; track def.kind) {
+          <option [value]="def.kind" [title]="'synthe.modules.' + def.kind + '.description' | translate">{{ 'synthe.modules.' + def.kind + '.titre' | translate }}</option>
+        }
+      </select>
+      <select [attr.aria-label]="'synthe.rack.preset' | translate" (change)="loadModularPreset($event)">
+        <option value="" selected>{{ 'synthe.rack.presetOption' | translate }}</option>
+        @for (preset of modularPresets; track preset.id) {
+          <option [value]="preset.id" [title]="'synthe.presetsModulaires.' + preset.id + '.description' | translate">{{ 'synthe.presetsModulaires.' + preset.id + '.nom' | translate }}</option>
+        }
+      </select>
+      <button type="button" (click)="modular.loadDefault()" [title]="'synthe.rack.patchDefautAide' | translate">{{ 'synthe.rack.patchDefaut' | translate }}</button>
+      <button type="button" class="danger" (click)="modular.clear()">{{ 'synthe.rack.vider' | translate }}</button>
+    </div>
+  }
+
+  <div class="group extra">
+    <span class="label">{{ 'synthe.bibliotheque.mesSons' | translate }}</span>
+    <select [attr.aria-label]="'synthe.bibliotheque.mesSons' | translate" (change)="openFromLibrary($event)">
+      <option value="" [selected]="!libraryId()">{{ patches().length ? '—' : ('synthe.bibliotheque.vide' | translate) }}</option>
+      @for (sound of patches(); track sound.id) {
+        <option [value]="sound.id" [selected]="sound.id === libraryId()">{{ sound.name }}</option>
+      }
+    </select>
+    @if (saving()) {
+      <form class="save" (submit)="$event.preventDefault(); save(nom.value, false)">
+        <input #nom [value]="saveName()" maxlength="80" [attr.aria-label]="'synthe.bibliotheque.nom' | translate" />
+        @if (libraryId()) {
+          <button type="submit">{{ 'synthe.bibliotheque.mettreAJour' | translate }}</button>
+          <button type="button" (click)="save(nom.value, true)">{{ 'synthe.bibliotheque.copie' | translate }}</button>
+        } @else {
+          <button type="submit">{{ 'synthe.bibliotheque.enregistrer' | translate }}</button>
+        }
+        <button type="button" (click)="saving.set(false)">{{ 'synthe.bibliotheque.annuler' | translate }}</button>
+      </form>
+    } @else {
+      <button type="button" [title]="'synthe.bibliotheque.enregistrerAide' | translate" (click)="openSave()">
+        {{ 'synthe.bibliotheque.enregistrer' | translate }}
+      </button>
+    }
+    @if (libraryMessage(); as m) {
+      <span class="modified" role="status">{{ m | message }}</span>
+    }
+  </div>
+
+  <div class="group">
+    <app-looper />
+  </div>
+
+  <div class="group">
+    <button type="button" class="danger" (click)="panic()" [title]="'synthe.barre.panicAide' | translate">{{ 'synthe.barre.panic' | translate }}</button>
+  </div>
+
+  <div class="group extra version" [title]="'synthe.barre.version' | translate">v{{ version }}</div>
+
+  <div class="group toggle">
+    <button type="button" [attr.aria-expanded]="!collapsed()" [title]="(collapsed() ? 'synthe.barre.deplier' : 'synthe.barre.replier') | translate"
+      (click)="toggleCollapsed()">{{ collapsed() ? ('synthe.barre.controles' | translate) + ' ▾' : '▴' }}</button>
+  </div>
+</section>

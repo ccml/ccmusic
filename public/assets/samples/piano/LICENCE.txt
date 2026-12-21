@@ -1,0 +1,4 @@
+Splendid Grand Piano — échantillons d'un piano Steinway enregistrés par Akai,
+versés au domaine public au début des années 2000.
+https://github.com/sfzinstruments/SplendidGrandPiano
+Fichiers récupérés depuis https://smpldsnds.github.io/sfzinstruments-splendid-grand-piano/samples (bibliothèque smplr, licence MIT).

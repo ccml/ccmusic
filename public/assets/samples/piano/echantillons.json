@@ -1,0 +1,118 @@
+{
+  "instrument": "Splendid Grand Piano (Akai, domaine public) — couche mezzo forte",
+  "source": "https://smpldsnds.github.io/sfzinstruments-splendid-grand-piano/samples",
+  "formats": [
+    "ogg",
+    "m4a"
+  ],
+  "echantillons": [
+    {
+      "midi": 23,
+      "nom": "Mf B-1"
+    },
+    {
+      "midi": 27,
+      "nom": "Mf Ds0"
+    },
+    {
+      "midi": 31,
+      "nom": "Mf G0"
+    },
+    {
+      "midi": 35,
+      "nom": "Mf B0"
+    },
+    {
+      "midi": 38,
+      "nom": "MF D1"
+    },
+    {
+      "midi": 41,
+      "nom": "MF F1"
+    },
+    {
+      "midi": 45,
+      "nom": "MF A1"
+    },
+    {
+      "midi": 48,
+      "nom": "MF C2"
+    },
+    {
+      "midi": 52,
+      "nom": "MF E2"
+    },
+    {
+      "midi": 55,
+      "nom": "MF G2"
+    },
+    {
+      "midi": 58,
+      "nom": "MF As2"
+    },
+    {
+      "midi": 62,
+      "nom": "MF D3"
+    },
+    {
+      "midi": 65,
+      "nom": "MF F3"
+    },
+    {
+      "midi": 69,
+      "nom": "MF A3"
+    },
+    {
+      "midi": 72,
+      "nom": "MF C4"
+    },
+    {
+      "midi": 76,
+      "nom": "Mf E4"
+    },
+    {
+      "midi": 79,
+      "nom": "Mf G4"
+    },
+    {
+      "midi": 82,
+      "nom": "Mf As4"
+    },
+    {
+      "midi": 85,
+      "nom": "Mf Cs5"
+    },
+    {
+      "midi": 88,
+      "nom": "Mf E5"
+    },
+    {
+      "midi": 91,
+      "nom": "Mf G5"
+    },
+    {
+      "midi": 94,
+      "nom": "Mf As5"
+    },
+    {
+      "midi": 97,
+      "nom": "Mf Cs6"
+    },
+    {
+      "midi": 100,
+      "nom": "Mf E6"
+    },
+    {
+      "midi": 103,
+      "nom": "Mf G6"
+    },
+    {
+      "midi": 106,
+      "nom": "Mf As6"
+    },
+    {
+      "midi": 108,
+      "nom": "PP C7"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Accordéon — échantillons « Button Accordion HN » du projet FreePats : un accordéon Hohner
+enregistré par Jeff Stauffer en novembre 2023, banque montée par michael02022,
+publiée sous Creative Commons CC0 1.0 (domaine public).
+Aucune attribution n'est exigée ; elle est donnée ici par courtoisie.
+https://freepats.zenvoid.org/Organ/accordion.html
+Dépôt : https://github.com/freepats/button-accordion-HN (commit d70d16456fd99305d1c24c612b205ab38846eb0f)
+Converti pour le site en FLAC mono 16 bits (voir scripts/banque-freepats.mjs).
+https://creativecommons.org/publicdomain/zero/1.0/

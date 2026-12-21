@@ -1,0 +1,53 @@
+.titre {
+  font-size: clamp(34px, 5vw, 56px);
+}
+.intro {
+  max-width: 62ch;
+  margin: 18px auto 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 44px;
+}
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  p {
+    font-size: 15px;
+    line-height: 1.6;
+    flex: 1;
+  }
+  &:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+    color: var(--ink);
+  }
+}
+.aller {
+  font-weight: 600;
+  font-size: 14px;
+}
+.liens {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+  &:last-child {
+    margin-bottom: 60px;
+  }
+}

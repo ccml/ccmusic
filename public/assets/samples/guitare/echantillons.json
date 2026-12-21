@@ -1,0 +1,202 @@
+{
+  "instrument": "Spanish Classical Guitar (FreePats, CC0) — guitare classique, cordes nylon",
+  "source": "https://freepats.zenvoid.org/Guitar/SpanishClassicalGuitar/SpanishClassicalGuitar-SFZ+FLAC-20190618.7z",
+  "sfz": "SpanishClassicalGuitar-20190618.sfz",
+  "formats": [
+    "flac"
+  ],
+  "echantillons": [
+    {
+      "midi": 31,
+      "nom": "guitare-031"
+    },
+    {
+      "midi": 32,
+      "nom": "guitare-032"
+    },
+    {
+      "midi": 33,
+      "nom": "guitare-033"
+    },
+    {
+      "midi": 34,
+      "nom": "guitare-034"
+    },
+    {
+      "midi": 35,
+      "nom": "guitare-035"
+    },
+    {
+      "midi": 36,
+      "nom": "guitare-036"
+    },
+    {
+      "midi": 37,
+      "nom": "guitare-037"
+    },
+    {
+      "midi": 38,
+      "nom": "guitare-038"
+    },
+    {
+      "midi": 39,
+      "nom": "guitare-039"
+    },
+    {
+      "midi": 40,
+      "nom": "guitare-040"
+    },
+    {
+      "midi": 41,
+      "nom": "guitare-041"
+    },
+    {
+      "midi": 43,
+      "nom": "guitare-043"
+    },
+    {
+      "midi": 45,
+      "nom": "guitare-045"
+    },
+    {
+      "midi": 47,
+      "nom": "guitare-047"
+    },
+    {
+      "midi": 48,
+      "nom": "guitare-048"
+    },
+    {
+      "midi": 50,
+      "nom": "guitare-050"
+    },
+    {
+      "midi": 52,
+      "nom": "guitare-052"
+    },
+    {
+      "midi": 53,
+      "nom": "guitare-053"
+    },
+    {
+      "midi": 54,
+      "nom": "guitare-054"
+    },
+    {
+      "midi": 55,
+      "nom": "guitare-055"
+    },
+    {
+      "midi": 56,
+      "nom": "guitare-056"
+    },
+    {
+      "midi": 57,
+      "nom": "guitare-057"
+    },
+    {
+      "midi": 58,
+      "nom": "guitare-058"
+    },
+    {
+      "midi": 59,
+      "nom": "guitare-059"
+    },
+    {
+      "midi": 60,
+      "nom": "guitare-060"
+    },
+    {
+      "midi": 61,
+      "nom": "guitare-061"
+    },
+    {
+      "midi": 62,
+      "nom": "guitare-062"
+    },
+    {
+      "midi": 63,
+      "nom": "guitare-063"
+    },
+    {
+      "midi": 64,
+      "nom": "guitare-064"
+    },
+    {
+      "midi": 65,
+      "nom": "guitare-065"
+    },
+    {
+      "midi": 66,
+      "nom": "guitare-066"
+    },
+    {
+      "midi": 67,
+      "nom": "guitare-067"
+    },
+    {
+      "midi": 69,
+      "nom": "guitare-069"
+    },
+    {
+      "midi": 70,
+      "nom": "guitare-070"
+    },
+    {
+      "midi": 71,
+      "nom": "guitare-071"
+    },
+    {
+      "midi": 72,
+      "nom": "guitare-072"
+    },
+    {
+      "midi": 73,
+      "nom": "guitare-073"
+    },
+    {
+      "midi": 74,
+      "nom": "guitare-074"
+    },
+    {
+      "midi": 75,
+      "nom": "guitare-075"
+    },
+    {
+      "midi": 76,
+      "nom": "guitare-076"
+    },
+    {
+      "midi": 77,
+      "nom": "guitare-077"
+    },
+    {
+      "midi": 78,
+      "nom": "guitare-078"
+    },
+    {
+      "midi": 79,
+      "nom": "guitare-079"
+    },
+    {
+      "midi": 80,
+      "nom": "guitare-080"
+    },
+    {
+      "midi": 81,
+      "nom": "guitare-081"
+    },
+    {
+      "midi": 82,
+      "nom": "guitare-082"
+    },
+    {
+      "midi": 83,
+      "nom": "guitare-083"
+    },
+    {
+      "midi": 84,
+      "nom": "guitare-084"
+    }
+  ]
+}

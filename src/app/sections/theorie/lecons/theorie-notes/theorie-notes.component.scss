@@ -1,0 +1,53 @@
+.pills {
+    margin-top: 10px;
+}
+
+.nb {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.corr-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.corr {
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 15px;
+
+    .arrow { font-size: 12px; }
+    .en { font-size: 17px; font-weight: 600; }
+}
+
+.alt-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 14px;
+    margin-top: 20px;
+
+    .card-s { padding: 22px; }
+}
+
+.alt-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+
+    .glyph { font-size: 30px; font-weight: 600; color: var(--accentInk); }
+    h3 { font-size: 19px; margin-top: 0; }
+}
+
+.prose.small {
+    font-size: 15px;
+    margin-top: 14px;
+    gap: 10px;
+}

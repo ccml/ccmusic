@@ -1,0 +1,2108 @@
+{
+  "solfege": {
+    "alteration": {
+      " ": "",
+      "b": "bémol",
+      "#": "dièse"
+    },
+    "fonctionNote": {
+      "1": "Fondamentale",
+      "b2": "Seconde mineure",
+      "2": "Seconde majeure",
+      "b3": "Tierce mineure",
+      "3": "Tierce majeure",
+      "4": "Quarte juste",
+      "#4": "Quarte augmentée",
+      "b5": "Quinte diminuée",
+      "5": "Quinte juste",
+      "#5": "Quinte augmentée",
+      "b6": "Sixte mineure",
+      "6": "Sixte majeure",
+      "b7": "Septième mineure",
+      "7": "Septième majeure"
+    },
+    "fonctionNoteDegree": {
+      "1": "I",
+      "b2": "bII",
+      "2": "II",
+      "b3": "bIII",
+      "3": "III",
+      "4": "IV",
+      "#4": "#IV",
+      "b5": "bV",
+      "5": "V",
+      "b6": "bVI",
+      "6": "VI",
+      "b7": "bVII",
+      "7": "VII"
+    },
+    "fonctionNoteDegreeNom": {
+      "1": "Tonique",
+      "b2": "Sus-tonique",
+      "2": "Sus-tonique",
+      "b3": "Médiante",
+      "3": "Médiante",
+      "4": "Sous-dominante",
+      "#4": "Sous-dominante",
+      "b5": "Dominante",
+      "5": "Dominante",
+      "b6": "Sus-dominante",
+      "6": "Sus-dominante",
+      "b7": "Sensible",
+      "7": "Sensible"
+    }
+  },
+  "labels": {
+    "formule": "Formule",
+    "fonctionNote": "Fonction des notes",
+    "fondamentale": "Fondamentale",
+    "nomNote": "Nom",
+    "nomIntlNote": "Nom (latin)",
+    "alteration": "Altération",
+    "degree": "Degré",
+    "harmonisation": "Harmonisation",
+    "tonalite": "Tonalité",
+    "accord": "Accord",
+    "prononce": "Prononcé",
+    "ecrit": "Ecrit",
+    "notationEU": "Notation (latine)",
+    "notationIntl": "Notation internationale",
+    "cercleQuinteMajeur": "Cercle des quintes (Gamme majeure)",
+    "cercleQuinteMineur": "Cercle des quintes (Gamme mineure)",
+    "cercleQuinteSensHoraire": "Cercle des quintes (sens horaire)",
+    "cercleQuarteSensAntiHoraire": "Cercle des quartes (sens anti-horaire)",
+    "Quintes": "Quintes",
+    "Quartes": "Quartes",
+    "relativeMajeure": "Relative majeure",
+    "relativeMineure": "Relative mineure",
+    "typeAccord": "Type d'accord",
+    "selectionAccord": "Sélection de l'accord",
+    "selectionGamme": "Sélection de la gamme",
+    "typeGamme": "Type de gamme"
+  },
+  "typeAccords": {
+    "MAJEUR": {
+      "Nom": "Majeur",
+      "nom": "majeur",
+      "suffixe": "",
+      "suffixeCourt": ""
+    },
+    "QUINTE AUGMENTEE": {
+      "Nom": "Quinte augmentée",
+      "nom": "quinte augmentée",
+      "suffixe": "aug",
+      "suffixeCourt": "+"
+    },
+    "MINEUR": {
+      "Nom": "Mineur",
+      "nom": "mineur",
+      "suffixe": "min",
+      "suffixeCourt": "m"
+    },
+    "DIMINUE": {
+      "Nom": "Diminué",
+      "nom": "diminué",
+      "suffixe": "dim",
+      "suffixeCourt": "dim"
+    },
+    "MAJEUR 7": {
+      "Nom": "Majeur 7",
+      "nom": "majeur 7",
+      "suffixe": "maj7",
+      "suffixeCourt": "M7"
+    },
+    "7èm DE DOMINANTE": {
+      "Nom": "7ém de dominante",
+      "nom": "7ém de dominante",
+      "suffixe": "7",
+      "suffixeCourt": "7"
+    },
+    "MINEUR 7": {
+      "Nom": "Mineur 7",
+      "nom": "mineur 7",
+      "suffixe": "min7",
+      "suffixeCourt": "m7"
+    },
+    "MINEUR 7 QUINTE BEMOL": {
+      "Nom": "Mineur 7 quinte bémol",
+      "nom": "mineur 7 quinte bémol",
+      "suffixe": "min7(b5)",
+      "suffixeCourt": "m7(b5)"
+    },
+    "MAJEUR 9": {
+      "Nom": "Majeur 9",
+      "nom": "majeur 9",
+      "suffixe": "maj9",
+      "suffixeCourt": "M9"
+    },
+    "MAJEUR 11": {
+      "Nom": "Majeur 11",
+      "nom": "majeur 11",
+      "suffixe": "maj11",
+      "suffixeCourt": "M11"
+    },
+    "MAJEUR 13": {
+      "Nom": "Majeur 13",
+      "nom": "majeur 13",
+      "suffixe": "maj13",
+      "suffixeCourt": "M13"
+    },
+    "DOMINANT 9": {
+      "Nom": "9 (Dominant)",
+      "nom": "9 (Dominant)",
+      "suffixe": "9",
+      "suffixeCourt": "9"
+    },
+    "DOMINANT 11": {
+      "Nom": "11 (Dominant)",
+      "nom": "11 (Dominant)",
+      "suffixe": "11",
+      "suffixeCourt": "11"
+    },
+    "DOMINANT 13": {
+      "Nom": "13 (Dominant)",
+      "nom": "13 (Dominant)",
+      "suffixe": "13",
+      "suffixeCourt": "13"
+    },
+    "MINEUR 9": {
+      "Nom": "Mineur 9",
+      "nom": "mineur 9",
+      "suffixe": "min9",
+      "suffixeCourt": "m9"
+    },
+    "MINEUR 11": {
+      "Nom": "Mineur 11",
+      "nom": "mineur 11",
+      "suffixe": "min11",
+      "suffixeCourt": "m11"
+    },
+    "MINEUR 13": {
+      "Nom": "Mineur 13",
+      "nom": "mineur 13",
+      "suffixe": "min13",
+      "suffixeCourt": "m13"
+    },
+    "MAJEUR ADD 2": {
+      "Nom": "Add 2",
+      "nom": "add 2",
+      "suffixe": "add2",
+      "suffixeCourt": "add2"
+    },
+    "MAJEUR ADD 4": {
+      "Nom": "Add 4",
+      "nom": "add 4",
+      "suffixe": "add4",
+      "suffixeCourt": "add4"
+    },
+    "MINEUR ADD 2": {
+      "Nom": "Mineur add 2",
+      "nom": "mineur add 2",
+      "suffixe": "min add2",
+      "suffixeCourt": "m add2"
+    },
+    "MINEUR ADD 4": {
+      "Nom": "Mineur add 4",
+      "nom": "mineur add 4",
+      "suffixe": "min add4",
+      "suffixeCourt": "m add4"
+    },
+    "SUS 2": {
+      "Nom": "Sus 2",
+      "nom": "sus 2",
+      "suffixe": "sus2",
+      "suffixeCourt": "sus2"
+    },
+    "SUS 4": {
+      "Nom": "Sus 4",
+      "nom": "sus 4",
+      "suffixe": "sus4",
+      "suffixeCourt": "sus4"
+    },
+    "MAJEUR 6": {
+      "Nom": "Majeur 6",
+      "nom": "majeur 6",
+      "suffixe": "6",
+      "suffixeCourt": "6"
+    },
+    "MINEUR 6": {
+      "Nom": "Mineur 6",
+      "nom": "mineur 6",
+      "suffixe": "min6",
+      "suffixeCourt": "m6"
+    },
+    "MINEUR-MAJEUR 7": {
+      "Nom": "Mineur-Majeur 7",
+      "nom": "mineur-majeur 7",
+      "suffixe": "min-maj7",
+      "suffixeCourt": "min-maj7"
+    },
+    "DIMINUE ADD 6": {
+      "Nom": "Diminué Add 6",
+      "nom": "diminué add 6",
+      "suffixe": "dim add6",
+      "suffixeCourt": "dim add6"
+    }
+  },
+  "menu": {
+    "accueil": "Accueil",
+    "accords": "Accords",
+    "gammes": "Gammes",
+    "theorie": "Théorie",
+    "learn": "Envie d'apprendre ?",
+    "partition": "Partition",
+    "navigation": "Navigation principale",
+    "timbre": "Timbre",
+    "synthe": "Synthé",
+    "sons": "Mes sons"
+  },
+  "audio": {
+    "plaque": "Écouter (plaqué)",
+    "arpege": "Écouter (arpège)",
+    "gamme": "Écouter la gamme",
+    "stop": "Arrêter",
+    "astuce": "Astuce : cliquez sur une touche pour entendre la note.",
+    "ecouter": "Écouter",
+    "theorie": {
+      "doReMi": "DO RE MI FA SOL LA SI DO",
+      "doRe": "DO → RE (1 ton)",
+      "miFa": "MI → FA (1 demi-ton)",
+      "chromatique": "Les 12 notes, de DO à DO",
+      "octaveDo": "DO → DO (1 octave)",
+      "octaveFa": "FA → FA (1 octave)",
+      "octave": "Fondamentale → octave",
+      "reDiese": "RE♯",
+      "miBemol": "MI♭",
+      "memeSon": "RE♯ et MI♭ : même touche, même son.",
+      "doMajeur": "DO majeur",
+      "doMineur": "DO mineur naturel",
+      "siBemolMajeur": "SI♭ majeur",
+      "comparer": "Comparez le caractère des deux gammes.",
+      "accordDoMajeur": "DO majeur (DO MI SOL)",
+      "accordDoMineur": "DO mineur (DO MI♭ SOL)"
+    }
+  },
+  "partition": {
+    "en": "en {{tonalite}}",
+    "changerTonalite": "Changer la tonalité, le chiffrage et les clés",
+    "reprise": {
+      "groupe": "Barres de reprise de cette mesure",
+      "ouvre": "Ouvrir une reprise au début de cette mesure",
+      "ferme": "Fermer la reprise à la fin de cette mesure",
+      "volta1": "Première fois sur cette mesure",
+      "volta2": "Deuxième fois sur cette mesure",
+      "fois": "fois"
+    },
+    "portee": "Où appliquer",
+    "porteeMorceau": "Tout le morceau",
+    "porteeIci": "À partir de la mesure {{n}}",
+    "cles": "Clés",
+    "cleMain": {
+      "droite": "Main droite",
+      "gauche": "Main gauche"
+    },
+    "clesNoms": {
+      "sol": "Sol",
+      "fa": "Fa",
+      "ut": "Ut"
+    },
+    "changementPose": "Cette mesure porte un changement.",
+    "retirerChangement": "Le retirer",
+    "changementAide": "Posé sur une mesure, un changement vaut jusqu’au suivant. Un changement d’armure écrit d’abord les bécarres qui annulent l’ancienne, et se rappelle en fin de ligne quand il tombe sur un saut de système.",
+    "mode": "Mode",
+    "modes": {
+      "majeur": "majeur",
+      "mineur": "mineur"
+    },
+    "chiffrage": "Chiffrage",
+    "armureAide": "Armure : {{n}} {{alt}} après la clé, sur les deux portées. Une altération écrite dans la mesure prime jusqu’à la barre.",
+    "nbMesures": "{{n}} mesures",
+    "niveau": "Niveau {{n}}",
+    "porteeAria": "Portée de « {{titre}} », {{n}} mesures, clé de sol et clé de fa.",
+    "figures": {
+      "ronde": "ronde",
+      "blanche": "blanche",
+      "noire": "noire",
+      "croche": "croche",
+      "double": "double croche"
+    },
+    "pointee": "pointée",
+    "alterations": {
+      "#": "Dièse",
+      "b": "Bémol",
+      "n": "Bécarre"
+    },
+    "mains": {
+      "deux": "Les deux",
+      "droite": "Droite",
+      "gauche": "Gauche"
+    },
+    "portees": {
+      "deux": "Les deux clés",
+      "sol": "Clé de sol",
+      "fa": "Clé de fa"
+    },
+    "transport": {
+      "lecture": "▶  Lecture",
+      "pause": "❚❚  Pause",
+      "reprendre": "▶  Reprendre",
+      "debut": "Revenir au début",
+      "boucle": "Boucle 1 – {{n}}",
+      "metronome": "Métronome",
+      "tempo": "Tempo",
+      "mains": "Mains",
+      "entrainer": "▶  S’entraîner",
+      "arreter": "■  Arrêter",
+      "pleinEcran": "Plein écran",
+      "quitterPleinEcran": "Quitter le plein écran"
+    },
+    "doc": {
+      "modifiee": "Modifiée · non enregistrée",
+      "aJour": "À jour",
+      "enregistrer": "Enregistrer",
+      "partager": "Partager",
+      "ouvrir": "Ouvrir",
+      "enregistrerIciAide": "Enregistrer ici, sans ouvrir la fenêtre (Ctrl + S)",
+      "ouEnregistrer": "Où enregistrer : ici, ou en fichier",
+      "editerTexte": "Éditer en texte",
+      "oublierRapport": "Ne plus afficher"
+    },
+    "ecrire": {
+      "titre": "Écrire",
+      "selection": "Sélectionner une note",
+      "point": "Point de prolongation",
+      "silence": "Silence",
+      "nolet": "Triolet",
+      "effacer": "Effacer la note sélectionnée",
+      "annuler": "Annuler",
+      "retablir": "Rétablir",
+      "ajouterMesure": "Ajouter une mesure",
+      "liaison": "Liaison de prolongation",
+      "gomme": "Gomme : cliquez une note pour l’effacer"
+    },
+    "etat": {
+      "mesure": "Mesure {{i}} sur {{n}}",
+      "levee": "Levée · {{n}} mesures",
+      "aidePose": "Cliquez où vous voulez dans la mesure : la {{figure}} tombe sur la division la plus proche · une note posée sur une note déjà écrite forme un accord · glissez pour transposer",
+      "aideSelection": "Cliquez une note pour la sélectionner · glissez pour la transposer",
+      "voix": "Voix {{n}}",
+      "accord": "accord",
+      "aideLecture": "Cliquez une mesure pour la sélectionner · cliquez une note pour l’entendre · cliquez le bouton Éditer pour l’ouvrir et l’écrire",
+      "aideEffacer": "Reclic sur la note entourée pour l’effacer",
+      "aideGomme": "Gomme active : chaque clic sur une note l’efface · cliquez à nouveau la gomme pour revenir à l’écriture"
+    },
+    "btnEditer": "Éditer",
+    "aides": {
+      "doigtes": "Doigtés",
+      "noms": "Noms de notes",
+      "degres": "Degrés",
+      "suivi": "Suivi mesure par mesure",
+      "attendreMidi": "Attendre la bonne note (MIDI)",
+      "attendreMidiAide": "Avec un clavier MIDI branché : « Lecture » devient un entraînement, la partition attend que vous jouiez la bonne note ou le bon accord. Choisissez la main à travailler dans « Mains » : l’autre est jouée pour vous."
+    },
+    "clavier": {
+      "titre": "Ce qui sonne",
+      "resume": "Main {{main}} · {{note}}",
+      "noteLue": "Note lue",
+      "tenue": "Accompagnement tenu"
+    },
+    "panneau": {
+      "titre": "Note sélectionnée",
+      "silence": "Silence",
+      "ecouterMesure": "▶  Écouter la mesure",
+      "doigte": "Doigté",
+      "aucune": "Cliquez une note de la portée pour l’entendre, la voir sur le clavier et lire son rôle dans la tonalité.",
+      "accord": "Accord :"
+    },
+    "reglages": {
+      "portees": "Portées",
+      "vitesse": "Vitesse",
+      "aides": "Aides"
+    },
+    "stock": {
+      "surtitre": "Sauvegarde",
+      "titre": "Mes partitions",
+      "aide": "Enregistrez votre travail pour le reprendre plus tard. Les partitions restent dans ce navigateur, sur cet appareil.",
+      "nom": "Titre de la partition",
+      "enregistrer": "Enregistrer",
+      "enregistrerNouvelle": "Enregistrer la partition",
+      "copie": "Enregistrer une copie",
+      "nouvelle": "Nouvelle partition",
+      "ouvrir": "Ouvrir",
+      "supprimer": "Supprimer",
+      "confirmer": "Supprimer ?",
+      "oui": "Oui",
+      "non": "Non",
+      "aucune": "Aucune partition enregistrée pour le moment.",
+      "indisponible": "Ce navigateur refuse le stockage local : les partitions ne peuvent pas être enregistrées ici.",
+      "resume": "{{n}} mesures · {{date}}"
+    },
+    "xml": {
+      "surtitre": "Échange",
+      "titre": "MusicXML",
+      "aide": "MusicXML est le format d’échange des logiciels de notation. L’export conserve les deux portées, l’armure, les voix et les n-olets ; à l’import, ce que le modèle du site ne sait pas représenter est listé ci-dessous plutôt qu’ignoré en silence. Un fichier MIDI (.mid) s’importe par le même bouton, et la partition s’exporte aussi en MIDI pour l’ouvrir dans un logiciel de musique.",
+      "exporter": "Exporter (.musicxml)",
+      "exporterMxl": "Exporter compressé (.mxl)",
+      "importer": "Importer un fichier",
+      "rapport": "Ce qui n’a pas été repris",
+      "exporterMidi": "Exporter en MIDI (.mid)"
+    },
+    "parties": {
+      "titre": "Quelle partie reprendre ?",
+      "surtitre": "Import",
+      "changer": "Autre partie",
+      "changerPistes": "Autres pistes",
+      "changerPistesAide": "Revenir sur les pistes du fichier MIDI d’où vient cette partition",
+      "changerAide": "Reprendre une autre partie du fichier d’où vient cette partition",
+      "ecrasement": "La partition ouverte n’est pas enregistrée : elle sera remplacée par la partie choisie.",
+      "aide": "Ce fichier contient plusieurs instruments et le site ne grave que deux portées. Choisissez une partie, ou deux pour en faire une grande portée — la première ira à la main droite, la seconde à la main gauche. L’aperçu montre les premières mesures telles qu’elles seront reprises.",
+      "resume": "{{mesures}} mesures · {{notes}} notes",
+      "genres": {
+        "clavier": "clavier",
+        "instrument": "instrument",
+        "voix": "chant"
+      },
+      "deuxPortees": "deux portées",
+      "paroles": "avec paroles",
+      "droite": "main droite",
+      "gauche": "main gauche",
+      "apercuTitre": "Aperçu des premières mesures",
+      "apercuImpossible": "Ces parties ne peuvent pas être lues ensemble : décochez-en une.",
+      "uneSeule": "Une partie reprise telle quelle.",
+      "deuxMains": "Deux parties réunies en grande portée.",
+      "partie": "Partie {{n}}"
+    },
+    "scan": {
+      "surtitre": "Reconnaissance",
+      "titre": "Scanner une partition",
+      "aide": "Choisissez la photo d’une partition, ou un PDF : le fichier est envoyé au service de reconnaissance, qui le rend en MusicXML. Comptez une à plusieurs minutes par page. La lecture n’est jamais parfaite — l’idée est qu’elle fasse le gros de la saisie, et que vous corrigiez le reste dans l’éditeur.",
+      "choisir": "Choisir une photo ou un PDF",
+      "formats": "Photo ou scan (JPEG, PNG, HEIC), ou un PDF : toutes ses pages sont lues et réunies en une seule partition. Une page bien à plat, bien éclairée et cadrée droit change tout au résultat.",
+      "pages": "{{n}} pages analysées",
+      "annuler": "Annuler le scan",
+      "file": "{{n}} scan(s) avant celui-ci",
+      "echecTitre": "La reconnaissance a échoué",
+      "injoignable": "Le service de reconnaissance ne répond pas.",
+      "illisible": "Le MusicXML renvoyé par le service n’a pas pu être lu.",
+      "indispoTitre": "Service indisponible",
+      "indispo": "Le service de reconnaissance n’est pas joignable. Le reste de la page fonctionne normalement : l’import d’un fichier MusicXML ou MIDI, lui, n’en a pas besoin.",
+      "lu": "Ce qui a été lu",
+      "resume": "{{mesures}} mesures · {{notes}} notes · {{accords}} notes d’accord",
+      "douteTitre": "Mesures à vérifier",
+      "doute": "{{n}} mesure(s) ne tombent pas juste : ce sont presque toujours des mesures mal lues.",
+      "toutesJustes": "Toutes les mesures tombent juste. Cela ne garantit pas les hauteurs, mais c’est bon signe.",
+      "apercu": "Voir ce que le moteur a cru lire",
+      "apercuAlt": "Image d’analyse produite par la reconnaissance",
+      "ecrasement": "La partition ouverte n’est pas enregistrée : elle sera remplacée.",
+      "remplacer": "Remplacer la partition",
+      "recommencer": "Essayer un autre fichier",
+      "titreDefaut": "Partition scannée",
+      "aVerifier": "À vérifier ({{n}}) :",
+      "oublierDoute": "Ne plus signaler les mesures à vérifier",
+      "enCours": "reconnaissance en cours",
+      "terminee": "reconnaissance terminée",
+      "tropLong": "La reconnaissance prend trop de temps.",
+      "echec": "La reconnaissance a échoué."
+    },
+    "import": {
+      "plusieursParties": "Le fichier contient plusieurs instruments : un seul a été repris.",
+      "fusionImpossible": "Les deux parties choisies n’ont pas pu être réunies (nombre de mesures ou unité de temps différents) : seule la première a été reprise.",
+      "partieClavierRetenue": "C’est la partie de piano qui a été retenue.",
+      "partieInstrumentRetenue": "Une partie instrumentale a été retenue ; les parties chantées ont été écartées.",
+      "partieVoixRetenue": "Toutes les parties sont chantées : la première a été reprise.",
+      "partiesFusionnees": "Les deux portées étaient notées comme deux instruments séparés : elles ont été réunies en grande portée.",
+      "plusPorteesQueDeux": "Plus de deux portées : seules la clé de sol et la clé de fa ont été reprises.",
+      "plusDeDeuxVoix": "Plus de deux voix sur une portée : les voix suivantes ont été écartées.",
+      "notesDAgrement": "Les notes d’agrément (petites notes) ont été écartées.",
+      "articulations": "Les articulations et les ornements ne sont pas repris.",
+      "accordsSimplifies": "Une note d’accord sans note à laquelle se rattacher a été écartée.",
+      "dureesInconnues": "Certaines durées (triples croches ou plus) ont été approchées.",
+      "mesuresIncompletes": "Certaines mesures ne tombent pas juste par rapport au chiffrage : elles ont été gardées telles quelles.",
+      "nuances": "Les nuances et les soufflets ne sont pas repris.",
+      "sautsTexte": "Les renvois écrits (D.C., D.S., *Fine*, *Coda*) ne sont pas repris : le morceau se joue sans eux.",
+      "liaisonsPhrase": "Les liaisons de phrasé ne sont pas reprises (les liaisons de prolongation, si).",
+      "pointsDOrgue": "Les points d’orgue ne sont pas repris.",
+      "arpeges": "Les signes d’arpège ne sont pas repris : les notes sont plaquées.",
+      "indications": "Les indications écrites (tempo, « cresc. », « dim. »…) ne sont pas reprises.",
+      "changementsEnCours": "Le fichier change de chiffrage en cours de morceau : le chiffrage retenu est celui qui couvre le plus de musique. Les changements d’armure, eux, ont été repris.",
+      "clesInconnues": "Une clé du fichier n’est pas reprise (percussion ou tablature) : la portée garde la clé qui précède.",
+      "midiPercussions": "Les percussions ne sont pas reprises.",
+      "midiTempsReel": "Le fichier est compté en temps réel (SMPTE), sans noire de référence : le rythme a été déduit à 120 à la noire.",
+      "midiArrondiDouble": "Le rythme a été arrondi à la double croche : les triolets et les rythmes joués librement sont approchés.",
+      "midiArrondiCroche": "Le rythme a été arrondi à la croche : les valeurs plus courtes sont approchées.",
+      "midiChiffrageAbsent": "Le fichier n’indique pas de chiffrage : la partition est en 4/4.",
+      "midiTonaliteDevinee": "Le fichier n’indique pas la tonalité : elle a été devinée d’après les notes.",
+      "midiMainsDevinees": "Le fichier ne sépare pas les mains : les notes à partir du do central vont à la main droite, les plus graves à la main gauche.",
+      "midiPistesReunies": "Plusieurs pistes ont été réunies sur les deux portées, partagées au do central.",
+      "midiPedale": "La pédale n’est pas notée : les durées écrites sont celles des touches enfoncées.",
+      "midiTempoVariable": "Le tempo change en cours de morceau : seul le tempo de départ est repris.",
+      "midiNotesRaccourcies": "Certaines notes tenues ont été raccourcies : une portée ne garde que deux voix.",
+      "midiTriolets": "Des triolets ont été reconnus : vérifiez-les, un rythme joué librement peut en faire apparaître à tort.",
+      "midiLevee": "Le morceau commence par une levée : la première mesure est plus courte que les suivantes.",
+      "midiReprisesRepliees": "Une section jouée deux fois a été repliée en barres de reprise : la musique entendue est la même, la partition est plus courte. Le réglage « Reprises » permet de s’en passer."
+    },
+    "partage": {
+      "relais": {
+        "sonde": "Connexion au service de partage…",
+        "aide": "Les deux appareils doivent avoir accès à Internet. La partition ne reste pas sur le serveur : elle est effacée dès qu'elle est reçue, et au plus tard au bout de trois minutes.",
+        "versQr": "Passer par le QR code",
+        "depot": "Préparation du partage…",
+        "votreCode": "Code à saisir sur l'autre appareil",
+        "expire": "Ce code expire dans {{s}} s",
+        "attente": "En attente de l'autre appareil…",
+        "annuler": "Annuler le partage",
+        "saisissez": "Entrez le code à 4 chiffres affiché sur l'autre appareil",
+        "recuperer": "Récupérer la partition",
+        "recuperation": "Récupération…"
+      },
+      "surtitre": "Échange",
+      "titre": "Partager entre deux appareils",
+      "aide": "La partition passe directement d’un appareil à l’autre, sans serveur et sans quitter votre réseau. Choisissez de quel côté vous êtes : l’appareil qui a la partition l’envoie, l’autre la reçoit.",
+      "memeReseau": "Les deux appareils doivent être sur le même réseau Wi-Fi.",
+      "envoyer": "Envoyer « {{titre}} »",
+      "recevoir": "Recevoir une partition",
+      "montrezOffre": "Montrez ce code à l’autre appareil",
+      "montrezReponse": "Montrez ce code en retour",
+      "scannerOffre": "Scanner le code de l’autre appareil",
+      "scannerReponse": "Scanner le code en retour",
+      "viserOffre": "Visez le code de l’appareil qui envoie",
+      "viserReponse": "Visez le code affiché en retour",
+      "attendezScan": "Laissez l’autre appareil scanner ce code. Il affichera alors le même code de vérification que celui ci-dessous.",
+      "sansCamera": "Ce navigateur ne sait pas lire un QR code : collez le code de l’autre appareil.",
+      "sansCameraHttp": "Le scan demande une page servie en HTTPS (ou sur localhost) : sans cela le navigateur n’ouvre ni la caméra ni le lecteur de codes. Collez le code de l’autre appareil.",
+      "collerPlutot": "Coller le code à la main",
+      "collezIci": "Code de l’autre appareil",
+      "valider": "Valider ce code",
+      "copier": "Copier mon code",
+      "copie": "Copié",
+      "expire": "Ce code expire dans {{s}} s.",
+      "annuler": "Annuler",
+      "comparez": "Le même code s’affiche-t-il sur l’autre appareil ?",
+      "codeVerif": "Code de vérification",
+      "comparezAide": "S’il diffère, un autre appareil s’est interposé : répondez « non, différents » et recommencez.",
+      "memeCode": "Oui, les mêmes",
+      "codeDifferent": "Non, différents",
+      "envoiEnCours": "Envoi en cours",
+      "receptionEnCours": "Réception en cours",
+      "patience": "Ouverture du canal…",
+      "octets": "{{fait}} / {{total}} octets",
+      "envoyee": "Partition envoyée.",
+      "recue": "Partition reçue.",
+      "resume": "{{titre}} · {{n}} mesures",
+      "ouvrir": "Ouvrir cette partition",
+      "pasEnregistree": "Elle n’est pas encore enregistrée : utilisez « Enregistrer » dans la barre du document.",
+      "reessayer": "Recommencer",
+      "qrAria": "Code d’appairage en QR code",
+      "erreurs": {
+        "codeOffre": "Ce code est une offre : les deux appareils veulent envoyer. L’un des deux doit choisir « Recevoir ».",
+        "codeReponse": "Ce code est une réponse : les deux appareils attendent. L’un des deux doit choisir « Envoyer ».",
+        "adresseAutre": "L’autre appareil n’a trouvé aucune adresse locale — il n’est peut-être pas sur ce réseau Wi-Fi.",
+        "canalNonOuvert": "Le canal ne s’est pas ouvert : les deux appareils doivent être sur le même réseau Wi-Fi.",
+        "abandonne": "Appairage abandonné.",
+        "navigateur": "Le partage demande un navigateur.",
+        "memeReseau": "Les deux appareils doivent être sur le même réseau Wi-Fi, et ce réseau doit autoriser les appareils à se parler.",
+        "canalEchoue": "Le canal a échoué.",
+        "aucuneAdresse": "Aucune adresse locale trouvée — un VPN est peut-être actif, ou ce réseau isole les appareils.",
+        "codeExpire": "Ce code a expiré. Demandez-en un nouveau.",
+        "tropVolumineuse": "Cette partition est trop volumineuse.",
+        "versionPartage": "Les deux appareils n’emploient pas la même version du partage — mettez-les à jour.",
+        "typeInattendu": "Type de données inattendu.",
+        "tailleImpossible": "Taille annoncée impossible.",
+        "condensatInvalide": "Condensat annoncé invalide.",
+        "decompressionNavigateur": "Ce navigateur ne sait pas décompresser — mettez-le à jour.",
+        "tailleDifferente": "Taille reçue différente de l’annonce.",
+        "decompressionEchouee": "Données illisibles : la décompression a échoué.",
+        "nonConforme": "Les données reçues ne correspondent pas à ce qui était annoncé.",
+        "partitionIllisible": "Partition illisible.",
+        "enteteLongue": "Entête anormalement longue.",
+        "incompletes": "Données reçues incomplètes.",
+        "illisibles": "Données reçues illisibles.",
+        "plusDeReponse": "Plus de réponse de l’autre appareil.",
+        "canalFerme": "Le canal s’est fermé.",
+        "refusee": "L’autre appareil a refusé la partition.",
+        "enteteAttendue": "Entête attendue, données reçues.",
+        "tronconAttendu": "Tronçon attendu, texte reçu.",
+        "tropDeDonnees": "Plus de données qu’annoncé.",
+        "canalFermeEnvoi": "Le canal s’est fermé pendant l’envoi.",
+        "versionRecente": "Cette partition vient d’une version plus récente du site — mettez cet appareil à jour.",
+        "partitionInvalide": "Ce n’est pas une partition valide.",
+        "qrNonSupporte": "Ce navigateur ne sait pas lire un QR code — collez le code à la place.",
+        "camera": "La caméra n’a pas démarré.",
+        "scanInterrompu": "Scan interrompu.",
+        "echec": "Le partage a échoué.",
+        "recuperation": "La récupération a échoué.",
+        "relaisInjoignable": "Le service de partage ne répond pas. Vous pouvez passer par le QR code.",
+        "enteteIllisible": "Entête illisible.",
+        "codeIllisible": "Ce code est incomplet ou mal copié."
+      }
+    },
+    "messages": {
+      "enregistree": "Partition enregistrée dans ce navigateur.",
+      "importee": "Partition importée.",
+      "importRate": "Ce fichier n’a pas pu être lu comme du MusicXML.",
+      "fichierTropGros": "Fichier trop volumineux (8 Mo maximum).",
+      "sansTitre": "Partition sans titre",
+      "texteApplique": "Partition remplacée par le texte.",
+      "recue": "Partition reçue de l’autre appareil. Elle n’est pas encore enregistrée."
+    },
+    "son": {
+      "instrument": "Instrument",
+      "piano": "Piano",
+      "pianoDroit": "Piano droit",
+      "pianoFm": "Piano FM",
+      "clavecin": "Clavecin",
+      "accordeon": "Accordéon",
+      "guitare": "Guitare",
+      "synthese": "Synthé",
+      "etatSynthese": "Synthétiseur",
+      "etatGuitare": {
+        "absent": "",
+        "chargement": "Chargement de la guitare…",
+        "pret": "Guitare classique échantillonnée (domaine public)",
+        "indisponible": "Échantillons de guitare absents : le son du site prend le relais"
+      },
+      "etatClavecin": {
+        "absent": "",
+        "chargement": "Chargement du clavecin…",
+        "pret": "Clavecin échantillonné (domaine public)",
+        "indisponible": "Échantillons de clavecin absents : le son du site prend le relais"
+      },
+      "etatAccordeon": {
+        "absent": "",
+        "chargement": "Chargement de l'accordéon…",
+        "pret": "Accordéon échantillonné, son tenu (domaine public)",
+        "indisponible": "Échantillons d'accordéon absents : le son du site prend le relais"
+      },
+      "etatPianoDroit": {
+        "absent": "",
+        "chargement": "Chargement du piano droit…",
+        "pret": "Kawai droit échantillonné, 88 touches (domaine public)",
+        "indisponible": "Échantillons de piano droit absents : le son du site prend le relais"
+      },
+      "etatPianoFm": {
+        "absent": "",
+        "chargement": "Chargement du piano électrique…",
+        "pret": "Piano électrique FM, imitation du DX7 (domaine public)",
+        "indisponible": "Échantillons de piano électrique absents : le son du site prend le relais"
+      },
+      "etat": {
+        "absent": "",
+        "chargement": "Chargement du piano…",
+        "pret": "Steinway échantillonné (domaine public)",
+        "indisponible": "Échantillons absents : le synthétiseur prend le relais"
+      },
+      "mesSons": "Mes sons…",
+      "mesSonsAide": "Jouer la partition avec un son de la bibliothèque (timbre ou patch du synthé) ; le choix est enregistré avec la partition.",
+      "etatMesSons": {
+        "loading": "Préparation du son…",
+        "ready": "Son de Mes sons",
+        "unavailable": "Son indisponible : le son du site prend le relais"
+      },
+      "mainGauche": "Son de la main gauche",
+      "mainGaucheAide": "La main gauche peut jouer un autre son de Mes sons (une basse du synthé sous un timbre, par exemple) ; le choix est enregistré avec la partition.",
+      "mainGaucheMeme": "M.G. : même son",
+      "mainGaucheSon": "M.G. : {{name}}",
+      "volumes": "Volume par main",
+      "volumesAide": "Équilibre des deux mains à la lecture, enregistré avec la partition. Double-clic : 100 %.",
+      "volume": {
+        "droite": "M.D.",
+        "gauche": "M.G."
+      }
+    },
+    "aimant": {
+      "titre": "Aimant",
+      "1": "Au temps",
+      "2": "Au demi-temps",
+      "4": "Au quart de temps",
+      "8": "Au huitième de temps"
+    },
+    "manche": {
+      "aria": "Manche de guitare, accordage standard, 19 cases : la note lue et l’accompagnement tenu y sont allumés.",
+      "autres": "Autres places de la note sélectionnée",
+      "titre": "Sur le manche",
+      "vide": "{{corde}} corde à vide",
+      "case": "{{corde}} corde, case {{case}}",
+      "montree": "— la place montrée pendant la lecture",
+      "aussi": "Aussi :",
+      "hors": {
+        "grave": "Trop grave pour la guitare (Mi 2 à Si 5) : la note sonne quand même, mais n’a pas de place sur le manche.",
+        "aigu": "Trop aiguë pour la guitare (Mi 2 à Si 5) : la note sonne quand même, mais n’a pas de place sur le manche."
+      }
+    },
+    "editeur": {
+      "surtitre": "Écrire",
+      "fermer": "Fermer",
+      "precedente": "Mesure précédente",
+      "suivante": "Mesure suivante",
+      "contexte": "Autour de la mesure"
+    },
+    "texte": {
+      "surtitre": "Saisie",
+      "titre": "Partition en texte",
+      "ongletTexte": "Texte",
+      "ongletPartition": "Partition",
+      "apercu": "Aperçu",
+      "ligne": "Ligne {{n}}",
+      "aucuneErreur": "Aucune erreur : la partition peut être appliquée.",
+      "erreursRestantes": "Le texte contient encore {{n}} erreur(s) ; l’aperçu montre ce qui est lisible.",
+      "voirErreurs": "Voir les erreurs",
+      "appliquer": "Appliquer",
+      "annuler": "Annuler",
+      "aide": "Toute la notation est expliquée dans l’onglet",
+      "pertesTitre": "Ce que le texte ne reprend pas",
+      "pertes": {
+        "silencesCaches": "Silences invisibles de remplissage : ils deviennent des silences ordinaires.",
+        "porteeCroisee": "Notes écrites sur l’autre portée : elles reviennent sur la portée de leur main.",
+        "nolets": "N-olets autres que des triolets complets de noires, croches ou doubles croches.",
+        "doigtesTriolet": "Doigtés posés sur des notes de triolet.",
+        "liaisonsTriolet": "Liaisons à l’intérieur d’un triolet."
+      },
+      "erreurs": {
+        "dureeManquante": "« {{jeton}} » : durée manquante (par exemple C4:4).",
+        "dureeIllisible": "« {{jeton}} » : durée « {{duree}} » inconnue (1, 2, 4, 8, 16, avec un point éventuel, ou n3, c3, d3).",
+        "doigteIllisible": "« {{jeton}} » : doigté « {{doigte}} » invalide (1 à 5).",
+        "doigteTriolet": "« {{jeton}} » : pas de doigté sur un triolet.",
+        "trioletTroisNotes": "« {{jeton}} » : un triolet compte trois notes, séparées par des virgules.",
+        "virgulesSansTriolet": "« {{jeton}} » : les virgules sont réservées aux triolets (n3, c3, d3).",
+        "silenceEnAccord": "« {{jeton}} » : un silence ne peut pas faire partie d’un accord.",
+        "tropDeNotes": "« {{jeton}} » : {{max}} notes au plus dans un accord.",
+        "noteIllisible": "« {{jeton}} » : note « {{note}} » illisible (lettre A à G, octave 0 à 8, puis # b bb x ou /).",
+        "numeroMesure": "« Mesure {{valeur}} » : un numéro de mesure est attendu.",
+        "tropDeMesures": "{{max}} mesures au plus.",
+        "tropDEvenements": "{{max}} notes et silences au plus par voix dans une mesure.",
+        "ligneIllisible": "« {{texte}} » : ligne incomprise (attendu : « clé: valeur », « Mesure n » ou une voix MD:, MD2:, MG:, MG2:).",
+        "voixHorsMesure": "{{voix}} : écrire d’abord « Mesure 1 ».",
+        "voixEnDouble": "{{voix}} est écrite deux fois dans la mesure {{mesure}}.",
+        "tonalite": "Tonalité « {{valeur}} » inconnue (par exemple C, Cm, Bbm, F#).",
+        "chiffrage": "Chiffrage « {{valeur}} » invalide (par exemple 4/4, 3/4, 6/8).",
+        "cles": "Clés illisibles : « {{valeur}} ». Attendu « sol fa », ou « MG sol ».",
+        "reprise": "Reprise illisible : « {{valeur}} ». Attendu « ouvre », « ferme », ou « ferme x3 ».",
+        "volta": "Fin alternative illisible : « {{valeur}} ». Attendu « 1 debut », « 2 debut fin ».",
+        "repriseHorsMesure": "Une reprise doit être écrite sous un « Mesure N ».",
+        "tempo": "Tempo « {{valeur}} » invalide (nombre entier de 20 à 300).",
+        "niveau": "Niveau « {{valeur}} » invalide (1 à 5).",
+        "cleInconnue": "« {{cle}} » : information inconnue (titre, auteur, tonalite, chiffrage, cles, reprise, volta, tempo, niveau).",
+        "aucuneMesure": "Aucune mesure : commencer par « Mesure 1 ».",
+        "mesureIncomplete": "Mesure {{mesure}}, {{voix}} : {{temps}} temps sur {{attendu}}.",
+        "mesureTropLongue": "Mesure {{mesure}}, {{voix}} : {{temps}} temps, pour {{attendu}} dans la mesure.",
+        "partitionInvalide": "La partition dépasse ce que le site sait représenter."
+      },
+      "ongletAide": "Aide",
+      "doc": {
+        "structureTitre": "Structure",
+        "structure": "D’abord l’en-tête, une information par ligne. Puis chaque mesure : une ligne « Mesure n », suivie d’une ligne par voix.",
+        "md": "main droite",
+        "mg": "main gauche",
+        "voix2": "voix 2 de la main droite / gauche, sur la même portée (facultative) ; chaque voix remplit la mesure à elle seule",
+        "enteteTitre": "En-tête",
+        "tonalite": "tonalité : lettre, altération éventuelle (# ou b), m pour mineur — C, Cm, Bbm, F#",
+        "chiffrage": "chiffrage : nombre de temps / unité de temps (4 = noire, 8 = croche) — 4/4, 3/4, 6/8",
+        "tempo": "tempo : noires par minute (20 à 300)",
+        "niveau": "niveau de difficulté (1 à 5) ; titre et auteur s’écrivent de la même façon",
+        "noteTitre": "Écrire une note",
+        "lettreOctave": "lettre A à G (majuscule ou minuscule), puis l’octave ; le do central est C4",
+        "dieseBemol": "altération après l’octave : # dièse, b bémol",
+        "doubles": "x double dièse, bb double bémol",
+        "becarre": "/ bécarre",
+        "silence": "_ à la place de la note : un silence",
+        "accord": "accord : notes reliées par +",
+        "doigte": "doigté (facultatif) : @ suivi du doigt, 1 à 5",
+        "liaison": "liaison (facultative) : ~ lie la note à la suivante, même au-delà de la barre",
+        "regleAlterations": "Comme sur le papier, une altération vaut jusqu’à la fin de la mesure : après E4b, un E4 de la même mesure est encore un mi bémol. Écrire E4/ pour revenir au mi naturel. L’armure de la tonalité s’applique aussi.",
+        "tempsTitre": "Temps",
+        "points": "un point après le chiffre pointe la note (deux points : doublement pointée)",
+        "trioletTitre": "Triolets",
+        "triolet": "Les trois notes du triolet sont séparées par des virgules, suivies du type de triolet. Pas de doigté sur un triolet.",
+        "n3": "triolet de noires : dure une blanche",
+        "c3": "triolet de croches : dure une noire",
+        "d3": "triolet de doubles croches : dure une croche",
+        "trioletAccord": "une note du triolet peut être un accord ou un silence",
+        "controleTitre": "Contrôle",
+        "controle": "Chaque voix de chaque mesure doit remplir exactement le chiffrage. Les erreurs sont listées sous le texte avec leur ligne ; « Appliquer » reste désactivé tant qu’il en reste.",
+        "forme": "<note>:<temps>@<doigté>~"
+      },
+      "tempoApercu": "♩ = {{tempo}}",
+      "departApercu": "Depuis la mesure {{n}}",
+      "cliquerMesure": "Cliquer une mesure pour commencer la lecture à cet endroit."
+    },
+    "midi": {
+      "titre": "Lecteur MIDI",
+      "fermer": "Fermer le lecteur MIDI",
+      "ouvrir": "Ouvrir un fichier MIDI",
+      "autre": "Ouvrir un autre fichier",
+      "aide": "Écoutez un fichier .mid tel qu’il a été enregistré : les touches s’allument au fil du morceau.",
+      "tempoVariable": "tempo variable",
+      "nbNotes": "{{n}} notes",
+      "position": "Position dans le morceau",
+      "vitesse": "Vitesse",
+      "pistes": "Pistes",
+      "piste": "Piste {{n}}",
+      "batterie": "batterie, non jouée",
+      "illisible": "Ce fichier n’a pas pu être lu comme un fichier MIDI.",
+      "sansNotes": "Ce fichier MIDI ne contient aucune note à jouer au piano.",
+      "limites": "Le morceau joue avec le son choisi dans « Ce qui sonne », tel qu’il est écrit dans le fichier : rien n’est arrondi. Les percussions ne sont pas jouées.",
+      "familles": {
+        "0": "piano",
+        "1": "percussions chromatiques",
+        "2": "orgue",
+        "3": "guitare",
+        "4": "basse",
+        "5": "cordes",
+        "6": "ensemble",
+        "7": "cuivres",
+        "8": "anches",
+        "9": "flûtes",
+        "10": "synthé solo",
+        "11": "nappe de synthé",
+        "12": "effets de synthé",
+        "13": "instruments du monde",
+        "14": "percussions",
+        "15": "effets sonores"
+      },
+      "versPartition": "En faire une partition",
+      "arrondi": "Arrondir le rythme à la",
+      "pas": {
+        "6": "double croche",
+        "12": "croche"
+      },
+      "aideImport": "Les pistes cochées deviennent les deux portées ; la partition actuelle de la page est remplacée (pensez à l’enregistrer d’abord).",
+      "rienPerdu": "Tout a été repris.",
+      "exporter": "Exporter la partition en MIDI",
+      "exporterAide": "Télécharge la partition de la page en fichier .mid (une piste par main), pour l’ouvrir dans GarageBand, Logic, MuseScore…",
+      "triolets": "Reconnaître les triolets",
+      "reprises": "Reprises",
+      "reprisesAide": "Replier une section jouée deux fois en barres de reprise."
+    },
+    "entrainement": {
+      "aide": "Entraînement : cliquez « S’entraîner », puis jouez sur votre clavier MIDI la note ou l’accord surligné. Les touches à jouer s’allument sur le clavier ci-dessous.",
+      "aJouer": "À jouer : {{notes}}",
+      "fautes": "{{n}} fausse(s) note(s)",
+      "fausse": "{{note}} n’était pas attendu",
+      "bilan": "Terminé : {{attaques}} attaques jouées, {{fautes}} fausse(s) note(s).",
+      "rien": "Rien à jouer pour cette main à partir de cette mesure."
+    },
+    "ouvrir": {
+      "surtitre": "Provenance",
+      "titre": "Ouvrir une partition",
+      "fermer": "Fermer la fenêtre",
+      "sources": "D’où vient la partition",
+      "mesPartitions": "Mes partitions",
+      "exemples": "Exemples du site",
+      "exemplesAide": "Les partitions fournies avec le site. Elles s’ouvrent sans être enregistrées : votre travail dessus devient une partition à vous.",
+      "fichier": "Un fichier",
+      "photo": "Une photo",
+      "deposer": "Choisir un fichier",
+      "formats": "MusicXML (.musicxml, .mxl) ou MIDI (.mid, .midi, .kar, .rmi)",
+      "choisirFichier": "Choisir un fichier",
+      "autreFichier": "Changer de fichier",
+      "ecouterTitre": "Écouter d’abord",
+      "ecouterAide": "le fichier tel qu’il a été enregistré",
+      "conversionTitre": "En faire une partition",
+      "conversionAide": "réglages de conversion",
+      "xmlDirect": "Un MusicXML est déjà une partition : il s’ouvre dès qu’il est choisi. Un fichier MIDI, lui, ne dit pas ses durées écrites — il s’écoute et se règle ici d’abord.",
+      "ecrasement": "La partition ouverte n’est pas enregistrée : elle sera remplacée.",
+      "commePartition": "Ouvrir comme partition",
+      "sousPhoto": "scan"
+    },
+    "enr": {
+      "titre": "Sous quel nom, et où ?",
+      "nom": "Nom",
+      "nomAide": "Titre dans « Mes partitions », et nom du fichier :",
+      "ici": "Dans ce navigateur",
+      "ecraser": "Écraser",
+      "copie": "Copie",
+      "iciAide": "« Écraser » remplace l’enregistrement existant — sous ce nom, s’il a changé. « Copie » en crée un second.",
+      "iciAidePremiere": "Cette partition n’est pas encore enregistrée ici : les deux boutons l’enregistrent pour la première fois.",
+      "enFichier": "En fichier",
+      "mxl": "MusicXML compressé",
+      "pied": "La fenêtre se ferme dès qu’une destination est choisie."
+    },
+    "impr": {
+      "pdf": "PDF",
+      "titre": "Imprimer, ou enregistrer en PDF",
+      "papier": "Papier",
+      "portrait": "Portrait",
+      "paysage": "Paysage",
+      "aides": "Sur le papier",
+      "resume": "{{pages}} page(s) · {{mesures}} mesures par système · portée de {{rastral}} mm.",
+      "aide": "La fenêtre d’impression du navigateur s’ouvre : choisissez votre imprimante, ou « Enregistrer au format PDF » pour obtenir un fichier.",
+      "lancer": "Imprimer",
+      "page": "page",
+      "mesures": "mes."
+    },
+    "serveur": {
+      "fichierTropLourd": "Fichier trop lourd : {{max}} Mo au plus.",
+      "requeteInvalide": "Requête invalide.",
+      "imageManquante": "Aucune image reçue.",
+      "fichierVide": "Fichier vide.",
+      "scanInconnu": "Scan inconnu ou expiré.",
+      "aucunMusicXml": "Aucun MusicXML pour ce scan.",
+      "aucunApercu": "Aucun aperçu pour ce scan.",
+      "fileSaturee": "{{n}} scans déjà en file ; réessayez dans quelques minutes.",
+      "limiteScans": "Limite de {{n}} scans par heure atteinte.",
+      "pdfIllisible": "PDF illisible, protégé ou tronqué.",
+      "pdfVide": "PDF vide.",
+      "pdfNonSupporte": "Le serveur ne lit pas les PDF : envoyez une image (JPEG, PNG).",
+      "pdfTropDePages": "Ce PDF a {{pages}} pages, le service en accepte {{max}} au plus par scan : découpez-le.",
+      "imageHeic": "Fichier illisible comme image : le serveur ne sait pas lire le HEIC.",
+      "imageIllisible": "Fichier illisible comme image.",
+      "imageTropPetite": "Image trop petite ({{largeur}}×{{hauteur}}) : il faut au moins 400 px de côté.",
+      "aucunePortee": "Aucune portée n’a été trouvée sur l’image. Cadrez la page entière, sans angle ni ombre portée.",
+      "porteesFloues": "Les portées n’ont pas pu être mesurées : la photo est probablement trop petite ou trop floue. Reprenez-la de plus près, bien à plat et bien éclairée.",
+      "memoire": "Le moteur de reconnaissance a manqué de mémoire. Essayez une image de plus faible résolution.",
+      "moteurConfiguration": "Le moteur de reconnaissance n’est pas correctement installé sur le serveur.",
+      "pdfMoteur": "Ce moteur ne lit pas les PDF : envoyez une image (JPEG, PNG).",
+      "moteurInacheve": "Le moteur de reconnaissance ne s’est pas terminé.",
+      "interrompue": "Reconnaissance interrompue après {{s}} s.",
+      "moteurEchec": "La reconnaissance a échoué (code {{code}}) : {{detail}}",
+      "sansMusicXml": "Le moteur s’est terminé sans écrire de MusicXML. {{detail}}",
+      "mxlSansMusicXml": "Archive .mxl sans MusicXML.",
+      "erreurInterne": "Erreur interne du service : {{detail}}",
+      "partitionTropVolumineuse": "Partition trop volumineuse : {{max}} Mo au plus.",
+      "aucunePartitionCode": "Aucune partition sous ce code. Il est peut-être expiré, déjà récupéré, ou mal saisi.",
+      "depotInconnu": "Dépôt inconnu ou oublié.",
+      "depotVide": "Dépôt vide.",
+      "codeQuatreChiffres": "Le code doit être composé de quatre chiffres.",
+      "codePris": "Ce code est déjà pris ; un autre va être essayé.",
+      "relaisInactif": "Le relais est désactivé sur ce service.",
+      "relaisSature": "Trop de partages en cours ; réessayez dans trois minutes.",
+      "limitePartages": "Limite de {{n}} partages par heure atteinte.",
+      "tropDeCodes": "Trop de codes erronés ; patientez avant de réessayer.",
+      "statut": "Le service a répondu {{status}}."
+    },
+    "catalogue": {
+      "hymne-a-la-joie": {
+        "titre": "Hymne à la joie",
+        "auteur": "Beethoven"
+      },
+      "au-clair-de-la-lune": {
+        "titre": "Au clair de la lune",
+        "auteur": "Traditionnel français"
+      },
+      "frere-jacques": {
+        "titre": "Frère Jacques",
+        "auteur": "Traditionnel"
+      },
+      "mecanismes": {
+        "titre": "Mécanismes — armure, triolets, deux voix",
+        "auteur": "Exemple de gravure"
+      }
+    }
+  },
+  "midi": {
+    "activer": "Clavier MIDI",
+    "aide": "Brancher un clavier MIDI : ce que vous jouez sonne et s’allume sur les claviers du site.",
+    "demande": "Autorisation…",
+    "aucun": "Aucun clavier branché",
+    "desactiver": "Débrancher le site du clavier MIDI",
+    "refuse": "MIDI refusé",
+    "refuseAide": "L’accès au clavier MIDI a été refusé. Autorisez-le dans les réglages du site de votre navigateur (icône à gauche de l’adresse), puis cliquez à nouveau.",
+    "erreur": "MIDI indisponible",
+    "erreurAide": "Le clavier MIDI n’a pas pu être ouvert. Vérifiez qu’il est branché, puis cliquez à nouveau.",
+    "nonSupporte": "MIDI indisponible",
+    "nonSupporteAide": "Ce navigateur ne gère pas les claviers MIDI (Safari, notamment). Utilisez Chrome, Edge ou Firefox."
+  },
+  "langue": {
+    "choisir": "Langue de l'interface",
+    "fr": "Français",
+    "en": "English (anglais)",
+    "it": "Italiano (italien)"
+  },
+  "maj": {
+    "disponible": "Une nouvelle version de CCMusic est disponible.",
+    "casse": "L'application doit être rechargée pour continuer à fonctionner.",
+    "recharger": "Recharger"
+  },
+  "commun": {
+    "enConstruction": "Section en cours d'intégration",
+    "chargement": "Chargement…",
+    "ou": "ou"
+  },
+  "accueil": {
+    "surtitre": "Comprendre, façonner, jouer, écrire",
+    "titre": "La musique, de la note au son",
+    "intro": "Le solfège appliqué au clavier, l'anatomie d'un timbre, des synthétiseurs analogique et modulaire, et un éditeur de partitions qui joue avec vos propres sons. Gratuit, sans compte, utilisable hors ligne.",
+    "ouvrir": "Ouvrir",
+    "theorie": {
+      "titre": "Théorie",
+      "texte": "Notes, gammes et accords, expliqués sur un clavier et à écouter tout de suite."
+    },
+    "timbre": {
+      "titre": "Timbre",
+      "texte": "Voir de quoi un son est fait, le modifier partiel par partiel, et fabriquer votre son de base."
+    },
+    "synthe": {
+      "titre": "Synthé",
+      "texte": "Un synthétiseur analogique, un rack modulaire et un looper, jouables au clavier MIDI."
+    },
+    "partition": {
+      "titre": "Partition",
+      "texte": "Écrire, importer, scanner, imprimer et écouter une partition, avec le son de votre choix."
+    },
+    "sons": "Vos timbres et vos patchs, réunis en un seul endroit."
+  },
+  "introuvable": {
+    "titre": "Page introuvable",
+    "texte": "Cette adresse ne correspond à aucune page de CCMusic.",
+    "retour": "Retour à l'accueil"
+  },
+  "seo": {
+    "accueil": {
+      "titre": "CCMusic",
+      "description": "CCMusic : solfège, gammes et accords, explorateur de timbre, synthétiseurs analogique et modulaire, éditeur de partitions."
+    },
+    "theorie": {
+      "titre": "Théorie",
+      "description": "Solfège, gammes et accords expliqués sur un clavier de piano."
+    },
+    "timbre": {
+      "titre": "Timbre",
+      "description": "Explorer et modifier le timbre d'un son par synthèse additive."
+    },
+    "synthe": {
+      "titre": "Synthé",
+      "description": "Synthétiseurs analogique et modulaire, looper, jouables en MIDI.",
+      "analogique": {
+        "titre": "Synthé analogique"
+      },
+      "modulaire": {
+        "titre": "Synthé modulaire"
+      }
+    },
+    "partition": {
+      "titre": "Partition",
+      "description": "Éditeur de partitions pour piano : écrire, importer, scanner, imprimer, écouter."
+    },
+    "sons": {
+      "titre": "Mes sons",
+      "description": "Bibliothèque de timbres et de patchs."
+    },
+    "pratique": {
+      "titre": "Hour tracker",
+      "description": "Suivi des heures de pratique."
+    },
+    "introuvable": {
+      "titre": "Page introuvable"
+    },
+    "accords": {
+      "titre": "Explorer les accords",
+      "description": "Explorer différents accords et les afficher sur un clavier de piano."
+    },
+    "gammes": {
+      "titre": "Explorer les gammes",
+      "description": "Explorer gammes et modes, le cercle des quintes et l'harmonisation, sur un clavier de piano."
+    },
+    "lecons": {
+      "notes": {
+        "titre": "Solfège : les notes",
+        "description": "Les noms des notes, les altérations, les tons et les demi-tons."
+      },
+      "fonctions": {
+        "titre": "Solfège : les fonctions des notes",
+        "description": "Tonique, dominante, sensible : la fonction de chaque note dans une gamme."
+      },
+      "gammes": {
+        "titre": "Solfège : les gammes",
+        "description": "Comment se construisent les gammes majeures, mineures et les modes."
+      },
+      "accords": {
+        "titre": "Solfège : les accords",
+        "description": "De quoi les accords sont faits : tierces, quintes, septièmes."
+      }
+    }
+  },
+  "clavier": {
+    "aria": "Clavier"
+  },
+  "synthe": {
+    "chargementModulaire": "Chargement du synthé modulaire…",
+    "allumer": "Allumer les synthés",
+    "allumerAide": "Le navigateur exige une action de votre part avant de produire du son et d’accéder au MIDI.",
+    "aide": {
+      "modulaire": "Glisser d’un jack à l’autre pour câbler (sortie → entrée) · tirer un câble depuis son entrée pour le déplacer ou le retirer · déplacer un module par son titre · ANALOG IN capte le synthé analogique · clavier PC : rangées Z/W–M et Q/A–I, flèches ←/→ = octave",
+      "analogique": "Glisser verticalement sur un potentiomètre (Maj = fin) · molette · Tab + ↑/↓ · double-clic = valeur par défaut · clic sur un sélecteur = option suivante · clavier PC : rangées Z/W–M et Q/A–I, flèches ←/→ = octave · MIDI Learn : cliquer un potentiomètre puis tourner un knob du clavier (Échap = terminer)"
+    },
+    "analogique": "Analogique",
+    "modulaire": "Modulaire",
+    "barre": {
+      "controles": "Contrôles",
+      "instrument": "Instrument",
+      "clavierPc": "Clavier PC",
+      "octaveMoins": "Octave inférieure",
+      "octavePlus": "Octave supérieure",
+      "preset": "Preset",
+      "modifie": "modifié",
+      "modifieAide": "Le patch a été modifié depuis le chargement du preset",
+      "initPatch": "Init patch",
+      "panic": "Panic",
+      "panicAide": "Coupe toutes les notes des deux synthés",
+      "version": "Version de CCMusic",
+      "deplier": "Afficher tous les contrôles",
+      "replier": "Replier les contrôles pour agrandir l’instrument"
+    },
+    "midi": {
+      "routage": "Routage des entrées MIDI",
+      "routageAide": "Chaque clavier joue le synthé choisi.",
+      "entree": "Entrée MIDI",
+      "destination": "Destination de {{nom}}",
+      "route": {
+        "active": "Écran affiché",
+        "analog": "Analogique",
+        "modular": "Modulaire",
+        "both": "Les deux",
+        "off": "Ignorée"
+      },
+      "connecter": "Connecter MIDI",
+      "learn": "Learn",
+      "learnAide": "Cliquer un potentiomètre puis tourner un knob du clavier MIDI",
+      "dissocier": "Dissocier",
+      "defaut": "Défaut",
+      "toutEffacer": "Tout effacer",
+      "etat": {
+        "unsupported": "Web MIDI non supporté par ce navigateur",
+        "denied": "Accès MIDI refusé",
+        "error": "MIDI indisponible",
+        "pending": "Demande d’accès MIDI…",
+        "idle": "MIDI inactif"
+      },
+      "aucunClavier": "Aucun clavier détecté",
+      "uneEntree": "{{count}} entrée MIDI",
+      "entrees": "{{count}} entrées MIDI"
+    },
+    "rack": {
+      "ajouter": "Ajouter un module",
+      "ajouterOption": "+ Ajouter un module…",
+      "preset": "Preset modulaire",
+      "presetOption": "Preset…",
+      "patchDefaut": "Patch par défaut",
+      "patchDefautAide": "Recharger le patch de démarrage",
+      "vider": "Vider le rack",
+      "voix": "{{count}} voix",
+      "retirer": "Retirer le module",
+      "horlogeExterne": "Horloge externe (entrée CLOCK câblée)",
+      "horlogeInterne": "Tempo de l’horloge interne",
+      "pas": "Pas du séquenceur (toucher pour rendre muet)",
+      "unPas": "Pas {{n}}",
+      "pasActif": "Pas {{n}} : actif (toucher pour le rendre muet)",
+      "pasMuet": "Pas {{n}} : muet (toucher pour le réactiver)",
+      "largeur": "Largeur de {{module}}",
+      "largeurAide": "Glisser pour redimensionner · double-clic = largeur par défaut",
+      "jackEntree": "{{module}} entrée {{port}}",
+      "jackSortie": "{{module}} sortie {{port}}",
+      "zoom": "Zoom du rack",
+      "zoomMoins": "Zoom arrière",
+      "zoomPlus": "Zoom avant",
+      "ajuster": "Ajuster",
+      "ajusterAide": "Ajuster le rack à la largeur de l’écran",
+      "vide": "Rack vide : ajoutez des modules avec « + Ajouter un module… » ou rechargez le patch par défaut."
+    },
+    "looper": {
+      "titre": "Looper",
+      "rec": "REC",
+      "couche": "COUCHE",
+      "annulerCouche": "Annuler la nouvelle couche",
+      "preparerCouche": "Préparer une nouvelle couche (REC lance son enregistrement)",
+      "arreter": "Arrêter la boucle",
+      "jouer": "Jouer la boucle",
+      "couches": "{{count}} couche(s) dans la pile",
+      "supprimerCouche": "Supprimer la dernière couche",
+      "supprimerCoucheAide": "Supprimer la dernière couche de la pile",
+      "supprimerBoucleAide": "Supprimer la boucle (retour à zéro)",
+      "effacer": "Effacer la boucle",
+      "entreeSature": "Entrée audio : saturation !",
+      "entreeActive": "Entrée audio active",
+      "reglages": "Réglages et pads MIDI du looper",
+      "tempo": "Tempo",
+      "seq": "Séq.",
+      "sansSequenceur": "Aucun séquenceur dans le rack modulaire",
+      "tempoSequenceur": "Reprendre le tempo du séquenceur",
+      "calerSur": "Caler sur",
+      "grille": "Grille de la boucle",
+      "grilles": {
+        "free": "Libre",
+        "beat": "Temps",
+        "bar": "Mesure",
+        "2bars": "2 mesures",
+        "4bars": "4 mesures"
+      },
+      "mesure": "Mesure",
+      "tempsParMesure": "Temps par mesure",
+      "grilleAide": "La première prise est arrondie à la grille : REC en avance → la prise continue jusqu’à la fin de la mesure ; en retard → l’excédent est rogné.",
+      "entreeAudio": "Entrée audio",
+      "couperEntree": "Couper l’entrée",
+      "activerEntree": "Activer l’entrée",
+      "peripherique": "Périphérique",
+      "peripheriqueEntree": "Périphérique d’entrée",
+      "parDefaut": "Par défaut",
+      "gainEntree": "Gain d’entrée",
+      "niveauEntree": "Niveau d’entrée",
+      "ecouterEntree": "Écouter l’entrée dans les haut-parleurs",
+      "larsen": "Avec le micro de l’appareil et ses haut-parleurs : risque de larsen. Préférer un casque.",
+      "latence": "Compensation de latence",
+      "auto": "auto",
+      "latenceAide": "Si les couches enregistrées à l’entrée arrivent en retard sur la boucle, augmenter la compensation ; en avance, la diminuer.",
+      "boucle": "Boucle",
+      "volume": "Volume boucle",
+      "feedback": "Feedback overdub",
+      "feedbackAide": "Feedback < 100 % : les anciennes couches s’estompent à chaque overdub.",
+      "pads": "Pads MIDI",
+      "padsAide": "Cliquer « Learn » puis frapper le pad (note ou CC). Échap = annuler.",
+      "frappez": "Frappez…",
+      "recu": "Reçu :",
+      "aucunMessage": "aucun message MIDI",
+      "pad": {
+        "rec": {
+          "nom": "Rec / Stop",
+          "description": "Lance puis termine l’enregistrement : première boucle, ou couche préparée par « Ajouter une couche »"
+        },
+        "record": {
+          "nom": "Ajouter une couche",
+          "description": "Prépare une nouvelle couche ; Rec / Stop lance puis termine son enregistrement"
+        },
+        "play": {
+          "nom": "Play / Stop",
+          "description": "Joue ou arrête la boucle (n’enregistre jamais)"
+        },
+        "restart": {
+          "nom": "Repartir du début",
+          "description": "Relance la boucle depuis son début"
+        },
+        "undo": {
+          "nom": "Supprimer la couche",
+          "description": "Supprime la dernière couche de la pile ; sur la boucle de base, efface tout"
+        }
+      },
+      "etatEntree": {
+        "on": "Active",
+        "off": "Coupée",
+        "pending": "Demande d’accès…",
+        "denied": "Micro refusé : vérifier l’autorisation Micro du navigateur dans les réglages du système, puis celle du site (cadenas)",
+        "blocked": "Micro interdit par le serveur (en-tête Permissions-Policy)",
+        "unsupported": "Non disponible (HTTPS requis)",
+        "error": "Périphérique indisponible"
+      },
+      "recFinMesure": "Fin de la prise à la fin de la mesure…",
+      "recTerminer": "Terminer la boucle et la jouer",
+      "recTerminerCouche": "Terminer la couche",
+      "recEnregistrer": "Enregistrer une boucle",
+      "recNouvelleCouche": "Enregistrer la nouvelle couche",
+      "recRemplacer": "Effacer la boucle et en enregistrer une nouvelle",
+      "mesures": "{{count}} mes.",
+      "temps": "{{count}} t.",
+      "entreeN": "Entrée {{n}}",
+      "diag": {
+        "permission": "permission du site : {{etat}}",
+        "politique": {
+          "allowed": "politique : micro autorisé",
+          "blocked": "politique : micro interdit",
+          "unknown": "politique : inconnue"
+        },
+        "securise": "contexte sécurisé",
+        "nonSecurise": "contexte NON sécurisé"
+      }
+    },
+    "panneau": "Panneau de contrôle",
+    "lcd": {
+      "choisir": "CHOISIR",
+      "tourner": "TOURNER KNOB",
+      "pret": "PRÊT"
+    },
+    "presets": {
+      "epiano": "Piano électrique",
+      "organ": "Orgue",
+      "guitar": "Guitare pincée",
+      "bass": "Basse synthé",
+      "acid": "Basse acide",
+      "lead": "Lead synthé",
+      "strings": "Cordes",
+      "pad": "Nappe",
+      "brass": "Cuivres",
+      "flute": "Flûte",
+      "bell": "Cloche"
+    },
+    "modules": {
+      "midi": {
+        "titre": "MIDI → CV",
+        "description": "Notes du clavier en hauteur, gate et vélocité, une voix par canal"
+      },
+      "vco": {
+        "titre": "VCO",
+        "description": "Oscillateur commandé en tension"
+      },
+      "noise": {
+        "titre": "NOISE",
+        "description": "Bruit blanc ou rose"
+      },
+      "vcf": {
+        "titre": "VCF",
+        "description": "Filtre passe-bas, passe-haut ou passe-bande"
+      },
+      "vca": {
+        "titre": "VCA",
+        "description": "Amplificateur commandé en tension"
+      },
+      "adsr": {
+        "titre": "ADSR",
+        "description": "Enveloppe déclenchée par un gate"
+      },
+      "lfo": {
+        "titre": "LFO",
+        "description": "Oscillateur basse fréquence"
+      },
+      "mixer": {
+        "titre": "MIXER",
+        "description": "Mélangeur 4 voies"
+      },
+      "delay": {
+        "titre": "DELAY",
+        "description": "Écho avec réinjection"
+      },
+      "reverb": {
+        "titre": "REVERB",
+        "description": "Réverbération à convolution"
+      },
+      "seq": {
+        "titre": "SEQUENCER",
+        "description": "Séquenceur 8 pas (horloge interne ou externe)"
+      },
+      "sh": {
+        "titre": "S & H",
+        "description": "Échantillonneur-bloqueur (bruit interne si IN est libre)"
+      },
+      "scope": {
+        "titre": "SCOPE",
+        "description": "Oscilloscope"
+      },
+      "analog": {
+        "titre": "ANALOG IN",
+        "description": "Sortie du synthé analogique (câblée : elle ne sort plus directement)"
+      },
+      "output": {
+        "titre": "OUTPUT",
+        "description": "Sortie stéréo (R libre : L sur les deux côtés)"
+      },
+      "additive": {
+        "titre": "ADDITIF",
+        "description": "Moteur additif complet : joue un timbre de Mes sons (partiels, enveloppes, bruits), une voix par canal. V/OCT et GATE comme un VCO."
+      }
+    },
+    "presetsModulaires": {
+      "init": {
+        "nom": "Init Poly",
+        "description": "Le patch minimal : VCO → VCF → VCA, une ADSR sur le filtre et le volume."
+      },
+      "pluck": {
+        "nom": "Pluck",
+        "description": "Son pincé : enveloppe sans sustain, filtre qui suit le clavier, écho et réverbération."
+      },
+      "pad": {
+        "nom": "Fat Pad",
+        "description": "Deux dents de scie désaccordées, filtre balayé par un LFO lent, attaque douce, grande réverbération."
+      },
+      "strings": {
+        "nom": "Strings",
+        "description": "Ensemble de cordes : deux VCO à l’octave avec vibrato, filtre qui suit le clavier."
+      },
+      "bell": {
+        "nom": "FM Bell",
+        "description": "Cloche FM : un VCO sinus module la fréquence d’un autre ; l’indice de modulation décroît avec sa propre enveloppe."
+      },
+      "lead": {
+        "nom": "Mono Lead",
+        "description": "Lead monophonique : dent de scie et carré à l’octave, vibrato, filtre résonant, écho."
+      },
+      "sub": {
+        "nom": "Sub Bass",
+        "description": "Basse monophonique : carré une octave et sinus deux octaves sous le clavier, filtre fermé."
+      },
+      "acid": {
+        "nom": "Acid Line",
+        "description": "Ligne acide en doubles croches à 125 bpm : filtre très résonant claqué par une enveloppe courte."
+      },
+      "berlin": {
+        "nom": "Berlin School",
+        "description": "Arpège hypnotique en doubles croches, filtre balayé très lentement, long écho."
+      },
+      "drums": {
+        "nom": "Drum Kit",
+        "description": "Grosse caisse et toms joués par le séquenceur (noires à 120 bpm), charleston en croches sur un LFO carré."
+      },
+      "bleeps": {
+        "nom": "Random Bleeps",
+        "description": "Ordinateur des années 70 : un S&H tire une hauteur et une couleur de filtre au hasard à chaque coup de LFO."
+      },
+      "ocean": {
+        "nom": "Ocean",
+        "description": "Vagues et vent : bruit rose dans un passe-bande balayé, volume qui respire, très grande réverbération."
+      },
+      "fx": {
+        "nom": "FX Rack",
+        "description": "Effets pour le synthé analogique : jouez-le (onglet Analogique ou routage MIDI), il passe par l’écho et la réverbération."
+      },
+      "scope": {
+        "nom": "Scope Lab",
+        "description": "Pour voir le son : trois oscilloscopes sur l’oscillateur, le filtre balayé par un LFO et l’enveloppe."
+      },
+      "additif": {
+        "nom": "Additif",
+        "description": "Le moteur additif de la section Timbre dans le rack : ADDITIF → VCF → VCA, une ADSR sur le filtre et le volume. Choisissez le timbre dans l’afficheur du module."
+      }
+    },
+    "additif": {
+      "aide": "Timbre joué par le module : choisissez-en un dans Mes sons. Le patch en garde une copie.",
+      "parDefaut": "Timbre par défaut",
+      "choisir": "Choisir un timbre…"
+    },
+    "timbre": {
+      "source": "Timbre",
+      "aide": "Source additive : un timbre de Mes sons, filtré par le VCF avec les VCO. LEVEL à 0 : coupée. ENV : OWN garde l’enveloppe du timbre, AMP la multiplie par AMP ENV."
+    },
+    "bibliotheque": {
+      "mesSons": "Mes sons",
+      "vide": "Aucun patch enregistré",
+      "nom": "Nom du patch",
+      "enregistrer": "Enregistrer",
+      "enregistrerAide": "Enregistre le patch (et son timbre) dans Mes sons : la partition peut le jouer.",
+      "mettreAJour": "Mettre à jour",
+      "copie": "Nouvelle copie",
+      "annuler": "Annuler",
+      "sansNom": "Mon patch",
+      "enregistre": "« {{name}} » est dans Mes sons.",
+      "indisponible": "Stockage local refusé : impossible d’enregistrer ici."
+    }
+  },
+  "timbre": {
+    "lecons": {
+      "timbre": {
+        "titre": "Même note, autre son",
+        "intro": "Voici trois instruments : même note, même durée, même volume.",
+        "tache": "Écoutez-les tous les trois. Qu’est-ce qui change ?",
+        "explication": "Ce qui les distingue encore, c’est leur [timbre|timbre], la couleur du son. Regardez les barres : chaque instrument a son propre dessin."
+      },
+      "partiels": {
+        "titre": "Le son le plus simple",
+        "intro": "Une seule barre, un seul [partiel|partiel] : c’est un son pur, proche d’un sifflement ou d’un diapason.",
+        "tache": "Tenez la note, puis montez les barres 2, 3 et 4, une à une.",
+        "explication": "On n’entend pas plusieurs notes, mais une seule qui s’enrichit. Un son est une addition de partiels, que l’oreille fond ensemble."
+      },
+      "recette": {
+        "titre": "La recette",
+        "intro": "Ces partiels vibrent 1, 2, 3… fois plus vite que la note : ce sont des [harmoniques|harmonique].",
+        "tache": "Tenez la note, puis descendez tout en bas les barres paires : 2, 4, 6 et 8.",
+        "explication": "Le son devient creux, un peu comme une clarinette, où les harmoniques impairs dominent dans le grave. Le dosage des partiels fait la couleur."
+      },
+      "fantome": {
+        "titre": "La note fantôme",
+        "intro": "Le partiel 1, la [fondamentale|fondamentale], a la fréquence de la note.",
+        "tache": "Tenez la note, puis descendez la barre 1 tout en bas. La note change-t-elle ?",
+        "explication": "La note reste la même : l’oreille la devine d’après l’écart entre les autres partiels. Avec les pairs seuls, cet écart double, et la note monte d’une octave."
+      },
+      "temps": {
+        "titre": "Le temps compte",
+        "intro": "Un piano frappe, puis s’éteint : c’est son [enveloppe|enveloppe]. Un orgue, lui, tient la note.",
+        "tache": "Montez « Maintien » tout à droite, puis rejouez la note.",
+        "explication": "La recette de départ est la même, mais on ne reconnaît plus vraiment le piano. L’évolution du son compte autant que ses partiels. Essayez aussi une attaque plus longue."
+      },
+      "bruit": {
+        "titre": "Le bruit",
+        "intro": "Le marteau du piano et le souffle du flûtiste ajoutent du [bruit|bruit] à la note. Celui de la flûte est grossi ici.",
+        "tache": "Sous « Choc du début », descendez le niveau à zéro, puis rejouez. Comparez aussi les flûtes.",
+        "explication": "Sans ces bruits, le son devient plus lisse, presque électronique. Ils n’ont pas de hauteur, mais ils rendent l’instrument vivant."
+      },
+      "cloche": {
+        "titre": "Hors de la série",
+        "intro": "Sous les barres d’une cloche, les nombres ne se suivent plus : 1,2 ou 2,67 fois la note, par exemple.",
+        "tache": "Écoutez l’orgue, la cloche, puis la même cloche aux partiels remis en série.",
+        "explication": "Des partiels hors de la série donnent un son métallique, à la note incertaine. Remis en série, ils se fondent en une note claire. Vous avez fait le tour : partiels, enveloppe et bruit font un timbre."
+      },
+      "sons": {
+        "flute": "Flûte",
+        "violon": "Violon",
+        "piano": "Piano",
+        "orgue": "Orgue",
+        "cloche": "Cloche",
+        "clocheEnSerie": "Cloche remise en série",
+        "sonPur": "Son pur",
+        "montrez": "Montrez-moi",
+        "serieComplete": "Série complète",
+        "clarinette": "Clarinette",
+        "sonComplet": "Son complet",
+        "pairs": "Pairs seuls",
+        "fluteSoufflee": "Flûte soufflée",
+        "fluteSansSouffle": "Flûte sans souffle"
+      }
+    },
+    "lexique": {
+      "timbre": {
+        "titre": "Timbre",
+        "definition": "Ce qui distingue deux sons de même hauteur, de même force et de même durée. On l’appelle souvent la couleur du son."
+      },
+      "partiel": {
+        "titre": "Partiel",
+        "definition": "Un des sons simples dont l’addition forme un son. Chaque partiel a sa fréquence et sa force : ici, une barre."
+      },
+      "harmonique": {
+        "titre": "Harmonique",
+        "definition": "Partiel dont la fréquence est un multiple entier de celle de la note : 2 fois, 3 fois, 4 fois…"
+      },
+      "fondamentale": {
+        "titre": "Fondamentale",
+        "definition": "Le partiel × 1, dont la fréquence est celle de la note."
+      },
+      "enveloppe": {
+        "titre": "Enveloppe",
+        "definition": "L’évolution de la force du son dans le temps : il apparaît (attaque), faiblit (déclin), se maintient, puis s’éteint (relâchement)."
+      },
+      "bruit": {
+        "titre": "Bruit",
+        "definition": "La part du son qui n’a pas de hauteur : le choc d’un marteau au début de la note, ou le souffle d’un musicien."
+      },
+      "onde": {
+        "titre": "Forme d’onde",
+        "definition": "Le dessin de la vibration de l’air au fil du temps. Le même motif se répète à chaque période de la note."
+      },
+      "spectrogramme": {
+        "titre": "Spectrogramme",
+        "definition": "Les partiels au fil du temps : chacun trace un trait horizontal à sa fréquence, plus clair quand il est fort. On le voit apparaître puis s’éteindre."
+      },
+      "morphing": {
+        "titre": "Morphing",
+        "definition": "Passage progressif d’un timbre à un autre : chaque partiel glisse de son niveau dans le premier à son niveau dans le second. On cherche le moment où l’oreille bascule d’un instrument à l’autre."
+      },
+      "definitionDe": "Définition : {{term}}"
+    },
+    "retouches": {
+      "bright": {
+        "nom": "Brillant",
+        "explication": "Plus brillant : j’ai monté les partiels aigus, ceux de droite."
+      },
+      "soft": {
+        "nom": "Doux",
+        "explication": "Plus doux : j’ai baissé les partiels aigus, au profit des premiers."
+      },
+      "hollow": {
+        "nom": "Creux",
+        "explication": "Plus creux : j’ai baissé les partiels pairs (2, 4, 6…) au profit des impairs, comme une clarinette."
+      },
+      "nasal": {
+        "nom": "Nasillard",
+        "explication": "Plus nasillard : j’ai fait ressortir les partiels 3 à 7 face aux premiers, comme un hautbois."
+      },
+      "percussive": {
+        "nom": "Percussif",
+        "explication": "Plus percussif : le son démarre et retombe plus vite, avec un choc plus fort au début."
+      },
+      "breathy": {
+        "nom": "Soufflé",
+        "explication": "Plus soufflé : j’ai renforcé le souffle, ce bruit continu qui suit la note."
+      },
+      "groupe": "Rendre le son plus…",
+      "titre": "Rendre plus",
+      "parDefaut": "Chaque clic va un peu plus loin.",
+      "auBout": "Je ne peux pas aller plus loin dans ce sens avec ce timbre."
+    },
+    "reglages": {
+      "level": {
+        "nom": "Niveau",
+        "aide": "Force de chaque partiel. Un trait tous les 20 dB."
+      },
+      "sustain": {
+        "nom": "Maintien",
+        "aide": "Part du maintien global que garde le partiel. Un trait tous les 25 %."
+      },
+      "attack": {
+        "nom": "Attaque",
+        "aide": "Temps que met le partiel à apparaître. Au milieu (× 1), le partiel suit l’enveloppe globale ; chaque trait double ou divise la durée par deux."
+      },
+      "decay": {
+        "nom": "Déclin",
+        "aide": "Temps que met le partiel à faiblir pendant la note. Au milieu (× 1), le partiel suit l’enveloppe globale ; chaque trait double ou divise la durée par deux."
+      },
+      "release": {
+        "nom": "Relâchement",
+        "aide": "Temps que met le partiel à s’éteindre après la note. Au milieu (× 1), le partiel suit l’enveloppe globale ; chaque trait double ou divise la durée par deux."
+      },
+      "muet": "muet"
+    },
+    "parametres": {
+      "attack": "Attaque",
+      "decay": "Déclin",
+      "sustain": "Maintien",
+      "release": "Relâchement",
+      "attackDuration": "Durée",
+      "attackLevel": "Niveau",
+      "attackColor": "Couleur",
+      "breathLevel": "Niveau",
+      "breathColor": "Couleur"
+    },
+    "morphing": {
+      "aspects": {
+        "levels": "Niveaux",
+        "ratios": "Fréquences",
+        "envelopes": "Enveloppes",
+        "noise": "Bruit"
+      },
+      "departAide": "Votre timbre, tel qu’il était à l’ouverture",
+      "curseur": "Du timbre de départ au timbre d’arrivée",
+      "position": "{{percent}} % vers {{name}}",
+      "arrivee": "Timbre d’arrivée",
+      "garder": "Garder",
+      "garderAide": "Faire de ce mélange votre timbre ; « Annuler » le défait",
+      "groupeEcoute": "Écouter et choisir ce qui change",
+      "ecouter": "Écouter",
+      "depart": "Départ",
+      "melange": "Mélange",
+      "arriveeCourt": "Arrivée",
+      "glisser": "Glisser",
+      "glisserAide": "Une note tenue, qui glisse du départ à l’arrivée",
+      "ceQuiChange": "Ce qui change",
+      "modifie": "{{name}} (modifié)",
+      "votreTimbre": "Votre timbre",
+      "garde": "Mélange gardé : {{percent}} % vers {{name}}. « Annuler » rend le timbre d’avant."
+    },
+    "defi": {
+      "niveaux": {
+        "3": "3 partiels",
+        "5": "5 partiels",
+        "8": "8 partiels",
+        "instrument": "Instrument"
+      },
+      "titre": "Défi : retrouvez le timbre",
+      "niveauxAria": "Niveaux du défi",
+      "meilleur": "Meilleur score : {{score}}",
+      "aucun": "aucun",
+      "introInstrument": "Un instrument se cache ici, réduit à ses {{count}} premiers partiels.",
+      "introMystere": "Un son mystère est fait de {{count}} partiels au plus.",
+      "dosage": "Seul leur dosage compte, pas le volume.",
+      "tache": "Écoutez-le, puis réglez les barres pour que votre version sonne pareil.",
+      "cEtait": "C’était : {{name}}.",
+      "traits": "Les traits clairs montrent la recette du mystère.",
+      "attente": "Commencez par les premières barres. Un indice coûte {{cost}} points.",
+      "mystere": "Mystère",
+      "tenir": "Tenir ma note",
+      "nouveau": "Nouveau mystère",
+      "indice": "Indice",
+      "valider": "Valider",
+      "verdict": {
+        "parfait": "Parfait, ou presque !",
+        "proche": "Très proche.",
+        "essentiel": "L’essentiel y est.",
+        "loin": "Encore loin, mais l’oreille s’entraîne vite."
+      },
+      "indiceProche": "Tout est proche du compte : vous pouvez valider.",
+      "indiceFort": "Indice : le partiel {{partial}} est trop fort.",
+      "indiceFaible": "Indice : le partiel {{partial}} est trop faible.",
+      "ecartFort": "Le plus gros écart : le partiel {{partial}}, trop fort.",
+      "ecartFaible": "Le plus gros écart : le partiel {{partial}}, trop faible."
+    },
+    "presets": {
+      "orgue": "Orgue",
+      "cor": "Cor",
+      "son-pur": "Son pur",
+      "cloche": "Cloche",
+      "cloches-tubulaires": "Cloches tubulaires",
+      "vibraphone": "Vibraphone",
+      "marimba": "Marimba",
+      "glockenspiel": "Glockenspiel",
+      "kalimba": "Kalimba",
+      "xylophone": "Xylophone",
+      "piano": "Piano à queue",
+      "piano-droit": "Piano droit",
+      "piano-fm": "Piano électrique",
+      "clavecin": "Clavecin",
+      "accordeon": "Accordéon",
+      "guitare": "Guitare",
+      "hautbois": "Hautbois",
+      "basson": "Basson",
+      "saxophone": "Saxophone",
+      "trompette": "Trompette",
+      "violon": "Violon",
+      "violoncelle": "Violoncelles",
+      "contrebasse": "Contrebasse",
+      "harpe": "Harpe",
+      "flute": "Flûte",
+      "flute-a-bec": "Flûte à bec",
+      "piccolo": "Piccolo",
+      "ocarina": "Ocarina",
+      "clarinette": "Clarinette",
+      "harmonica": "Harmonica",
+      "trombone": "Trombone",
+      "tuba": "Tuba"
+    },
+    "familles": {
+      "vents": "Vents",
+      "cordes": "Cordes",
+      "claviers": "Claviers",
+      "percussions": "Percussions",
+      "synthese": "Synthèse"
+    },
+    "ui": {
+      "titre": "Timbre",
+      "decouvrir": "Découvrir",
+      "decouvrirAide": "Comprendre le timbre en sept étapes",
+      "defi": "Défi",
+      "defiAide": "Reproduire un timbre mystère à l’oreille",
+      "morphingAide": "Passer peu à peu de votre timbre à un autre",
+      "importe": "Importé : {{name}}",
+      "importer": "Importer un son",
+      "importerAide": "Un fichier audio contenant une seule note",
+      "enregistrer": "Enregistrer",
+      "enregistrerAide": "Jouer une seule note devant le micro",
+      "enregistrerImpossible": "Ce navigateur ne permet pas d’enregistrer ici (une connexion HTTPS est nécessaire)",
+      "reinitialiser": "Réinitialiser",
+      "modifie": "modifié",
+      "volume": "Volume",
+      "couper": "Couper le son",
+      "arreter": "Arrêter",
+      "annuler": "Annuler",
+      "fermer": "Fermer",
+      "quitter": "Quitter",
+      "quitterAide": "Votre timbre vous attend tel quel",
+      "sonEchec": "Le son n’a pas pu démarrer. Rejouez une note pour réessayer.",
+      "partiels": "Partiels",
+      "reglageAffiche": "Réglage affiché",
+      "reglagesAffiches": "Réglages affichés",
+      "enBas": "En bas : fréquence, en multiple de la note.",
+      "enBasModifiable": "En bas : fréquence, en multiple de la note (cliquez pour changer).",
+      "vues": "Forme d’onde et spectrogramme",
+      "vueAffichee": "Vue affichée",
+      "enveloppeEtBruit": "Enveloppe et bruit",
+      "replier": "Replier",
+      "replierAide": "Laisser la place au spectrogramme",
+      "clavierOrdinateur": "Clavier d’ordinateur : rangées Z/W à M et Q/A à I, octave {{octave}}",
+      "octaveInferieure": "Octave inférieure",
+      "octaveSuperieure": "Octave supérieure"
+    },
+    "micro": {
+      "groupe": "Enregistrement au micro",
+      "autoriser": "Autorisez l’accès au micro…",
+      "consigne": "Enregistrement : jouez une seule note, laissez-la s’éteindre, puis arrêtez.",
+      "niveau": "Niveau du micro",
+      "sature": "Trop fort : le son sature. Éloignez-vous du micro.",
+      "erreur": {
+        "interdit": "Ce site n’a pas le droit d’utiliser le micro (réglage du serveur).",
+        "refuse": "L’accès au micro a été refusé. Autorisez-le dans les réglages du site, puis réessayez.",
+        "absent": "Aucun micro n’a été trouvé. Branchez-en un, puis réessayez.",
+        "occupe": "Le micro est occupé par une autre application, ou n’a pas pu démarrer.",
+        "autre": "Le micro n’a pas pu être ouvert.",
+        "demarrage": "Le son n’a pas pu démarrer : l’enregistrement est impossible."
+      }
+    },
+    "import": {
+      "echec": {
+        "file": {
+          "silence": "Ce fichier est silencieux.",
+          "too-short": "Ce son est trop court pour être analysé.",
+          "no-pitch": "Aucune hauteur nette trouvée. Choisissez un fichier contenant une seule note, sans accompagnement."
+        },
+        "microphone": {
+          "silence": "Le micro n’a rien entendu. Vérifiez qu’il est branché et que son volume est ouvert.",
+          "too-short": "L’enregistrement est trop court : tenez la note un peu plus longtemps.",
+          "no-pitch": "Aucune hauteur nette trouvée. Jouez une seule note, dans un endroit calme, puis réessayez."
+        }
+      },
+      "sansRelachement": {
+        "file": "Le fichier ne contient pas le relâchement de la note : il est réglé à 200 ms.",
+        "microphone": "L’enregistrement s’est arrêté avant la fin de la note : le relâchement est réglé à 200 ms."
+      },
+      "nomMicro": "Micro {{hours}} h {{minutes}}",
+      "sonImporte": "Son importé",
+      "tropGros": "Ce fichier est trop gros (30 Mo au plus). Une seule note suffit.",
+      "analyseFichier": "Analyse de « {{name}} »…",
+      "illisible": "Ce fichier ne peut pas être lu comme un son par ce navigateur.",
+      "analyseEnregistrement": "Analyse de l’enregistrement…",
+      "analyseEchec": "L’analyse de ce son a échoué.",
+      "reussi": "« {{name}} » importé : note {{note}} ({{frequency}} Hz), {{count}} partiels. {{release}}"
+    },
+    "comparer": {
+      "groupe": "Comparaison avec l’original",
+      "titre": "Comparer",
+      "original": "Son d’origine",
+      "depart": "Timbre de départ",
+      "maVersion": "Ma version",
+      "lUnPuisLAutre": "L’un puis l’autre",
+      "memeHauteur": "Même hauteur, même durée, même volume.",
+      "derniereNote": "Sur la dernière note jouée, au même volume.",
+      "modifiez": "Modifiez le timbre pour entendre une différence."
+    },
+    "parcours": {
+      "etapes": "Étapes du parcours",
+      "etape": "Étape {{n}} : {{title}}",
+      "attente": "L’explication s’affichera ici, une fois l’essai fait.",
+      "tenir": "Tenir la note",
+      "rejouer": "Rejouer la note",
+      "precedent": "Précédent",
+      "suivant": "Suivant",
+      "terminer": "Terminer"
+    },
+    "bruit": {
+      "choc": "Choc du début",
+      "chocAide": "marteau, médiator, langue",
+      "souffle": "Souffle",
+      "souffleAide": "continu, suit l’enveloppe"
+    },
+    "enveloppe": {
+      "legende": "Plein : globale. Pointillés : partiel × {{ratio}}."
+    },
+    "partiels": {
+      "retirer": "Retirer le dernier partiel",
+      "nombre": "Nombre de partiels",
+      "nombreAide": "Nombre de partiels (1 à {{max}})",
+      "ajouter": "Ajouter un partiel, muet au départ",
+      "ajouterAide": "Ajouter un partiel, muet au départ : montez ensuite sa barre",
+      "groupe": "{{param}} des partiels",
+      "barre": "Partiel {{n}}, fréquence × {{ratio}}",
+      "frequence": "Fréquence du partiel {{n}} : × {{ratio}}",
+      "ratio": "× {{ratio}}",
+      "ratioModifiable": "× {{ratio}} : cliquez pour changer",
+      "frequenceSaisie": "Fréquence du partiel {{n}}, en multiple de la note",
+      "muet": "(partiel muet)",
+      "mystere": "mystère : {{value}}"
+    },
+    "vues": {
+      "ondeAria": "Forme d’onde du timbre",
+      "spectrogrammeAria": "Spectrogramme : le temps défile de droite à gauche, les fréquences montent, plus un trait est clair, plus le partiel est fort",
+      "spectrogrammeVide": "Jouez une note : chaque partiel y trace un trait."
+    },
+    "midi": {
+      "connecter": "Connecter un clavier MIDI",
+      "reessayer": "Réessayer",
+      "attente": "Autorisez l’accès MIDI dans le message du navigateur.",
+      "refuse": "Accès MIDI refusé : autorisez-le dans les réglages du site.",
+      "nonSupporte": "MIDI impossible avec ce navigateur : utilisez Chrome, Edge ou Firefox.",
+      "pret": "MIDI prêt : branchez un clavier, il sera reconnu tout seul.",
+      "geste": "Cliquez une fois dans la page pour autoriser le son.",
+      "entrees": "MIDI : {{names}}"
+    },
+    "bibliotheque": {
+      "mesSons": "Mes sons",
+      "choisir": "Ouvrir…",
+      "vide": "Aucun son enregistré",
+      "enregistrer": "Enregistrer dans Mes sons",
+      "enregistrerAide": "Garde ce timbre dans la bibliothèque : la partition pourra le jouer.",
+      "nom": "Nom",
+      "mettreAJour": "Mettre à jour",
+      "copie": "Enregistrer une copie",
+      "annuler": "Annuler",
+      "sansNom": "Mon timbre",
+      "enregistre": "« {{name}} » est dans Mes sons.",
+      "indisponible": "Ce navigateur refuse le stockage local : le son n’a pas pu être enregistré."
+    },
+    "synthe": {
+      "ouvrir": "Ouvrir dans le synthé",
+      "ouvrirAide": "Ce timbre devient la source TIMBRE du synthé analogique (VCO coupés) : filtrez-le, modulez-le, jouez-le."
+    }
+  },
+  "theorie": {
+    "lecons": {
+      "nav": {
+        "aria": "Sections de solfège",
+        "notes": "Les notes",
+        "fonctions": "Les fonctions des notes",
+        "gammes": "Les gammes",
+        "accords": "Les accords"
+      },
+      "gammes": {
+        "degres": {
+          "1": "La tonique",
+          "2": "La sus-tonique",
+          "3": "La médiante",
+          "4": "La sous-dominante",
+          "5": "La dominante",
+          "6": "La sus-dominante",
+          "7": "La sensible",
+          "8": "L’octave (ou la tonique)"
+        },
+        "octave": "Octave ou fondamentale",
+        "lienAvant": "La page « ",
+        "lienApres": " » permet d’explorer différentes gammes dans différentes tonalités.",
+        "titrePage1": "Piano Solfège Gammes",
+        "titre1": "Construction d’une gamme",
+        "texte1": "<p>Nous avons vu une liste de 12 fonctions de notes :</p>",
+        "colonne1": "Nombre de demi-tons",
+        "colonne2": "Fonction de la note",
+        "colonne3": "Numéro",
+        "texte2": "<p>Une gamme est obtenue en sélectionnant un sous-ensemble de ces fonctions de note. L’ensemble des fonctions de note retenues constitue la formule de la gamme.</p><p>Par exemple, la formule de la gamme majeure est : 1 2 3 4 5 6 7.</p><p>Autrement dit, dans la gamme majeure, on trouvera les fonctions de note suivantes : la fondamentale (1), la seconde majeure (2), la tierce majeure (3), la quarte juste (4), la quinte juste (5), la sixte majeure (6) et la septième majeure (7).</p><p>Si on choisit DO comme fondamentale, cela donne les notes suivantes : DO, RE, MI, FA, SOL, LA et SI. Autrement dit, toutes les touches blanches du piano.</p><p>Cette gamme s’appelle la gamme de \"DO majeur\".</p>",
+        "texte3": "<p>Si on choisit SI<sup>b</sup> comme fondamentale, on a droit aux notes : SI<sup>b</sup>, DO, RE, MI<sup>b</sup>, FA, SOL et LA.</p><p>Cette gamme s’appelle la gamme de \"SI bémol majeur\".</p>",
+        "titre2": "Type de gamme",
+        "texte4": "<p>On a vu ci-dessus comment on construit une gamme majeure. En fait, une gamme majeure est juste un type de gamme parmi tant d’autres.</p><p>Un type de gamme est défini par sa formule.</p><p>On a vu la formule de la gamme majeure : 1 2 3 4 5 6 7.</p><p>La formule de la gamme mineure naturelle est : 1 2 b3 4 5 b6 b7.</p><p>Il existe des gammes à 7 notes, mais aussi des gammes dites pentatoniques (à 5 notes).</p><p>Chaque gamme a sa particularité. Les gammes majeures sont joyeuses, les gammes mineures tristes, mélancoliques…</p>",
+        "titre3": "Tonalité",
+        "texte5": "<p>Une tonalité est un type de gamme appliqué à une fondamentale.</p><p>Par exemple, si on choisit une gamme majeure et DO comme fondamentale, on est en tonalité de DO majeur (on peut dire aussi que l’on est dans la gamme de DO majeur).</p><p>Le fait d’appliquer un type de gamme à une fondamentale nous donne la liste des notes qu’on a le droit d’utiliser.</p>",
+        "titre4": "Degré",
+        "texte6": "<p>Un degré est une note de la gamme (on peut dire que c’est un nom savant pour dire \"une note\" dans le contexte d’une gamme).</p><p>Les degrés sont numérotés de 1 à 7, mais on utilise les chiffres romains. À chaque degré correspond un \"nom savant\".</p><p>Le degré indique la position de la note dans la gamme.</p><p>Il ne faut pas confondre la notion de degré et la notion de fonction d’une note. La fonction d’une note est l’intervalle (en demi-tons) entre la note en question et la note fondamentale.</p><p>Si on est en tonalité de DO majeur, on peut dresser la liste suivante :</p>",
+        "colonne4": "Degré",
+        "colonne5": "Nom savant du degré",
+        "colonne6": "Note en DO majeur",
+        "colonne7": "Fonction de la note (ou intervalle)",
+        "texte7": "<p>On peut, par exemple, dire que <b>la dominante</b> se trouve une <b>quinte juste</b> au-dessus de <b>la tonique</b>.</p>"
+      },
+      "accords": {
+        "lienAvant": "La page « ",
+        "lienApres": " » permet d’explorer différents accords.",
+        "titrePage1": "Piano Solfège Accords",
+        "titre1": "Construction d’un accord",
+        "texte1": "<p>Nous avons vu la notion de tonalité (une gamme appliquée à une fondamentale).</p><p>Un accord est un ensemble de notes prises dans une tonalité.</p><p>Tout comme les types de gammes, nous avons des types d’accords. Un type d’accord est défini par une formule (un ensemble de fonctions de note).</p><p>Par exemple, la formule de l’accord majeur est : 1 3 5.</p><p>Si on applique la formule d’accord majeur à la fondamentale DO, on a un accord de DO majeur : DO MI SOL.</p>",
+        "titre2": "Type d’accord",
+        "texte2": "<p>Il y a beaucoup de types d’accords. À chaque type d’accord correspond une formule.</p><p>Un accord contient au moins 3 notes.</p><p>Par exemple, l’accord mineur (formule : 1 b3 5) ne diffère de l’accord majeur que par sa tierce. Écoutez la différence :</p>",
+        "titre3": "Harmonisation",
+        "texte3": "<p>L’harmonisation d’une gamme consiste à appliquer des accords aux différents degrés de la gamme.</p>"
+      },
+      "p1": "Cette section contient quelques explications de base concernant les notes, les fonctions des notes, les gammes et les accords.",
+      "notes": {
+        "titrePage1": "Piano Solfège Notes",
+        "titre1": "Le nom des notes",
+        "p1": "Dans le solfège utilisé en Europe, il y a 12 notes :",
+        "bloc1": "7 notes dites \"pures\" :",
+        "p2": "NB) Tout le monde connaît le nom de ces notes. On a tous appris à l’école la phrase : DO RE MI FA SOL LA SI DO.",
+        "p3": "Et 5 notes dites \"altérées\". Ce sont des notes que l’on obtient en ajoutant ou en retirant un demi-ton à une note \"pure\".",
+        "titre2": "Le nom international des notes",
+        "texte1": "<p>DO, RE, MI, FA, SOL, LA et SI sont les noms \"européens\" des notes.</p><p>Au niveau international, on utilise les lettres A, B, C, D, E, F et G.</p><p>Mais attention : la lettre A ne correspond pas à DO. Voici les correspondances :</p>",
+        "titre3": "Les touches blanches d’un piano",
+        "texte2": "<p>Le clavier d’un piano est l’outil idéal pour comprendre les notes et les gammes.</p><p>Le clavier d’un piano est composé de touches blanches et de touches noires. Les touches noires sont regroupées par blocs de 2 touches noires et de 3 touches noires.</p><p>Les touches blanches correspondent aux notes \"pures\".</p><p>Les touches noires correspondent aux notes altérées.</p><p>La touche blanche située à gauche d’un bloc de 2 touches noires est une note DO.</p>",
+        "texte3": "<p>En partant du DO, les touches blanches successives représentent les notes RE, MI, FA, SOL, LA et SI.</p>",
+        "titre4": "Notion de \"hauteur d’une note\" et de \"ton\"",
+        "texte4": "<p>Les touches à gauche du clavier du piano représentent des sons graves. On parle de notes basses.</p><p>Les touches à droite du clavier du piano représentent des sons aigus. On parle de notes hautes.</p><p>Une note jouée sur une touche à gauche du piano est plus basse qu’une note jouée à droite.</p><p>La différence de hauteur entre deux notes se mesure en \"tons\".</p><p>Entre deux touches successives d’un piano, il y a 1 demi-ton.</p>",
+        "texte5": "<p>Par exemple, entre DO et RE, il y a une touche noire. Donc RE se trouve 2 touches au-dessus de DO. Donc il y a 2 demi-tons (ou encore 1 ton) entre DO et RE.</p><p>Par contre, entre MI et FA, il n’y a pas de touche noire. Donc FA se trouve 1 touche au-dessus de MI. Donc il y a 1 demi-ton entre MI et FA.</p>",
+        "titre5": "Les altérations",
+        "texte6": "<p>Il y a deux types d’altération :</p>",
+        "sousTitre1": "Le bémol",
+        "texte7": "<p>Le bémol consiste à retirer 1 demi-ton à une note.</p><p>On le note en mettant \"b\" en indice du nom de la note.</p><p>Par exemple, SI<sup>b</sup> se prononce SI bémol (B<sup>b</sup> en notation internationale).</p>",
+        "sousTitre2": "Le dièse",
+        "texte8": "<p>Le dièse consiste à ajouter 1 demi-ton à une note.</p><p>On le note en mettant \"#\" en indice du nom de la note.</p><p>Par exemple, FA<sup>#</sup> se prononce FA dièse (F<sup>#</sup> en notation internationale).</p>",
+        "titre6": "Les touches noires d’un piano",
+        "texte9": "<p>Les touches noires représentent les notes altérées. Pour les nommer, on prend le nom de la touche blanche située à gauche ou à droite de la touche noire et on y ajoute une altération.</p><p>Exemple : pour la touche noire située entre DO et RE, on a deux possibilités.</p><p>Soit on part du DO et on y ajoute un demi-ton. Cela donne DO<sup>#</sup>. Soit on part du RE et on y retire un demi-ton. Cela donne RE<sup>b</sup>.</p>",
+        "titre7": "Notion d’octave",
+        "texte10": "<p>Nous avons présenté les 12 notes (7 notes \"pures\" et 5 notes \"altérées\").</p><p>Ces notes sont, dans l’ordre :</p>",
+        "texte11": "<p>Il y a 12 notes, donc 12 demi-tons. Cela fait 6 tons, ou encore 1 octave.</p><p>1 octave est donc la distance qui sépare un DO du DO suivant sur le clavier d’un piano.</p>",
+        "texte12": "<p>Ou encore, de manière plus générale, la distance qui sépare une note de la même note suivante sur le clavier d’un piano.</p>"
+      },
+      "fonctions": {
+        "titrePage1": "Piano Solfège Fonction d’une note",
+        "titre1": "Fonction d’une note",
+        "texte1": "<p>Ce qui nous intéresse en musique, ce n’est pas le nom des notes mais plutôt à quoi elles servent.</p><p>L’utilité d’une note (ou encore la fonction d’une note) dépend de son contexte d’utilisation.</p><p>En musique, la fonction d’une note représente un intervalle entre la note en question et une note de référence.</p><p>C’est donc la note de référence qui définit le contexte d’utilisation.</p><p>La fonction de la note de référence est appelée \"la fondamentale\".</p><p>La fondamentale est donc la fonction de la note à partir de laquelle toutes les autres notes se voient attribuer une fonction (ou un rôle à jouer).</p><p>Il y a 12 notes, il y aura donc 12 fonctions. Chaque fonction représentera un intervalle (calculé en demi-tons) par rapport à la fondamentale.</p><p>Pour l’exemple, nous devons désigner arbitrairement une note comme étant la fondamentale. Disons que DO est la fondamentale.</p>",
+        "texte2": "<p>À partir de la fondamentale, chaque note se voit attribuer une fonction qui dépend du nombre de demi-tons qui la sépare de la fondamentale.</p>",
+        "colonne1": "Nombre de demi-tons",
+        "colonne2": "Fonction de la note",
+        "colonne3": "Numéro",
+        "texte3": "<p>En pratique, on se sert aussi bien du nom complet des fonctions des notes que de leur numéro. Cela donne, sur le clavier du piano :</p>",
+        "bloc1": "Info",
+        "p1": "Dans la pratique, souvent, pour parler de \"quinte juste\" on dira simplement \"quinte\" et pour parler de \"quarte juste\" on dira simplement \"quarte\".",
+        "titre2": "L’octave",
+        "texte4": "<p>On a vu qu’une octave représente un intervalle de 12 demi-tons.</p><p>Une octave est donc aussi une fonction de note.</p>",
+        "titre3": "Les fonctions se répètent sur le clavier",
+        "texte5": "<p>Sur le clavier d’un piano, il y a normalement 88 touches. Les 12 notes se répètent donc. Il y a en fait 7 octaves (soit 84 notes) + 4 notes.</p><p>Les fonctions se répètent sur chacune des octaves.</p>",
+        "titre4": "Les fonctions des notes dépendent de la note fondamentale",
+        "texte6": "<p>Dans le cas ci-dessous, on choisit la note LA (ou A) comme fondamentale. On voit que toutes les autres notes se voient attribuer une fonction qui représente un intervalle (calculé en demi-tons) par rapport à la note LA. Le DO joue ici le rôle de tierce mineure (b3).</p>",
+        "titre5": "Fondamentale, fonction des notes et nom des notes",
+        "texte7": "<p>Jusqu’à maintenant, on a donné un nom fixe aux touches d’un piano. Mais cela ne reflète pas la réalité. <b>En fait, le nom des notes correspondant aux touches d’un piano dépend du choix de la fondamentale.</b></p><p>Le nom de note que l’on a donné aux touches d’un piano est correct si la fondamentale est le DO.</p><p>Si on change la fondamentale, le nom des notes des touches peut changer.</p><p>Comme on l’a vu, il y a 7 notes \"pures\" : DO, RE, MI, FA, SOL, LA et SI.</p><p>Si on regarde de plus près la numérotation des fonctions (1, b2, 2, b3, 3, 4, b5 (ou #4), 5, b6, 6, b7 et 7), on remarque qu’il y a 7 chiffres différents (1, 2, 3, 4, 5, 6 et 7).</p>",
+        "bloc2": "Règle",
+        "bloc3": "Règle",
+        "p2": "Dans un contexte donné (c.-à-d. pour une fondamentale donnée), deux fonctions qui contiennent le même chiffre dans la numérotation doivent avoir le même nom de note pure, à l’altération près.",
+        "texte8": "<p>Autrement dit, par exemple :</p><p>Si la seconde mineure (b2) s’appelle FA, la seconde majeure (2) doit s’appeler FA<sup>#</sup> (car 2 est 1/2 ton plus haut que b2 => il faut ajouter un #).</p><p>Si la tierce majeure (3) s’appelle RE, la tierce mineure (b3) doit s’appeler RE<sup>b</sup> (car b3 est 1/2 ton plus bas que 3 => il faut ajouter un bémol).</p>",
+        "p3": "Dans un contexte donné (c.-à-d. pour une fondamentale donnée), deux fonctions qui ne contiennent pas le même chiffre dans la numérotation doivent avoir un nom de note pure différent. Et en fait, si on passe au chiffre suivant (par exemple de 2 à 3), alors on passe à la note pure suivante dans la phrase ordonnée (DO RE MI FA SOL LA SI).",
+        "texte9": "<p>Autrement dit, par exemple :</p><p>Si la seconde majeure (2) s’appelle MI, la tierce mineure (b3) doit s’appeler FA.</p><p>Si la tierce majeure (3) s’appelle RE, la quarte (4) doit s’appeler MI<sup>b</sup>.</p>",
+        "sousTitre1": "Exemple : choisissons SI<sup>b</sup> (ou B<sup>b</sup>) comme fondamentale.",
+        "texte10": "<p>SI<sup>b</sup> est la touche noire se trouvant à droite du bloc de 3 touches noires.</p><p>On pourrait dire que la touche blanche qui se situe juste à droite (c.-à-d. un demi-ton plus haut) de la touche SI<sup>b</sup> est un SI. Mais on ne peut pas l’appeler comme cela. En effet, on a décidé que SI<sup>b</sup> est la fondamentale. Donc la touche qui se trouve juste à sa droite (un demi-ton plus haut) est une seconde mineure. La seconde mineure (b2) ne peut pas avoir le même nom de note pure que la fondamentale (1). Donc cette touche ne peut pas s’appeler SI mais bien DO \"quelque chose\". En réalité, la touche blanche en question se trouve juste à gauche du DO, on est donc un demi-ton en dessous du DO. La seconde mineure devra donc s’appeler DO<sup>b</sup> (ou C<sup>b</sup>).</p>",
+        "sousTitre2": "Autre exemple : choisissons RE<sup>#</sup> (ou D<sup>#</sup>) comme fondamentale.",
+        "texte11": "<p>RE<sup>#</sup> est la touche noire se trouvant à droite du bloc de 2 touches noires.</p><p>On pourrait dire que la touche blanche qui se situe juste à gauche (c.-à-d. un demi-ton plus bas) de la touche RE<sup>#</sup> est un RE. Mais on ne peut pas l’appeler comme cela. En effet, on a décidé que RE<sup>#</sup> est la fondamentale. Donc la touche qui se trouve juste à sa gauche (un demi-ton plus bas) est une septième majeure. La septième majeure (7) ne peut pas avoir le même nom de note pure que la fondamentale (1). Donc cette touche ne peut pas s’appeler RE mais bien DO \"quelque chose\". En réalité, la touche blanche en question se trouve 2 demi-tons au-dessus du DO. La septième majeure devra donc s’appeler DO<sup>##</sup> (ou C<sup>##</sup>). On remarque qu’ici, on a dû mettre 2 # car on a 2 demi-tons.</p>",
+        "sousTitre3": "Par contre : choisissons MI<sup>b</sup> (ou E<sup>b</sup>) comme fondamentale.",
+        "texte12": "<p>Dans cet exemple, on prend comme fondamentale la même touche de piano que dans l’exemple précédent, mais on décide de l’appeler MI<sup>b</sup> au lieu de RE<sup>#</sup>.</p><p>Dans ce contexte, la touche blanche juste à gauche de MI<sup>b</sup> s’appelle RE.</p><p>On voit donc que le choix de la fondamentale est déterminant pour le nom des notes et des touches du piano.</p>"
+      }
+    },
+    "gammes": {
+      "gamme": "Gamme",
+      "allumees": "Les notes de la gamme sont allumées",
+      "reperes": "Repères",
+      "cercleMajeur": "Cercle des quintes (majeur)",
+      "cercleMineur": "Cercle des quintes (mineur)",
+      "cliquezTonalite": "Cliquez sur une tonalité pour l’afficher sur le clavier.",
+      "notes": "Notes de la gamme",
+      "tonaliteHarmonisation": "Tonalité et harmonisation",
+      "cliquezDegre": "Cliquez sur un degré pour l’afficher sur le clavier.",
+      "accordQuinte": "Accord de 5te (triade)",
+      "accordSeptieme": "Accord de 7e"
+    },
+    "accords": {
+      "majeurs": "Majeurs",
+      "mineurs": "Mineurs",
+      "autres": "Autres",
+      "abrege": "Abrégé"
+    },
+    "accueil": {
+      "titre": "Solfège, accords et gammes appliqués au piano",
+      "intro": "Cette section vous aide à mieux comprendre les accords, les gammes et la théorie musicale.",
+      "pagesAria": "Pages de la théorie",
+      "ouvrir": "ouvrir →",
+      "sites": "Voici quelques sites qui proposent des cours de musique en ligne et qui m’aident dans mon apprentissage.",
+      "leSite": "Le site « {{name}} »",
+      "cours": "Et bien sûr, vous pouvez aussi suivre des cours de musique dans une académie de musique, ou avec un professeur particulier.",
+      "horsLigne": "Hors ligne",
+      "horsLigneTexte": "Ce site est aussi consultable hors ligne : même sans connexion internet, si vous tapez son adresse, il s’affichera et sera pleinement utilisable.",
+      "installer": "Sous Windows et Android, il est possible d’installer ce site comme une application : il suffit de cliquer sur l’icône qui apparaît à droite de l’adresse.",
+      "auteur": "Auteur : {{name}}",
+      "linkedin": "Profil LinkedIn de {{name}}",
+      "accords": "Sélectionnez une fondamentale et un type d’accord. La page affichera alors la formule du type d’accord et l’appliquera à partir de la fondamentale choisie.",
+      "gammes": "Sélectionnez une fondamentale et un type de gamme. La page affichera alors la formule du type de gamme et l’appliquera à partir de la fondamentale choisie.",
+      "lecons": "Quelques notions de base de solfège : les notes, les fonctions de notes, les accords et les gammes.",
+      "liens": {
+        "accords": "Accords",
+        "gammes": "Gammes",
+        "solfege": "Solfège"
+      }
+    }
+  },
+  "typeGammes": {
+    "ionien": "Mode ionien (Gamme majeure)",
+    "dorien": "Mode dorien",
+    "phrygien": "Mode phrygien",
+    "lydien": "Mode lydien",
+    "mixolydien": "Mode mixolydien",
+    "eolien": "Mode éolien (Gamme mineure naturelle)",
+    "locrien": "Mode locrien",
+    "mineureHarmonique": "Gamme mineure harmonique",
+    "pentatoniqueMineure": "Gamme pentatonique mineure",
+    "pentatoniqueMajeure": "Gamme pentatonique majeure"
+  },
+  "pratique": {
+    "debutMatin": "Début de matinée",
+    "finMatin": "Fin de matinée",
+    "debutApresMidi": "Début d’après-midi",
+    "finApresMidi": "Fin d’après-midi",
+    "calculer": "Calculer",
+    "resultats": "Heures calculées :",
+    "debutJournee": "Début de journée : {{time}}",
+    "finMatinHeure": "Fin de matinée : {{time}}",
+    "debutApresMidiHeure": "Début d’après-midi : {{time}}",
+    "finIdeale": "Heure de fin idéale : {{time}}",
+    "reinitialiser": "Réinitialiser"
+  },
+  "sons": {
+    "surtitre": "Bibliothèque",
+    "intro": "Les timbres du Timbre et les patchs du Synthé, enregistrés sur cet appareil. La partition peut les jouer. Exportez-les pour les garder ailleurs ou les passer à un autre appareil.",
+    "importer": "Importer un fichier",
+    "exporterTout": "Tout exporter",
+    "arreter": "■ Arrêter",
+    "indisponible": "Ce navigateur refuse le stockage local : les sons ne peuvent pas être enregistrés ici.",
+    "nom": "Nom du son",
+    "valider": "Valider",
+    "annuler": "Annuler",
+    "sortes": {
+      "timbre": "timbre",
+      "synth": "patch du synthé",
+      "modular": "patch du rack"
+    },
+    "confirmer": "Supprimer « {{name}} » ?",
+    "oui": "Oui, supprimer",
+    "non": "Non",
+    "ecouter": "▶ Écouter",
+    "renommer": "Renommer",
+    "exporter": "Exporter",
+    "supprimer": "Supprimer",
+    "vide": "Aucun son pour l’instant. Dans le Timbre, « Enregistrer dans Mes sons » ; dans le Synthé, « Enregistrer » à côté de Mes sons.",
+    "supprime": "« {{name}} » a été supprimé.",
+    "importe": "{{added}} son(s) ajouté(s) ou mis à jour.",
+    "importEcartes": "{{added}} son(s) ajouté(s) ou mis à jour, {{rejected}} illisible(s) écarté(s).",
+    "erreurFichier": "Ce fichier n’est pas un export de sons CCMusic.",
+    "erreurVersion": "Ce fichier vient d’une version plus récente de CCMusic : mettez cette page à jour."
+  }
+}

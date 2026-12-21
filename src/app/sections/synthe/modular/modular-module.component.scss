@@ -1,0 +1,318 @@
+:host {
+  position: absolute;
+  box-sizing: border-box;
+  background: linear-gradient(#25262c, #1c1d22);
+  border: 1px solid #34363f;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 6px 14px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:host(.resizing) {
+  z-index: 3;
+}
+
+:host(.moving) {
+  z-index: 3;
+  opacity: 0.85;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-bottom: 2px solid var(--accent);
+  cursor: grab;
+  touch-action: none;
+}
+
+.title {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.poly {
+  font-size: 9px;
+  font-weight: bold;
+  color: #111;
+  background: var(--accent);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+.remove {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  color: #6b6d76;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+
+  :host(:hover) &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  /* Pas de survol sur écran tactile : le bouton reste visible. */
+  @media (hover: none) {
+    opacity: 0.7;
+  }
+
+  &:hover {
+    color: #ff8080;
+    background: #2c1d1d;
+  }
+}
+
+.knob {
+  position: absolute;
+  width: 60px;
+}
+
+.display {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+}
+
+.scope {
+  height: 100%;
+}
+
+/* Module ADDITIF : nom du timbre façon LCD, menu transparent posé dessus. */
+.timbre-select {
+  position: relative;
+  display: block;
+  height: 100%;
+  .lcd {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 8px;
+    border-radius: 4px;
+    background: #0d1410;
+    color: #7dffb0;
+    font: 600 11px/1 ui-monospace, monospace;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+.seq-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+/* Afficheur du tempo, façon LCD. */
+.tempo {
+  flex: none;
+  min-width: 64px;
+  box-sizing: border-box;
+  padding: 2px 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  text-align: right;
+  color: #e0c4ff;
+  text-shadow: 0 0 6px rgba(183, 140, 255, 0.6);
+  background: #160f1f;
+  border: 2px solid #0d0d10;
+  border-radius: 3px;
+
+  small {
+    margin-left: 3px;
+    font-size: 9px;
+    opacity: 0.8;
+  }
+}
+
+.steps {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 100%;
+}
+
+/* Chaque pas est un bouton : zone tactile large, LED au centre. */
+.step {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:hover {
+    background: rgba(183, 140, 255, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 1px solid #b78cff;
+  }
+
+  /* Pas actif au repos : LED sombre cerclée de jaune, bien visible. */
+  .led {
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #3a1d4a;
+    border: 2px solid #ffd23f;
+  }
+
+  &.on .led {
+    background: #e0c4ff;
+    border-color: #fff1a8;
+    box-shadow: 0 0 8px #b78cff;
+  }
+
+  /* Pas muet : anneau rouge vide, nettement distinct du jaune des pas actifs
+     (le pas courant reste repérable : contour plus vif et halo). */
+  &.muted .led {
+    background: transparent;
+    border: 2px solid #e0524f;
+    box-shadow: none;
+  }
+
+  &.muted.on .led {
+    border-color: #ff8a80;
+    box-shadow: 0 0 6px rgba(255, 82, 79, 0.7);
+  }
+
+  &.off {
+    opacity: 0.25;
+  }
+}
+
+.band {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  border-radius: 4px;
+
+  &.inputs {
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  &.outputs {
+    background: rgba(0, 0, 0, 0.35);
+  }
+}
+
+.jack {
+  position: absolute;
+
+  /* Doigt : zone de saisie élargie autour du trou. */
+  @media (pointer: coarse) {
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -8px -4px;
+    }
+  }
+  width: 40px;
+  margin-left: -20px;
+  margin-top: -14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.hole {
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: radial-gradient(#050506 35%, #6b6d76 40%, #b9bbc4 60%, #6b6d76 75%);
+  box-shadow: 0 0 0 2px transparent;
+  transition: box-shadow 0.1s;
+}
+
+.jack:hover .hole,
+.jack.target .hole {
+  box-shadow: 0 0 0 2px var(--jack);
+}
+
+.jack-label {
+  font-size: 8px;
+  font-weight: bold;
+  color: #a9abb5;
+  white-space: nowrap;
+}
+
+.jack.out .jack-label {
+  color: var(--jack);
+}
+
+.resize {
+  position: absolute;
+  top: 28px;
+  bottom: 4px;
+  right: 0;
+  width: 10px;
+  z-index: 2;
+  cursor: ew-resize;
+  touch-action: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 3px;
+    width: 3px;
+    height: 32px;
+    transform: translateY(-50%);
+    border-left: 1px solid #5d5f68;
+    border-right: 1px solid #5d5f68;
+    opacity: 0.6;
+  }
+
+  &:hover::after,
+  :host(.resizing) &::after {
+    border-color: var(--accent);
+    opacity: 1;
+  }
+}

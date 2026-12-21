@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.keys {
+  position: relative;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.key {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+}
+
+.white {
+  height: 100%;
+  background: linear-gradient(#e6e3da, #efece3 85%, #d8d5cc);
+  border: 1px solid #9a978f;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+
+  &.on {
+    background: linear-gradient(
+      color-mix(in srgb, var(--keyboard-lit, #4fc3b5) 60%, white),
+      color-mix(in srgb, var(--keyboard-lit, #4fc3b5) 40%, white)
+    );
+    box-shadow: inset 0 0 14px color-mix(in srgb, var(--keyboard-lit, #4fc3b5) 75%, transparent);
+  }
+}
+
+.black {
+  z-index: 1;
+  height: 60%;
+  background: linear-gradient(#2a2a2e, #141416 80%);
+  border: 1px solid #000;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5);
+
+  &.on {
+    background: linear-gradient(
+      color-mix(in srgb, var(--keyboard-lit, #4fc3b5) 40%, #111),
+      color-mix(in srgb, var(--keyboard-lit, #4fc3b5) 28%, #111)
+    );
+    box-shadow: inset 0 0 10px var(--keyboard-lit, #4fc3b5);
+  }
+}
+
+.marker {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  color: var(--keyboard-marker, #55575f);
+  pointer-events: none;
+}

@@ -1,0 +1,38 @@
+<svg class="manche" [attr.viewBox]="'0 0 ' + largeur + ' ' + hauteur" [attr.width]="largeur" [attr.height]="hauteur"
+     role="img" [attr.aria-label]="etiquette()">
+    <rect class="bois" [attr.x]="bois.x" [attr.y]="bois.y" [attr.width]="bois.l" [attr.height]="bois.h" rx="3" />
+    @for (r of reperes; track $index) {
+        <circle class="repere" [attr.cx]="r.x" [attr.cy]="r.y" r="4.5" />
+    }
+    @for (x of frettes; track $index) {
+        <line class="frette" [attr.x1]="x" [attr.y1]="yBois.haut" [attr.x2]="x" [attr.y2]="yBois.bas" />
+    }
+    <rect class="sillet" [attr.x]="sillet.x" [attr.y]="sillet.y" [attr.width]="sillet.l" [attr.height]="sillet.h" rx="1.5" />
+    @for (c of cordes; track $index) {
+        <line class="corde" [class.filee]="c.filee" [attr.x1]="c.x1" [attr.y1]="c.y" [attr.x2]="c.x2" [attr.y2]="c.y"
+              [attr.stroke-width]="c.epaisseur" />
+        @if (nomCordeVisible($index)) {
+            <text class="nom-corde" [attr.x]="c.x1 - 12" [attr.y]="c.y + 4" text-anchor="end">{{ nomCorde(c.vide) }}</text>
+        }
+    }
+    @for (n of numeros; track n.n) {
+        <text class="numero" [attr.x]="n.x" [attr.y]="n.y" text-anchor="middle">{{ n.n }}</text>
+    }
+    @for (z of zones; track $index) {
+        <rect class="zone" [attr.x]="z.x" [attr.y]="z.y" [attr.width]="z.l" [attr.height]="hauteurZone"
+              (pointerdown)="jouer(z.midi, $event)" />
+    }
+    @for (p of pastilles(); track $index) {
+        <g class="pastille" [attr.data-role]="p.role" [class.sonne]="p.sonne">
+            @if (p.sonne) { <circle class="halo" [attr.cx]="p.x" [attr.cy]="p.y" r="14" /> }
+            <circle class="disque" [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="p.role === 'autre' ? 9.5 : 10.5" />
+            <text [attr.x]="p.x" [attr.y]="p.y + 3.5" text-anchor="middle">{{ p.texte }}</text>
+        </g>
+    }
+    @for (e of etiquettes(); track e.cote) {
+        <g class="hors">
+            <path [attr.d]="e.d" />
+            <text [attr.x]="e.x" [attr.y]="e.y + 3.5" text-anchor="middle">{{ e.texte }}</text>
+        </g>
+    }
+</svg>

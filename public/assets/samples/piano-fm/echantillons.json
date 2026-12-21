@@ -1,0 +1,60 @@
+{
+  "instrument": "FM Synthesized Piano #2 — FreePats (CC0), piano électrique DX7 (synthèse FM)",
+  "source": "https://raw.githubusercontent.com/freepats/fm-piano2/2e1241f5db3ff6b938b1645a2f2f82f7e510c708/",
+  "commit": "2e1241f5db3ff6b938b1645a2f2f82f7e510c708",
+  "sfz": "FM-Piano2 20161112.sfz",
+  "formats": [
+    "flac"
+  ],
+  "relachement": 1.9,
+  "echantillons": [
+    {
+      "midi": 30,
+      "nom": "piano-fm-030"
+    },
+    {
+      "midi": 36,
+      "nom": "piano-fm-036"
+    },
+    {
+      "midi": 42,
+      "nom": "piano-fm-042"
+    },
+    {
+      "midi": 48,
+      "nom": "piano-fm-048"
+    },
+    {
+      "midi": 54,
+      "nom": "piano-fm-054"
+    },
+    {
+      "midi": 60,
+      "nom": "piano-fm-060"
+    },
+    {
+      "midi": 66,
+      "nom": "piano-fm-066"
+    },
+    {
+      "midi": 72,
+      "nom": "piano-fm-072"
+    },
+    {
+      "midi": 78,
+      "nom": "piano-fm-078"
+    },
+    {
+      "midi": 84,
+      "nom": "piano-fm-084"
+    },
+    {
+      "midi": 90,
+      "nom": "piano-fm-090"
+    },
+    {
+      "midi": 96,
+      "nom": "piano-fm-096"
+    }
+  ]
+}

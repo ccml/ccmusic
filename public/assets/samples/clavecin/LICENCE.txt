@@ -1,0 +1,9 @@
+Clavecin — échantillons « Harpsichord, Unk » de la Versilian Community Sample Library (VCSL),
+publiée par Versilian Studios LLC sous Creative Commons CC0 1.0 (domaine public).
+Aucune attribution n'est exigée ; elle est donnée ici par courtoisie.
+https://versilian-studios.com/vcsl/
+Dépôt : https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+Dossier : Chordophones/Zithers/Harpsichord, Unk/Sustains
+Convertis pour le site en FLAC mono 16 bits 44,1 kHz, décroissance rognée (voir
+scripts/telecharger-clavecin.mjs).
+https://creativecommons.org/publicdomain/zero/1.0/

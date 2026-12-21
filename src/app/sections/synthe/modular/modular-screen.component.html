@@ -1,0 +1,86 @@
+<div class="rack-area">
+<div class="rack-scroll" #scroller>
+  <div
+    class="rack-sizer"
+    [style.width.px]="rackWidth * zoom()"
+    [style.height.px]="rows() * rowHeight * zoom()"
+  >
+  <div
+    #rack
+    class="rack"
+    [class.dragging]="drag()?.type === 'move' || drag()?.type === 'cable'"
+    [class.resizing]="drag()?.type === 'resize'"
+    [style.width.px]="rackWidth"
+    [style.height.px]="rows() * rowHeight"
+    [style.transform]="'scale(' + zoom() + ')'"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerCancel()"
+    (dblclick)="onDoubleClick($event)"
+  >
+    @for (row of rowIndexes(); track row) {
+      <div class="rail" [style.top.px]="row * rowHeight"></div>
+      <div class="rail bottom" [style.top.px]="(row + 1) * rowHeight - 12"></div>
+    }
+
+    @for (module of store.patch().modules; track module.id) {
+      <app-modular-module
+        [module]="module"
+        [position]="position(module)"
+        [moving]="drag()?.type === 'move' && $any(drag()).module === module.id"
+        [width]="resizeWidth(module)"
+        [channels]="store.channels().get(module.id) ?? 1"
+        [connected]="connected().get(module.id) ?? noPorts"
+        [step]="engine.steps()[module.id]"
+        (paramChange)="setParam(module.id, $event)"
+        (timbreChange)="store.setTimbre(module.id, $event)"
+        (remove)="store.removeModule(module.id)"
+      />
+    } @empty {
+      <p class="empty">{{ 'synthe.rack.vide' | translate }}</p>
+    }
+
+    <svg
+      class="cables"
+      [attr.width]="rackWidth"
+      [attr.height]="rows() * rowHeight"
+      aria-hidden="true"
+    >
+      @for (cable of cables(); track cable.id) {
+        <g [style.--cable]="cable.color">
+          <path class="shadow" [attr.d]="cable.path" />
+          <path class="wire" [attr.d]="cable.path" />
+          <circle class="plug" [attr.cx]="cable.from.x" [attr.cy]="cable.from.y" r="7" />
+          <circle class="plug" [attr.cx]="cable.to.x" [attr.cy]="cable.to.y" r="7" />
+        </g>
+      }
+      @if (pending(); as cable) {
+        <g [style.--cable]="cable.color" class="pending">
+          <path class="shadow" [attr.d]="cable.path" />
+          <path class="wire" [attr.d]="cable.path" />
+          <circle class="plug" [attr.cx]="cable.end.x" [attr.cy]="cable.end.y" r="7" />
+        </g>
+      }
+    </svg>
+  </div>
+  </div>
+</div>
+
+<div class="zoom" role="group" [attr.aria-label]="'synthe.rack.zoom' | translate">
+  <button type="button" [attr.aria-label]="'synthe.rack.zoomMoins' | translate" [disabled]="zoom() <= minZoom" (click)="zoomBy(-1)">−</button>
+  <span class="zoom-value">{{ zoomPercent() }} %</span>
+  <button type="button" [attr.aria-label]="'synthe.rack.zoomPlus' | translate" [disabled]="zoom() >= maxZoom" (click)="zoomBy(1)">+</button>
+  <button type="button" [class.active]="zoomMode() === 'fit'" [title]="'synthe.rack.ajusterAide' | translate" (click)="setZoomMode('fit')">{{ 'synthe.rack.ajuster' | translate }}</button>
+</div>
+</div>
+
+<div class="keyboard-scroll">
+  <app-keyboard
+    style="--keyboard-lit: #ff7a2e; --keyboard-marker: #8b8d96"
+    class="keyboard"
+    [activeNotes]="activeNotes()"
+    (noteOn)="noteOn($event)"
+    (noteOff)="noteOff($event)"
+  />
+</div>

@@ -1,0 +1,154 @@
+<div class="looper" role="group" [attr.aria-label]="'synthe.looper.titre' | translate" [attr.data-state]="looper.state()">
+  <button type="button" class="ctl rec" [class.on]="recording()" [class.finishing]="looper.finishing()" [style.--progress]="recording() ? looper.progress() : 0"
+    [disabled]="!looper.ready()" [title]="recTitle()" [attr.aria-label]="recTitle()" (click)="looper.send('recStop')">
+    ● {{ 'synthe.looper.rec' | translate }}
+  </button>
+  <button type="button" class="ctl dub" [class.on]="looper.armed()" [attr.aria-pressed]="looper.armed()"
+    [disabled]="!canArm()" [title]="(looper.armed() ? 'synthe.looper.annulerCouche' : 'synthe.looper.preparerCouche') | translate"
+    (click)="looper.send('arm')">
+    + {{ 'synthe.looper.couche' | translate }}
+  </button>
+  <button type="button" class="ctl play" [class.on]="playing()" [style.--progress]="playing() ? looper.progress() : 0"
+    [disabled]="looper.state() === 'empty'" [title]="(playing() ? 'synthe.looper.arreter' : 'synthe.looper.jouer') | translate"
+    [attr.aria-label]="(playing() ? 'synthe.looper.arreter' : 'synthe.looper.jouer') | translate" (click)="looper.send('playStop')">
+    {{ playing() ? '■' : '▶' }}
+  </button>
+  <span class="time">{{ time() }}</span>
+  @if (looper.layers() > 0) {
+    <span class="layers" [title]="'synthe.looper.couches' | translate: { count: looper.layers() }">×{{ looper.layers() }}</span>
+  }
+  <button type="button" [title]="(looper.canUndo() ? 'synthe.looper.supprimerCoucheAide' : 'synthe.looper.supprimerBoucleAide') | translate" [attr.aria-label]="'synthe.looper.supprimerCouche' | translate"
+    [disabled]="looper.state() === 'empty'" (click)="looper.send('undo')">↶</button>
+  <button type="button" class="danger" [attr.aria-label]="'synthe.looper.effacer' | translate" [title]="'synthe.looper.effacer' | translate"
+    [disabled]="looper.state() === 'empty'" (click)="looper.send('clear')">✕</button>
+  @if (input.on()) {
+    <span class="input-led" [class.clip]="input.clip()" [style.--level]="input.level()"
+      [title]="(input.clip() ? 'synthe.looper.entreeSature' : 'synthe.looper.entreeActive') | translate">IN</span>
+  }
+  <details class="options" (toggle)="onToggle($event)">
+    <summary [title]="'synthe.looper.reglages' | translate">⋯</summary>
+    <div class="popover">
+      <h3 class="first">{{ 'synthe.looper.tempo' | translate }}</h3>
+      <div class="tempo">
+        <button type="button" [attr.aria-label]="('synthe.looper.tempo' | translate) + ' −1'" (click)="nudgeBpm(-1)">−</button>
+        <input type="number" inputmode="numeric" [attr.aria-label]="('synthe.looper.tempo' | translate) + ' (BPM)'" [min]="minBpm" [max]="maxBpm" step="1"
+          [value]="looper.bpm()" (change)="setBpm($event)" />
+        <span class="unit">BPM</span>
+        <button type="button" [attr.aria-label]="('synthe.looper.tempo' | translate) + ' +1'" (click)="nudgeBpm(1)">+</button>
+        <button type="button" [disabled]="seqTempo() === null" (click)="looper.setBpm(seqTempo()!)"
+          [title]="(seqTempo() === null ? 'synthe.looper.sansSequenceur' : 'synthe.looper.tempoSequenceur') | translate">
+          {{ 'synthe.looper.seq' | translate }}{{ seqTempo() === null ? '' : ' ' + seqTempo() }}
+        </button>
+      </div>
+      <div class="tempo">
+        <label class="inline">
+          <span>{{ 'synthe.looper.calerSur' | translate }}</span>
+          <select [attr.aria-label]="'synthe.looper.grille' | translate" (change)="setGrid($event)">
+            @for (grid of grids; track grid.id) {
+              <option [value]="grid.id" [selected]="grid.id === looper.grid()">{{ 'synthe.looper.grilles.' + grid.id | translate }}</option>
+            }
+          </select>
+        </label>
+        <label class="inline">
+          <span>{{ 'synthe.looper.mesure' | translate }}</span>
+          <select [attr.aria-label]="'synthe.looper.tempsParMesure' | translate" (change)="setBeatsPerBar($event)">
+            @for (beats of beatChoices; track beats) {
+              <option [value]="beats" [selected]="beats === looper.beatsPerBar()">{{ beats }}/4</option>
+            }
+          </select>
+        </label>
+      </div>
+      <p class="hint">{{ 'synthe.looper.grilleAide' | translate }}</p>
+
+      <h3>{{ 'synthe.looper.entreeAudio' | translate }}</h3>
+      <div class="input-row">
+        <button type="button" [class.input-on]="input.on()" [attr.aria-pressed]="input.on()"
+          [disabled]="input.status() === 'unsupported'" (click)="input.toggle()">
+          {{ (input.on() ? 'synthe.looper.couperEntree' : 'synthe.looper.activerEntree') | translate }}
+        </button>
+        <span class="status" [class.bad]="input.status() === 'denied' || input.status() === 'blocked' || input.status() === 'error'">{{ inputStatus() }}</span>
+      </div>
+      @if (input.diagnostic() && !input.on()) {
+        @let diag = input.diagnostic()!;
+        <p class="hint diag">
+          {{ diag.error }} ·
+          {{ 'synthe.looper.diag.permission' | translate: { etat: diag.permission ?? '—' } }} ·
+          {{ 'synthe.looper.diag.politique.' + diag.policy | translate }} ·
+          {{ (diag.secure ? 'synthe.looper.diag.securise' : 'synthe.looper.diag.nonSecurise') | translate }}
+        </p>
+      }
+      @if (input.on()) {
+        @if (input.devices().length > 1) {
+          <label>
+            <span>{{ 'synthe.looper.peripherique' | translate }}</span>
+            <select [attr.aria-label]="'synthe.looper.peripheriqueEntree' | translate" (change)="selectDevice($event)">
+              <option value="" [selected]="!input.settings().deviceId">{{ 'synthe.looper.parDefaut' | translate }}</option>
+              @for (device of input.devices(); track device.id) {
+                <option [value]="device.id" [selected]="device.id === input.settings().deviceId">{{ device.label || ('synthe.looper.entreeN' | translate: { n: device.index }) }}</option>
+              }
+            </select>
+          </label>
+        }
+        <label>
+          <span>{{ 'synthe.looper.gainEntree' | translate }} · {{ gainDb() }}</span>
+          <input type="range" min="0" [max]="input.maxGain" step="0.01" [value]="input.settings().gain"
+            (input)="setInputGain($event)" />
+        </label>
+        <div class="meter" [class.clip]="input.clip()" role="meter" [attr.aria-label]="'synthe.looper.niveauEntree' | translate" aria-valuemin="0"
+          aria-valuemax="1" [attr.aria-valuenow]="input.level()">
+          <span [style.width.%]="input.level() * 100"></span>
+        </div>
+        <label class="check">
+          <input type="checkbox" [checked]="input.settings().monitor" (change)="setMonitor($event)" />
+          <span>{{ 'synthe.looper.ecouterEntree' | translate }}</span>
+        </label>
+        @if (input.settings().monitor) {
+          <p class="hint warn">{{ 'synthe.looper.larsen' | translate }}</p>
+        }
+        <label>
+          <span>
+            {{ 'synthe.looper.latence' | translate }} · {{ input.totalMs() ?? '—' }} ms
+            ({{ 'synthe.looper.auto' | translate }} {{ input.autoMs() ?? '—' }} ms {{ input.settings().offsetMs >= 0 ? '+' : '−' }}
+            {{ input.settings().offsetMs < 0 ? -input.settings().offsetMs : input.settings().offsetMs }} ms)
+          </span>
+          <input type="range" [min]="input.minOffset" [max]="input.maxOffset" step="1"
+            [value]="input.settings().offsetMs" (input)="setOffset($event)" />
+        </label>
+        <p class="hint">{{ 'synthe.looper.latenceAide' | translate }}</p>
+      }
+
+      <h3>{{ 'synthe.looper.boucle' | translate }}</h3>
+      <label>
+        <span>{{ 'synthe.looper.volume' | translate }}</span>
+        <input type="range" min="0" max="1.5" step="0.01" [value]="looper.level()" (input)="setLevel($event)" />
+      </label>
+      <label>
+        <span>{{ 'synthe.looper.feedback' | translate }}</span>
+        <input type="range" min="0" max="1" step="0.01" [value]="looper.feedback()" (input)="setFeedback($event)" />
+      </label>
+      <p class="hint">{{ 'synthe.looper.feedbackAide' | translate }}</p>
+
+      <h3>{{ 'synthe.looper.pads' | translate }}</h3>
+      <p class="hint">{{ 'synthe.looper.padsAide' | translate }}</p>
+      @for (pad of padDefs; track pad.id) {
+        <div class="pad" [title]="'synthe.looper.pad.' + pad.id + '.description' | translate">
+          <span class="name">{{ 'synthe.looper.pad.' + pad.id + '.nom' | translate }}</span>
+          <span class="cc" [class.assigned]="pads.label(pad.id)">
+            @if (pads.learning() === pad.id) {
+              {{ 'synthe.looper.frappez' | translate }}
+            } @else {
+              {{ pads.label(pad.id) ?? '—' }}
+            }
+          </span>
+          <button type="button" [class.learning]="pads.learning() === pad.id" [attr.aria-pressed]="pads.learning() === pad.id"
+            (click)="pads.toggleLearn(pad.id)">{{ 'synthe.midi.learn' | translate }}</button>
+          <button type="button" class="danger" [attr.aria-label]="('synthe.midi.dissocier' | translate) + ' ' + ('synthe.looper.pad.' + pad.id + '.nom' | translate)"
+            [disabled]="pads.mapping()[pad.id] === undefined" (click)="pads.unassign(pad.id)">✕</button>
+        </div>
+      }
+      <p class="received" aria-live="polite">
+        {{ 'synthe.looper.recu' | translate }} <span [class.none]="!pads.lastMessage()">{{ pads.lastMessage() ?? ('synthe.looper.aucunMessage' | translate) }}</span>
+      </p>
+    </div>
+  </details>
+</div>

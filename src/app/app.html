@@ -1,0 +1,31 @@
+<header class="site-header" #entete>
+  <div class="wrap barre">
+    <a class="brand" routerLink="/" [title]="'menu.accueil' | translate">
+      <img src="icons/logo.svg" alt="" width="30" height="30" />
+      <span>CCMusic</span>
+    </a>
+    <nav class="tabs" [attr.aria-label]="'menu.navigation' | translate">
+      @for (section of sections; track section.path) {
+        <a class="tab" [routerLink]="section.path" routerLinkActive="active">{{
+          section.label | translate
+        }}</a>
+      }
+    </nav>
+    <span class="entete-droite">
+      <app-bouton-clavier-midi />
+      <app-language-picker />
+    </span>
+  </div>
+</header>
+<main>
+  <router-outlet />
+</main>
+
+@if (update.ready() || update.broken()) {
+  <div class="update-banner" role="status">
+    <span>{{ (update.broken() ? 'maj.casse' : 'maj.disponible') | translate }}</span>
+    <button type="button" class="chip on" (click)="update.apply()">
+      {{ 'maj.recharger' | translate }}
+    </button>
+  </div>
+}

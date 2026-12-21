@@ -1,0 +1,8 @@
+Piano droit — échantillons « Upright Piano KW » du projet FreePats : un piano droit Kawai
+enregistré dans un salon en janvier 2017 par Gonzalo et Roberto,
+publié sous Creative Commons CC0 1.0 (domaine public).
+Aucune attribution n'est exigée ; elle est donnée ici par courtoisie.
+https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
+Dépôt : https://github.com/freepats/upright-piano-KW (commit 570f6c60ed2eff67accad3b85d5b452e57a3ad28)
+Converti pour le site en FLAC mono 16 bits, décroissance rognée (jamais sur un échantillon bouclé) (voir scripts/banque-freepats.mjs).
+https://creativecommons.org/publicdomain/zero/1.0/

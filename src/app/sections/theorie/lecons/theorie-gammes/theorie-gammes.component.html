@@ -1,0 +1,98 @@
+<h1 class="visually-hidden-h1">{{ 'theorie.lecons.gammes.titrePage1' | translate }}</h1>
+<div class="wrap lesson">
+
+    <section>
+        <h2>{{ 'theorie.lecons.gammes.titre1' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.gammes.texte1' | translate"></div>
+        <div class="table-scroll">
+            <table class="data">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'theorie.lecons.gammes.colonne1' | translate }}</th>
+                        <th scope="col">{{ 'theorie.lecons.gammes.colonne2' | translate }}</th>
+                        <th scope="col">{{ 'theorie.lecons.gammes.colonne3' | translate }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (row of fonctionsTable; track row.demiTons) {
+                        <tr>
+                            <td class="num">{{ row.demiTons }}</td>
+                            <td>
+                                @for (fn of row.fonctions; track fn; let last = $last) {
+                                    {{ ('solfege.fonctionNote.' + fn) | translate }}{{ last ? '' : ' ' + ('commun.ou' | translate) + ' ' }}
+                                }
+                            </td>
+                            <td class="code">{{ row.numero }}</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="prose" [innerHTML]="'theorie.lecons.gammes.texte2' | translate"></div>
+        <app-clavier [touches]="clavierDo" size="compact" [showFn]="true" [tooltips]="true" [lit]="isInGamme" audioId="gammes-do" />
+        <div class="listen">
+            <app-ecouter [notes]="sons.doMajeur" audioId="gammes-do">{{ 'audio.theorie.doMajeur' | translate }}</app-ecouter>
+        </div>
+        <div class="prose" [innerHTML]="'theorie.lecons.gammes.texte3' | translate"></div>
+        <app-clavier [touches]="clavierSiBemol" size="compact" [showFn]="true" [tooltips]="true" [lit]="isInGamme" audioId="gammes-si-bemol" />
+        <div class="listen">
+            <app-ecouter [notes]="sons.siBemolMajeur" audioId="gammes-si-bemol">{{ 'audio.theorie.siBemolMajeur' | translate }}</app-ecouter>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.gammes.titre2' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.gammes.texte4' | translate"></div>
+        <div class="listen">
+            <app-ecouter [notes]="sons.doMajeur">{{ 'audio.theorie.doMajeur' | translate }}</app-ecouter>
+            <app-ecouter [notes]="sons.doMineur">{{ 'audio.theorie.doMineur' | translate }}</app-ecouter>
+            <span class="muted hint">{{ 'audio.theorie.comparer' | translate }}</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.gammes.titre3' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.gammes.texte5' | translate"></div>
+        <div class="card-s link-box">
+            <p>
+                {{ 'theorie.lecons.gammes.lienAvant' | translate }}<a [routerLink]="['/theorie/gammes']">{{ 'menu.gammes' | translate }}</a>{{ 'theorie.lecons.gammes.lienApres' | translate }}
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.gammes.titre4' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.gammes.texte6' | translate"></div>
+        <div class="table-scroll">
+            <table class="data wide">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'theorie.lecons.gammes.colonne4' | translate }}</th>
+                        <th scope="col">{{ 'theorie.lecons.gammes.colonne5' | translate }}</th>
+                        <th scope="col">{{ 'theorie.lecons.gammes.colonne6' | translate }}</th>
+                        <th scope="col">{{ 'theorie.lecons.gammes.colonne7' | translate }}</th>
+                        <th scope="col"><span class="visually-hidden">{{ 'audio.ecouter' | translate }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (row of degres; track row.degre) {
+                        <tr>
+                            <td class="mono accent-ink deg">{{ row.degre }}</td>
+                            <td>{{ row.nom | translate }}</td>
+                            <td class="strong">{{ row.note | noteName: 'upper' }}</td>
+                            <td class="muted">
+                                {{ row.fonction }} -
+                                {{ (row.fonction === '8' ? 'theorie.lecons.gammes.octave' : 'solfege.fonctionNote.' + row.fonction) | translate }}
+                            </td>
+                            <td>
+                                <app-ecouter [notes]="[48, 48 + row.demiTons]" mode="intervalle" [compact]="true"
+                                             [ariaLabel]="('audio.ecouter' | translate) + ' : ' + (row.nom | translate)" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="prose" [innerHTML]="'theorie.lecons.gammes.texte7' | translate"></div>
+    </section>
+</div>

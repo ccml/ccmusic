@@ -1,0 +1,97 @@
+<section aria-labelledby="challenge-title">
+  <div class="top">
+    <h2 id="challenge-title" #heading tabindex="-1">{{ 'timbre.defi.titre' | translate }}</h2>
+    <ol [attr.aria-label]="'timbre.defi.niveauxAria' | translate">
+      @for (level of challenge.levels; track level.id) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-current]="level === challenge.level() ? 'true' : null"
+            [title]="
+              'timbre.defi.meilleur'
+                | translate
+                  : { score: challenge.best()[level.id] ?? ('timbre.defi.aucun' | translate) }
+            "
+            (click)="challenge.start(level)"
+          >
+            {{ level.label | translate }}
+            @if (challenge.best()[level.id]; as best) {
+              <small>{{ best }}</small>
+            }
+          </button>
+        </li>
+      }
+    </ol>
+    <button type="button" [title]="'timbre.ui.quitterAide' | translate" (click)="challenge.quit()">
+      {{ 'timbre.ui.quitter' | translate }}
+    </button>
+  </div>
+
+  <div class="texts">
+    <div>
+      <p>
+        {{
+          (challenge.level().instrument
+            ? 'timbre.defi.introInstrument'
+            : 'timbre.defi.introMystere'
+          ) | translate: { count: challenge.level().partials }
+        }}
+        {{ 'timbre.defi.dosage' | translate }}
+      </p>
+      <p class="task">{{ 'timbre.defi.tache' | translate }}</p>
+    </div>
+    <div class="why tall">
+      <p role="status">
+        @if (challenge.result(); as result) {
+          <strong>{{ result.score }} / 100.</strong> {{ verdict() }}
+          @if (challenge.level().instrument) {
+            {{ 'timbre.defi.cEtait' | translate: { name: instrument() } }}
+          }
+          {{ 'timbre.defi.traits' | translate }}
+        } @else if (hintText()) {
+          {{ hintText() }}
+        } @else {
+          <span class="pending">{{ 'timbre.defi.attente' | translate: { cost: hintCost } }}</span>
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="main"
+      [attr.aria-pressed]="playing() === MYSTERY"
+      (click)="challenge.listen('mystery')"
+    >
+      {{ 'timbre.defi.mystere' | translate }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="playing() === VERSION"
+      (click)="challenge.listen('version')"
+    >
+      {{ 'timbre.comparer.maVersion' | translate }}
+    </button>
+    <button type="button" (click)="challenge.listen('both')">
+      {{ 'timbre.comparer.lUnPuisLAutre' | translate }}
+    </button>
+    <button type="button" [attr.aria-pressed]="playing() === HELD" (click)="challenge.toggleHeld()">
+      {{ 'timbre.defi.tenir' | translate }}
+    </button>
+    <span class="nav">
+      @if (challenge.result()) {
+        <button type="button" class="ready" (click)="challenge.start()">
+          {{ 'timbre.defi.nouveau' | translate }}
+        </button>
+      } @else {
+        <button type="button" (click)="challenge.askHint()">
+          {{ 'timbre.defi.indice' | translate }}
+        </button>
+        <button type="button" class="main" (click)="challenge.submit()">
+          {{ 'timbre.defi.valider' | translate }}
+        </button>
+      }
+    </span>
+  </div>
+</section>

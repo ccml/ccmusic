@@ -1,0 +1,101 @@
+<h1 class="visually-hidden-h1">{{ 'theorie.lecons.fonctions.titrePage1' | translate }}</h1>
+<div class="wrap lesson">
+
+    <section>
+        <h2>{{ 'theorie.lecons.fonctions.titre1' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte1' | translate"></div>
+        <app-clavier [touches]="clavierOctave" size="xl" labels="root" [showFr]="true" [showFnLabel]="true" audioId="fonctions-octave" />
+        <div class="prose tight" [innerHTML]="'theorie.lecons.fonctions.texte2' | translate"></div>
+        <div class="table-scroll">
+            <table class="data">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'theorie.lecons.fonctions.colonne1' | translate }}</th>
+                        <th scope="col">{{ 'theorie.lecons.fonctions.colonne2' | translate }}</th>
+                        <th scope="col">{{ 'theorie.lecons.fonctions.colonne3' | translate }}</th>
+                        <th scope="col"><span class="visually-hidden">{{ 'audio.ecouter' | translate }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (row of fonctionsTable; track row.demiTons) {
+                        <tr>
+                            <td class="num">{{ row.demiTons }}</td>
+                            <td>
+                                @for (fn of row.fonctions; track fn; let last = $last) {
+                                    {{ ('solfege.fonctionNote.' + fn) | translate }}{{ last ? '' : ' ' + ('commun.ou' | translate) + ' ' }}
+                                }
+                            </td>
+                            <td class="code">{{ row.numero }}</td>
+                            <td>
+                                <app-ecouter [notes]="[do4, do4 + row.demiTons]" mode="intervalle" audioId="fonctions-octave" [compact]="true"
+                                             [ariaLabel]="('audio.ecouter' | translate) + ' : ' + (('solfege.fonctionNote.' + row.fonctions[0]) | translate)" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte3' | translate"></div>
+        <app-clavier [touches]="clavierDo" size="wide" [showFr]="true" [showFn]="true" [tooltips]="true" />
+        <div class="card-s info-box">
+            <div class="eyebrow accent">{{ 'theorie.lecons.fonctions.bloc1' | translate }}</div>
+            <p>{{ 'theorie.lecons.fonctions.p1' | translate }}</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.fonctions.titre2' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte4' | translate"></div>
+        <div class="listen">
+            <app-ecouter [notes]="[do4, do4 + 12]" mode="intervalle">{{ 'audio.theorie.octave' | translate }}</app-ecouter>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.fonctions.titre3' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte5' | translate"></div>
+        <app-clavier [touches]="clavierDo3" size="compact" [showFn]="true" [tooltips]="true" />
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.fonctions.titre4' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte6' | translate"></div>
+        <app-clavier [touches]="clavierLa" size="compact" [showFn]="true" [tooltips]="true" />
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.fonctions.titre5' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte7' | translate"></div>
+
+        <div class="rule-box">
+            <div class="eyebrow accent">{{ 'theorie.lecons.fonctions.bloc2' | translate }}</div>
+            <p>{{ 'theorie.lecons.fonctions.p2' | translate }}</p>
+        </div>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte8' | translate"></div>
+
+        <div class="rule-box">
+            <div class="eyebrow accent">{{ 'theorie.lecons.fonctions.bloc3' | translate }}</div>
+            <p>{{ 'theorie.lecons.fonctions.p3' | translate }}</p>
+        </div>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte9' | translate"></div>
+
+        <h3 [innerHTML]="'theorie.lecons.fonctions.sousTitre1' | translate"></h3>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte10' | translate"></div>
+        <app-clavier [touches]="clavierSiBemol" size="compact" [showFn]="true" [tooltips]="true" />
+
+        <h3 [innerHTML]="'theorie.lecons.fonctions.sousTitre2' | translate"></h3>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte11' | translate"></div>
+        <app-clavier [touches]="clavierReDiese" size="compact" [showFn]="true" [tooltips]="true" audioId="fonctions-re-diese" />
+        <div class="listen">
+            <app-ecouter [notes]="reDiese3" audioId="fonctions-re-diese">{{ 'audio.theorie.reDiese' | translate }}</app-ecouter>
+        </div>
+
+        <h3 [innerHTML]="'theorie.lecons.fonctions.sousTitre3' | translate"></h3>
+        <div class="prose" [innerHTML]="'theorie.lecons.fonctions.texte12' | translate"></div>
+        <app-clavier [touches]="clavierMiBemol" size="compact" [showFn]="true" [tooltips]="true" audioId="fonctions-mi-bemol" />
+        <div class="listen">
+            <app-ecouter [notes]="reDiese3" audioId="fonctions-mi-bemol">{{ 'audio.theorie.miBemol' | translate }}</app-ecouter>
+            <span class="muted hint">{{ 'audio.theorie.memeSon' | translate }}</span>
+        </div>
+    </section>
+</div>

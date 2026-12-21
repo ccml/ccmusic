@@ -1,0 +1,33 @@
+<!-- generate a form to enter 3 hours : start of day, end of morning and start of afternoon -->
+<div class="container">
+    <form [formGroup]="hoursForm" (ngSubmit)="onSubmit()" class="col-8">
+      <div class="form-group">
+        <label for="startOfMorning">{{ 'pratique.debutMatin' | translate }}</label>
+        <input class="form-control" type="time" id="startOfMorning" formControlName="startOfMorning" required="true">
+      </div>
+      <div class="form-group">
+        <label for="endOfMorning">{{ 'pratique.finMatin' | translate }}</label>
+        <input class="form-control" type="time" id="endOfMorning" formControlName="endOfMorning">
+      </div>
+      <div class="form-group">
+        <label for="startOfAfternoon">{{ 'pratique.debutApresMidi' | translate }}</label>
+        <input class="form-control" type="time" id="startOfAfternoon" formControlName="startOfAfternoon">
+      </div>
+      <div class="form-group">
+        <label for="endOfAfternoon">{{ 'pratique.finApresMidi' | translate }}</label>
+        <input class="form-control" type="time" id="endOfAfternoon" formControlName="endOfAfternoon">
+      </div>
+      <button class="btn btn-primary" style="margin: 4px 0px;" type="submit" [disabled]="!hoursForm.valid">{{ 'pratique.calculer' | translate }}</button>
+      <div *ngIf="calculatedTimes.length == 5">
+        <div class="alert alert-success" role="alert">
+          <p>{{ 'pratique.resultats' | translate }}</p>
+          <p>{{ 'pratique.debutJournee' | translate: { time: calculatedTimes[0] | date: 'HH:mm' } }}</p>
+          <p>{{ 'pratique.finMatinHeure' | translate: { time: calculatedTimes[1] | date: 'HH:mm' } }}</p>
+          <p>{{ 'pratique.debutApresMidiHeure' | translate: { time: calculatedTimes[2] | date: 'HH:mm' } }}</p>
+          <p>{{ 'pratique.finIdeale' | translate: { time: calculatedTimes[4] | date: 'HH:mm' } }}</p>
+          <button class="btn btn-primary" style="margin: 4px 0px;" (click)="reset()" [disabled]="!hoursForm.valid">{{ 'pratique.reinitialiser' | translate }}</button>
+        </div>
+      </div>
+    </form>
+</div>
+  

@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  padding: 18px 2px 8px;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.manche {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  font-family: 'Work Sans', system-ui, sans-serif;
+}
+
+.bois { fill: #2a251b; }
+.repere { fill: #403a2d; }
+.frette { stroke: #6b6354; stroke-width: 2; }
+.sillet { fill: var(--keyW); }
+.corde { stroke: #d9d3c4; }
+.corde.filee { stroke: #b9ae96; }
+.nom-corde, .numero { font-family: var(--mono); fill: var(--ink2); }
+.nom-corde { font-size: 11px; }
+.numero { font-size: 10px; }
+
+.zone {
+  fill: transparent;
+  cursor: pointer;
+  &:hover { fill: rgba(255, 255, 255, .04); }
+}
+
+.pastille {
+  pointer-events: none;
+  text { font-size: 10px; font-weight: 600; }
+
+  &[data-role='lue'] { .disque { fill: var(--accent); } text { fill: #fff; } }
+  &[data-role='tenue'] { .disque { fill: #cfd9ea; } text { fill: var(--keyWInk); } }
+  &[data-role='sonne'] { .disque { fill: var(--accent); } text { fill: #fff; } }
+  &[data-role='autre'] {
+    .disque { fill: var(--surface); stroke: var(--accentInk); stroke-width: 1.6; }
+    text { fill: var(--accentInk); font-size: 9.5px; }
+  }
+  .halo { fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: .9; }
+}
+
+.hors {
+  path { fill: var(--accent); }
+  text { fill: #fff; font-size: 10px; font-weight: 600; }
+}

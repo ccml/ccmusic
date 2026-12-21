@@ -1,0 +1,110 @@
+<h1 class="visually-hidden-h1">{{ 'theorie.lecons.notes.titrePage1' | translate }}</h1>
+<div class="wrap lesson">
+
+    <section>
+        <h2>{{ 'theorie.lecons.notes.titre1' | translate }}</h2>
+        <div class="prose">
+            <p>{{ 'theorie.lecons.notes.p1' | translate }}</p>
+            <div>
+                <div class="strong">{{ 'theorie.lecons.notes.bloc1' | translate }}</div>
+                <div class="chips pills">
+                    @for (note of notesPures; track note) {
+                        <span class="pill strong">{{ (note) | noteName: 'upper' }}</span>
+                    }
+                </div>
+                <p class="nb">{{ 'theorie.lecons.notes.p2' | translate }}</p>
+            </div>
+            <p>{{ 'theorie.lecons.notes.p3' | translate }}</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.notes.titre2' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.notes.texte1' | translate"></div>
+        <div class="corr-list">
+            @for (note of notesPures; track note) {
+                <div class="corr">
+                    <span class="strong">{{ (note) | noteName: 'upper' }}</span>
+                    <span class="mono muted arrow">→</span>
+                    <span class="mono accent-ink en">{{ note }}</span>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.notes.titre3' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.notes.texte2' | translate"></div>
+        <app-clavier [touches]="clavierPiano" labels="root" [showFr]="true" />
+        <div class="prose tight" [innerHTML]="'theorie.lecons.notes.texte3' | translate"></div>
+        <app-clavier [touches]="clavierPiano" labels="white" [showFr]="true" audioId="notes-blanches" />
+        <div class="listen">
+            <app-ecouter [notes]="sons.gammeDo" audioId="notes-blanches">{{ 'audio.theorie.doReMi' | translate }}</app-ecouter>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.notes.titre4' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.notes.texte4' | translate"></div>
+        <app-clavier [touches]="clavierPiano" labels="white" [showFr]="true" audioId="notes-hauteur" />
+        <div class="listen">
+            <app-ecouter [notes]="sons.doRe" mode="intervalle" audioId="notes-hauteur">{{ 'audio.theorie.doRe' | translate }}</app-ecouter>
+            <app-ecouter [notes]="sons.miFa" mode="intervalle" audioId="notes-hauteur">{{ 'audio.theorie.miFa' | translate }}</app-ecouter>
+        </div>
+        <div class="prose tight" [innerHTML]="'theorie.lecons.notes.texte5' | translate"></div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.notes.titre5' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.notes.texte6' | translate"></div>
+        <div class="alt-cards">
+            <div class="card-s">
+                <div class="alt-head">
+                    <span class="glyph">♭</span>
+                    <h3>{{ 'theorie.lecons.notes.sousTitre1' | translate }}</h3>
+                </div>
+                <div class="prose small" [innerHTML]="'theorie.lecons.notes.texte7' | translate"></div>
+            </div>
+            <div class="card-s">
+                <div class="alt-head">
+                    <span class="glyph">♯</span>
+                    <h3>{{ 'theorie.lecons.notes.sousTitre2' | translate }}</h3>
+                </div>
+                <div class="prose small" [innerHTML]="'theorie.lecons.notes.texte8' | translate"></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.notes.titre6' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.notes.texte9' | translate"></div>
+        <app-clavier [touches]="clavierPiano" labels="all" [showFr]="true" audioId="notes-noires" />
+        <div class="listen">
+            <app-ecouter [notes]="sons.chromatique" [pas]="0.28" audioId="notes-noires">{{ 'audio.theorie.chromatique' | translate }}</app-ecouter>
+        </div>
+    </section>
+
+    <section>
+        <h2>{{ 'theorie.lecons.notes.titre7' | translate }}</h2>
+        <div class="prose" [innerHTML]="'theorie.lecons.notes.texte10' | translate"></div>
+        <div class="chips pills">
+            @for (noms of ordreNotes; track $index) {
+                <span class="pill">
+                    @for (nom of noms; track nom; let last = $last) {
+                        {{ nom | noteName: 'upper' }}{{ last ? '' : ' ' + ('commun.ou' | translate) + ' ' }}
+                    }
+                </span>
+            }
+        </div>
+        <div class="prose" [innerHTML]="'theorie.lecons.notes.texte11' | translate"></div>
+        <app-clavier [touches]="clavierPiano" labels="root" [showFr]="true" audioId="notes-octave-do" />
+        <div class="listen">
+            <app-ecouter [notes]="sons.octaveDo" mode="intervalle" audioId="notes-octave-do">{{ 'audio.theorie.octaveDo' | translate }}</app-ecouter>
+        </div>
+        <div class="prose tight" [innerHTML]="'theorie.lecons.notes.texte12' | translate"></div>
+        <app-clavier [touches]="clavierPiano" labels="fourth" [showFr]="true" audioId="notes-octave-fa" />
+        <div class="listen">
+            <app-ecouter [notes]="sons.octaveFa" mode="intervalle" audioId="notes-octave-fa">{{ 'audio.theorie.octaveFa' | translate }}</app-ecouter>
+        </div>
+    </section>
+</div>

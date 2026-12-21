@@ -1,0 +1,9 @@
+{
+  "/omr": {
+    "target": "http://localhost:8077",
+    "secure": false,
+    "changeOrigin": false,
+    "logLevel": "warn",
+    "pathRewrite": { "^/omr": "" }
+  }
+}

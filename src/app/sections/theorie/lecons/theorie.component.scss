@@ -1,0 +1,16 @@
+.theorie-head {
+    padding-top: clamp(36px, 5vw, 56px);
+}
+
+.intro {
+    font-size: clamp(17px, 1.8vw, 21px);
+    line-height: 1.6;
+    color: var(--ink);
+    margin-top: 18px;
+    max-width: 62ch;
+    text-wrap: pretty;
+}
+
+.subnav {
+    margin-top: 26px;
+}

@@ -1,0 +1,113 @@
+:host {
+  display: block;
+  background: #0b0c10;
+  color: #e8e8ec;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  overscroll-behavior: none;
+}
+
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* Hauteur visible sous l'en-tête de CCMusic (--entete-h, posée par la coque). */
+  height: calc(100vh - var(--entete-h, 0px));
+  height: calc(100dvh - var(--entete-h, 0px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  /* Android bord à bord (barre des tâches Samsung, barre de navigation) et
+     encoches : l'instrument reste dans la zone réellement visible. */
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.message {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: #a9abb5;
+}
+
+.toolbar {
+  z-index: 2;
+  order: -1;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding: 12px 12px 0;
+
+  @media (min-width: 900px) {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* Le modulaire occupe la hauteur restante : le rack défile, le clavier reste visible. */
+.modular {
+  flex: 1 1 0;
+  min-height: 420px;
+}
+
+.panel-2d {
+  /* Comme le modulaire : limité à la hauteur visible (hors barre système), le
+     clavier absorbe la différence ; défilement seulement sous la hauteur minimale. */
+  flex: 1 1 0;
+  display: flex;
+}
+
+.power {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(8, 9, 12, 0.55);
+  backdrop-filter: blur(2px);
+
+  button {
+    font: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #111;
+    background: #ff8a3d;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 32px;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(255, 138, 61, 0.45);
+  }
+
+  p {
+    margin: 0;
+    color: #c9cad2;
+    font-size: 13px;
+  }
+}
+
+.help {
+  flex: none;
+  padding: 0 12px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #7c7e88;
+}
+
+/* Écran tactile ou tablette en paysage (pliable 7,6" ≈ 980 × 740) : l'aide
+   (raccourcis clavier/souris) est masquée pour laisser la place à l'instrument. */
+@media (pointer: coarse), (max-width: 1100px) and (max-height: 820px) {
+  .help {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .toolbar {
+    padding: 6px 8px 0;
+  }
+}
+

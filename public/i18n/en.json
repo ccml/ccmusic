@@ -1,0 +1,2108 @@
+{
+  "solfege": {
+    "alteration": {
+      " ": "",
+      "b": "flat",
+      "#": "sharp"
+    },
+    "fonctionNote": {
+      "1": "Root",
+      "b2": "Minor second",
+      "2": "Major second",
+      "b3": "Minor third",
+      "3": "Major third",
+      "4": "Perfect fourth",
+      "#4": "Augmented fourth",
+      "b5": "Diminished fifth",
+      "5": "Perfect fifth",
+      "#5": "Augmented fifth",
+      "b6": "Minor sixth",
+      "6": "Major sixth",
+      "b7": "Minor seventh",
+      "7": "Major seventh"
+    },
+    "fonctionNoteDegree": {
+      "1": "I",
+      "b2": "bII",
+      "2": "II",
+      "b3": "bIII",
+      "3": "III",
+      "4": "IV",
+      "#4": "#IV",
+      "b5": "bV",
+      "5": "V",
+      "b6": "bVI",
+      "6": "VI",
+      "b7": "bVII",
+      "7": "VII"
+    },
+    "fonctionNoteDegreeNom": {
+      "1": "Tonic",
+      "b2": "Supertonic",
+      "2": "Supertonic",
+      "b3": "Mediant",
+      "3": "Mediant",
+      "4": "Subdominant",
+      "#4": "Subdominant",
+      "b5": "Dominant",
+      "5": "Dominant",
+      "b6": "Submediant",
+      "6": "Submediant",
+      "b7": "Subtonic",
+      "7": "Leading tone"
+    }
+  },
+  "labels": {
+    "formule": "Formula",
+    "fonctionNote": "Note functions",
+    "fondamentale": "Root",
+    "nomNote": "International",
+    "nomIntlNote": "Name",
+    "alteration": "Accidental",
+    "degree": "Degree",
+    "harmonisation": "Harmonization",
+    "tonalite": "Key",
+    "accord": "Chord",
+    "prononce": "Spoken",
+    "ecrit": "Written",
+    "notationEU": "Notation (solfège)",
+    "notationIntl": "Letter notation",
+    "cercleQuinteMajeur": "Circle of fifths (major scale)",
+    "cercleQuinteMineur": "Circle of fifths (minor scale)",
+    "cercleQuinteSensHoraire": "Circle of fifths (clockwise)",
+    "cercleQuarteSensAntiHoraire": "Circle of fourths (anticlockwise)",
+    "Quintes": "Fifths",
+    "Quartes": "Fourths",
+    "relativeMajeure": "Relative major",
+    "relativeMineure": "Relative minor",
+    "typeAccord": "Chord type",
+    "selectionAccord": "Chord selection",
+    "selectionGamme": "Scale selection",
+    "typeGamme": "Scale type"
+  },
+  "typeAccords": {
+    "MAJEUR": {
+      "Nom": "Major",
+      "nom": "major",
+      "suffixe": "",
+      "suffixeCourt": ""
+    },
+    "QUINTE AUGMENTEE": {
+      "Nom": "Augmented",
+      "nom": "augmented",
+      "suffixe": "aug",
+      "suffixeCourt": "+"
+    },
+    "MINEUR": {
+      "Nom": "Minor",
+      "nom": "minor",
+      "suffixe": "min",
+      "suffixeCourt": "m"
+    },
+    "DIMINUE": {
+      "Nom": "Diminished",
+      "nom": "diminished",
+      "suffixe": "dim",
+      "suffixeCourt": "dim"
+    },
+    "MAJEUR 7": {
+      "Nom": "Major 7",
+      "nom": "major 7",
+      "suffixe": "maj7",
+      "suffixeCourt": "M7"
+    },
+    "7èm DE DOMINANTE": {
+      "Nom": "Dominant 7th",
+      "nom": "dominant 7th",
+      "suffixe": "7",
+      "suffixeCourt": "7"
+    },
+    "MINEUR 7": {
+      "Nom": "Minor 7",
+      "nom": "minor 7",
+      "suffixe": "min7",
+      "suffixeCourt": "m7"
+    },
+    "MINEUR 7 QUINTE BEMOL": {
+      "Nom": "Minor 7 flat 5",
+      "nom": "minor 7 flat 5",
+      "suffixe": "min7(b5)",
+      "suffixeCourt": "m7(b5)"
+    },
+    "MAJEUR 9": {
+      "Nom": "Major 9",
+      "nom": "major 9",
+      "suffixe": "maj9",
+      "suffixeCourt": "M9"
+    },
+    "MAJEUR 11": {
+      "Nom": "Major 11",
+      "nom": "major 11",
+      "suffixe": "maj11",
+      "suffixeCourt": "M11"
+    },
+    "MAJEUR 13": {
+      "Nom": "Major 13",
+      "nom": "major 13",
+      "suffixe": "maj13",
+      "suffixeCourt": "M13"
+    },
+    "DOMINANT 9": {
+      "Nom": "9 (Dominant)",
+      "nom": "9 (Dominant)",
+      "suffixe": "9",
+      "suffixeCourt": "9"
+    },
+    "DOMINANT 11": {
+      "Nom": "11 (Dominant)",
+      "nom": "11 (Dominant)",
+      "suffixe": "11",
+      "suffixeCourt": "11"
+    },
+    "DOMINANT 13": {
+      "Nom": "13 (Dominant)",
+      "nom": "13 (Dominant)",
+      "suffixe": "13",
+      "suffixeCourt": "13"
+    },
+    "MINEUR 9": {
+      "Nom": "Minor 9",
+      "nom": "minor 9",
+      "suffixe": "min9",
+      "suffixeCourt": "m9"
+    },
+    "MINEUR 11": {
+      "Nom": "Minor 11",
+      "nom": "minor 11",
+      "suffixe": "min11",
+      "suffixeCourt": "m11"
+    },
+    "MINEUR 13": {
+      "Nom": "Minor 13",
+      "nom": "minor 13",
+      "suffixe": "min13",
+      "suffixeCourt": "m13"
+    },
+    "MAJEUR ADD 2": {
+      "Nom": "Add 2",
+      "nom": "add 2",
+      "suffixe": "add2",
+      "suffixeCourt": "add2"
+    },
+    "MAJEUR ADD 4": {
+      "Nom": "Add 4",
+      "nom": "add 4",
+      "suffixe": "add4",
+      "suffixeCourt": "add4"
+    },
+    "MINEUR ADD 2": {
+      "Nom": "Minor add 2",
+      "nom": "minor add 2",
+      "suffixe": "min add2",
+      "suffixeCourt": "m add2"
+    },
+    "MINEUR ADD 4": {
+      "Nom": "Minor add 4",
+      "nom": "minor add 4",
+      "suffixe": "min add4",
+      "suffixeCourt": "m add4"
+    },
+    "SUS 2": {
+      "Nom": "Sus 2",
+      "nom": "sus 2",
+      "suffixe": "sus2",
+      "suffixeCourt": "sus2"
+    },
+    "SUS 4": {
+      "Nom": "Sus 4",
+      "nom": "sus 4",
+      "suffixe": "sus4",
+      "suffixeCourt": "sus4"
+    },
+    "MAJEUR 6": {
+      "Nom": "Major 6",
+      "nom": "major 6",
+      "suffixe": "6",
+      "suffixeCourt": "6"
+    },
+    "MINEUR 6": {
+      "Nom": "Minor 6",
+      "nom": "minor 6",
+      "suffixe": "min6",
+      "suffixeCourt": "m6"
+    },
+    "MINEUR-MAJEUR 7": {
+      "Nom": "Minor-Major 7",
+      "nom": "minor-major 7",
+      "suffixe": "min-maj7",
+      "suffixeCourt": "min-maj7"
+    },
+    "DIMINUE ADD 6": {
+      "Nom": "Diminished add 6",
+      "nom": "diminished add 6",
+      "suffixe": "dim add6",
+      "suffixeCourt": "dim add6"
+    }
+  },
+  "menu": {
+    "accueil": "Home",
+    "accords": "Chords",
+    "gammes": "Scales",
+    "theorie": "Theory",
+    "learn": "Want to learn?",
+    "partition": "Score",
+    "navigation": "Main navigation",
+    "timbre": "Timbre",
+    "synthe": "Synth",
+    "sons": "My sounds"
+  },
+  "audio": {
+    "plaque": "Listen (block chord)",
+    "arpege": "Listen (arpeggio)",
+    "gamme": "Listen to the scale",
+    "stop": "Stop",
+    "astuce": "Tip: click a key to hear the note.",
+    "ecouter": "Listen",
+    "theorie": {
+      "doReMi": "C D E F G A B C",
+      "doRe": "C → D (1 whole tone)",
+      "miFa": "E → F (1 semitone)",
+      "chromatique": "The 12 notes, from C to C",
+      "octaveDo": "C → C (1 octave)",
+      "octaveFa": "F → F (1 octave)",
+      "octave": "Root → octave",
+      "reDiese": "D♯",
+      "miBemol": "E♭",
+      "memeSon": "D♯ and E♭: same key, same sound.",
+      "doMajeur": "C major",
+      "doMineur": "C natural minor",
+      "siBemolMajeur": "B♭ major",
+      "comparer": "Compare the character of the two scales.",
+      "accordDoMajeur": "C major (C E G)",
+      "accordDoMineur": "C minor (C E♭ G)"
+    }
+  },
+  "partition": {
+    "en": "in {{tonalite}}",
+    "changerTonalite": "Change key, time signature and clefs",
+    "reprise": {
+      "groupe": "Repeat bars of this measure",
+      "ouvre": "Open a repeat at the start of this measure",
+      "ferme": "Close the repeat at the end of this measure",
+      "volta1": "First ending on this measure",
+      "volta2": "Second ending on this measure",
+      "fois": "times"
+    },
+    "portee": "Apply to",
+    "porteeMorceau": "The whole piece",
+    "porteeIci": "From measure {{n}}",
+    "cles": "Clefs",
+    "cleMain": {
+      "droite": "Right hand",
+      "gauche": "Left hand"
+    },
+    "clesNoms": {
+      "sol": "Treble",
+      "fa": "Bass",
+      "ut": "C clef"
+    },
+    "changementPose": "This measure carries a change.",
+    "retirerChangement": "Remove it",
+    "changementAide": "Placed on a measure, a change applies until the next one. A key-signature change first writes the naturals that cancel the old one, and is announced at the end of the line when it falls on a system break.",
+    "mode": "Mode",
+    "modes": {
+      "majeur": "major",
+      "mineur": "minor"
+    },
+    "chiffrage": "Time signature",
+    "armureAide": "Key signature: {{n}} {{alt}} after the clef, on both staves. An accidental written in the measure takes precedence until the bar line.",
+    "nbMesures": "{{n}} measures",
+    "niveau": "Level {{n}}",
+    "porteeAria": "Staff of “{{titre}}”, {{n}} measures, treble clef and bass clef.",
+    "figures": {
+      "ronde": "whole note",
+      "blanche": "half note",
+      "noire": "quarter note",
+      "croche": "eighth note",
+      "double": "sixteenth note"
+    },
+    "pointee": "dotted",
+    "alterations": {
+      "#": "Sharp",
+      "b": "Flat",
+      "n": "Natural"
+    },
+    "mains": {
+      "deux": "Both",
+      "droite": "Right",
+      "gauche": "Left"
+    },
+    "portees": {
+      "deux": "Both clefs",
+      "sol": "Treble clef",
+      "fa": "Bass clef"
+    },
+    "transport": {
+      "lecture": "▶  Play",
+      "pause": "❚❚  Pause",
+      "reprendre": "▶  Resume",
+      "debut": "Back to start",
+      "boucle": "Loop 1 – {{n}}",
+      "metronome": "Metronome",
+      "tempo": "Tempo",
+      "mains": "Hands",
+      "entrainer": "▶  Practise",
+      "arreter": "■  Stop",
+      "pleinEcran": "Full screen",
+      "quitterPleinEcran": "Exit full screen"
+    },
+    "doc": {
+      "modifiee": "Modified · not saved",
+      "aJour": "Up to date",
+      "enregistrer": "Save",
+      "partager": "Share",
+      "ouvrir": "Open",
+      "enregistrerIciAide": "Save here, without opening the dialog (Ctrl + S)",
+      "ouEnregistrer": "Where to save: here, or as a file",
+      "editerTexte": "Edit as text",
+      "oublierRapport": "Don’t show again"
+    },
+    "ecrire": {
+      "titre": "Write",
+      "selection": "Select a note",
+      "point": "Augmentation dot",
+      "silence": "Rest",
+      "nolet": "Triplet",
+      "effacer": "Delete the selected note",
+      "annuler": "Undo",
+      "retablir": "Redo",
+      "ajouterMesure": "Add a measure",
+      "liaison": "Tie",
+      "gomme": "Eraser: click a note to delete it"
+    },
+    "etat": {
+      "mesure": "Measure {{i}} of {{n}}",
+      "levee": "Pickup · {{n}} measures",
+      "aidePose": "Click anywhere in the measure: the {{figure}} lands on the nearest division · a note placed on an existing note forms a chord · drag to transpose",
+      "aideSelection": "Click a note to select it · drag to transpose it",
+      "voix": "Voice {{n}}",
+      "accord": "chord",
+      "aideLecture": "Click a measure to select it · click a note to hear it · click the Edit button to open it and write",
+      "aideEffacer": "Click the circled note again to delete it",
+      "aideGomme": "Eraser on: each click on a note deletes it · click the eraser again to go back to writing"
+    },
+    "btnEditer": "Edit",
+    "aides": {
+      "doigtes": "Fingerings",
+      "noms": "Note names",
+      "degres": "Degrees",
+      "suivi": "Follow measure by measure",
+      "attendreMidi": "Wait for the right note (MIDI)",
+      "attendreMidiAide": "With a MIDI keyboard connected, “Play” becomes practice: the score waits for you to play the right note or chord. Choose the hand to work on in “Hands”: the other is played for you."
+    },
+    "clavier": {
+      "titre": "What sounds",
+      "resume": "{{main}} hand · {{note}}",
+      "noteLue": "Note read",
+      "tenue": "Held accompaniment"
+    },
+    "panneau": {
+      "titre": "Selected note",
+      "silence": "Rest",
+      "ecouterMesure": "▶  Hear the measure",
+      "doigte": "Fingering",
+      "aucune": "Click a note on the staff to hear it, see it on the keyboard and read its role in the key.",
+      "accord": "Chord:"
+    },
+    "reglages": {
+      "portees": "Staves",
+      "vitesse": "Speed",
+      "aides": "Aids"
+    },
+    "stock": {
+      "surtitre": "Saving",
+      "titre": "My scores",
+      "aide": "Save your work to pick it up later. Scores stay in this browser, on this device.",
+      "nom": "Score title",
+      "enregistrer": "Save",
+      "enregistrerNouvelle": "Save the score",
+      "copie": "Save a copy",
+      "nouvelle": "New score",
+      "ouvrir": "Open",
+      "supprimer": "Delete",
+      "confirmer": "Delete?",
+      "oui": "Yes",
+      "non": "No",
+      "aucune": "No saved scores yet.",
+      "indisponible": "This browser refuses local storage: scores cannot be saved here.",
+      "resume": "{{n}} measures · {{date}}"
+    },
+    "xml": {
+      "surtitre": "Exchange",
+      "titre": "MusicXML",
+      "aide": "MusicXML is the exchange format of notation software. Export keeps both staves, the key signature, voices and tuplets; on import, whatever the site’s model cannot represent is listed below rather than silently ignored. A MIDI file (.mid) is imported with the same button, and the score can also be exported as MIDI to open it in music software.",
+      "exporter": "Export (.musicxml)",
+      "exporterMxl": "Export compressed (.mxl)",
+      "importer": "Import a file",
+      "rapport": "What was not kept",
+      "exporterMidi": "Export as MIDI (.mid)"
+    },
+    "parties": {
+      "titre": "Which part to use?",
+      "surtitre": "Import",
+      "changer": "Another part",
+      "changerPistes": "Other tracks",
+      "changerPistesAide": "Go back to the tracks of the MIDI file this score comes from",
+      "changerAide": "Use another part of the file this score comes from",
+      "ecrasement": "The open score is not saved: it will be replaced by the chosen part.",
+      "aide": "This file contains several instruments and the site only engraves two staves. Choose one part, or two to make a grand staff — the first goes to the right hand, the second to the left hand. The preview shows the first measures as they will be imported.",
+      "resume": "{{mesures}} measures · {{notes}} notes",
+      "genres": {
+        "clavier": "keyboard",
+        "instrument": "instrument",
+        "voix": "voice"
+      },
+      "deuxPortees": "two staves",
+      "paroles": "with lyrics",
+      "droite": "right hand",
+      "gauche": "left hand",
+      "apercuTitre": "Preview of the first measures",
+      "apercuImpossible": "These parts cannot be read together: untick one.",
+      "uneSeule": "One part, imported as is.",
+      "deuxMains": "Two parts combined into a grand staff.",
+      "partie": "Part {{n}}"
+    },
+    "scan": {
+      "surtitre": "Recognition",
+      "titre": "Scan a score",
+      "aide": "Choose a photo of a score, or a PDF: the file is sent to the recognition service, which returns it as MusicXML. Allow one to several minutes per page. Reading is never perfect — the idea is that it does most of the input, and you fix the rest in the editor.",
+      "choisir": "Choose a photo or a PDF",
+      "formats": "Photo or scan (JPEG, PNG, HEIC), or a PDF: all its pages are read and combined into a single score. A page that is flat, well lit and squarely framed makes all the difference.",
+      "pages": "{{n}} pages analysed",
+      "annuler": "Cancel the scan",
+      "file": "{{n}} scan(s) ahead of this one",
+      "echecTitre": "Recognition failed",
+      "injoignable": "The recognition service is not responding.",
+      "illisible": "The MusicXML returned by the service could not be read.",
+      "indispoTitre": "Service unavailable",
+      "indispo": "The recognition service cannot be reached. The rest of the page works normally: importing a MusicXML or MIDI file does not need it.",
+      "lu": "What was read",
+      "resume": "{{mesures}} measures · {{notes}} notes · {{accords}} chord notes",
+      "douteTitre": "Measures to check",
+      "doute": "{{n}} measure(s) don’t add up: these are almost always misread measures.",
+      "toutesJustes": "All measures add up. That doesn’t guarantee the pitches, but it’s a good sign.",
+      "apercu": "See what the engine thought it read",
+      "apercuAlt": "Analysis image produced by recognition",
+      "ecrasement": "The open score is not saved: it will be replaced.",
+      "remplacer": "Replace the score",
+      "recommencer": "Try another file",
+      "titreDefaut": "Scanned score",
+      "aVerifier": "To check ({{n}}):",
+      "oublierDoute": "Stop flagging measures to check",
+      "enCours": "recognition in progress",
+      "terminee": "recognition finished",
+      "tropLong": "Recognition is taking too long.",
+      "echec": "Recognition failed."
+    },
+    "import": {
+      "plusieursParties": "The file contains several instruments: only one was kept.",
+      "fusionImpossible": "The two chosen parts could not be combined (different number of measures or time unit): only the first was kept.",
+      "partieClavierRetenue": "The piano part was kept.",
+      "partieInstrumentRetenue": "An instrumental part was kept; vocal parts were left out.",
+      "partieVoixRetenue": "All parts are vocal: the first was kept.",
+      "partiesFusionnees": "The two staves were written as two separate instruments: they were combined into a grand staff.",
+      "plusPorteesQueDeux": "More than two staves: only the treble and bass clefs were kept.",
+      "plusDeDeuxVoix": "More than two voices on a staff: the extra voices were left out.",
+      "notesDAgrement": "Grace notes (small notes) were left out.",
+      "articulations": "Articulations and ornaments are not kept.",
+      "accordsSimplifies": "A chord note with no note to attach to was left out.",
+      "dureesInconnues": "Some durations (thirty-second notes or shorter) were approximated.",
+      "mesuresIncompletes": "Some measures don’t add up to the time signature: they were kept as they are.",
+      "nuances": "Dynamics and hairpins are not kept.",
+      "sautsTexte": "Written jumps (D.C., D.S., *Fine*, *Coda*) are not kept: the piece plays without them.",
+      "liaisonsPhrase": "Phrasing slurs are not kept (ties are).",
+      "pointsDOrgue": "Fermatas are not kept.",
+      "arpeges": "Arpeggio signs are not kept: the notes are played together.",
+      "indications": "Written directions (tempo, “cresc.”, “dim.”…) are not kept.",
+      "changementsEnCours": "The file changes time signature mid-piece: the one kept is the one covering the most music. Key-signature changes were kept.",
+      "clesInconnues": "A clef in the file is not kept (percussion or tablature): the staff keeps the preceding clef.",
+      "midiPercussions": "Percussion is not kept.",
+      "midiTempsReel": "The file is timed in real time (SMPTE), with no reference quarter note: rhythm was derived at 120 per quarter note.",
+      "midiArrondiDouble": "Rhythm was rounded to the sixteenth note: triplets and freely played rhythms are approximated.",
+      "midiArrondiCroche": "Rhythm was rounded to the eighth note: shorter values are approximated.",
+      "midiChiffrageAbsent": "The file gives no time signature: the score is in 4/4.",
+      "midiTonaliteDevinee": "The file gives no key: it was guessed from the notes.",
+      "midiMainsDevinees": "The file does not separate the hands: notes from middle C up go to the right hand, lower ones to the left hand.",
+      "midiPistesReunies": "Several tracks were combined onto the two staves, split at middle C.",
+      "midiPedale": "The pedal is not notated: the written durations are those of the keys held down.",
+      "midiTempoVariable": "The tempo changes during the piece: only the starting tempo is kept.",
+      "midiNotesRaccourcies": "Some held notes were shortened: a staff only keeps two voices.",
+      "midiTriolets": "Triplets were detected: check them, freely played rhythm can produce false ones.",
+      "midiLevee": "The piece begins with a pickup: the first measure is shorter than the following ones.",
+      "midiReprisesRepliees": "A section played twice was folded into repeat bars: the music heard is the same, the score is shorter. The “Repeats” setting lets you do without."
+    },
+    "partage": {
+      "relais": {
+        "sonde": "Connecting to the sharing service…",
+        "aide": "Both devices need Internet access. The score does not stay on the server: it is deleted as soon as it is received, and after three minutes at most.",
+        "versQr": "Use the QR code",
+        "depot": "Preparing to share…",
+        "votreCode": "Code to enter on the other device",
+        "expire": "This code expires in {{s}} s",
+        "attente": "Waiting for the other device…",
+        "annuler": "Cancel sharing",
+        "saisissez": "Enter the 4-digit code shown on the other device",
+        "recuperer": "Retrieve the score",
+        "recuperation": "Retrieving…"
+      },
+      "surtitre": "Exchange",
+      "titre": "Share between two devices",
+      "aide": "The score goes straight from one device to the other, with no server and without leaving your network. Choose which side you are on: the device that has the score sends it, the other receives it.",
+      "memeReseau": "Both devices must be on the same Wi-Fi network.",
+      "envoyer": "Send “{{titre}}”",
+      "recevoir": "Receive a score",
+      "montrezOffre": "Show this code to the other device",
+      "montrezReponse": "Show this code back",
+      "scannerOffre": "Scan the other device’s code",
+      "scannerReponse": "Scan the code shown back",
+      "viserOffre": "Point at the sending device’s code",
+      "viserReponse": "Point at the code shown back",
+      "attendezScan": "Let the other device scan this code. It will then show the same verification code as the one below.",
+      "sansCamera": "This browser cannot read QR codes: paste the other device’s code.",
+      "sansCameraHttp": "Scanning needs a page served over HTTPS (or on localhost): otherwise the browser opens neither the camera nor the code reader. Paste the other device’s code.",
+      "collerPlutot": "Paste the code by hand",
+      "collezIci": "Other device’s code",
+      "valider": "Confirm this code",
+      "copier": "Copy my code",
+      "copie": "Copied",
+      "expire": "This code expires in {{s}} s.",
+      "annuler": "Cancel",
+      "comparez": "Does the same code show on the other device?",
+      "codeVerif": "Verification code",
+      "comparezAide": "If it differs, another device has intervened: answer “no, different” and start again.",
+      "memeCode": "Yes, the same",
+      "codeDifferent": "No, different",
+      "envoiEnCours": "Sending",
+      "receptionEnCours": "Receiving",
+      "patience": "Opening the channel…",
+      "octets": "{{fait}} / {{total}} bytes",
+      "envoyee": "Score sent.",
+      "recue": "Score received.",
+      "resume": "{{titre}} · {{n}} measures",
+      "ouvrir": "Open this score",
+      "pasEnregistree": "It is not saved yet: use “Save” in the document bar.",
+      "reessayer": "Start again",
+      "qrAria": "Pairing code as a QR code",
+      "erreurs": {
+        "codeOffre": "This code is an offer: both devices want to send. One of them must choose “Receive”.",
+        "codeReponse": "This code is an answer: both devices are waiting. One of them must choose “Send”.",
+        "adresseAutre": "The other device found no local address — it may not be on this Wi-Fi network.",
+        "canalNonOuvert": "The channel did not open: both devices must be on the same Wi-Fi network.",
+        "abandonne": "Pairing cancelled.",
+        "navigateur": "Sharing requires a browser.",
+        "memeReseau": "Both devices must be on the same Wi-Fi network, and that network must let devices talk to each other.",
+        "canalEchoue": "The channel failed.",
+        "aucuneAdresse": "No local address found — a VPN may be active, or this network isolates devices.",
+        "codeExpire": "This code has expired. Ask for a new one.",
+        "tropVolumineuse": "This score is too large.",
+        "versionPartage": "The two devices use different sharing versions — update them.",
+        "typeInattendu": "Unexpected data type.",
+        "tailleImpossible": "Impossible announced size.",
+        "condensatInvalide": "Invalid announced checksum.",
+        "decompressionNavigateur": "This browser cannot decompress — update it.",
+        "tailleDifferente": "Received size differs from the announced one.",
+        "decompressionEchouee": "Unreadable data: decompression failed.",
+        "nonConforme": "The data received does not match what was announced.",
+        "partitionIllisible": "Unreadable score.",
+        "enteteLongue": "Abnormally long header.",
+        "incompletes": "Incomplete data received.",
+        "illisibles": "Unreadable data received.",
+        "plusDeReponse": "No more response from the other device.",
+        "canalFerme": "The channel closed.",
+        "refusee": "The other device refused the score.",
+        "enteteAttendue": "Header expected, data received.",
+        "tronconAttendu": "Chunk expected, text received.",
+        "tropDeDonnees": "More data than announced.",
+        "canalFermeEnvoi": "The channel closed while sending.",
+        "versionRecente": "This score comes from a newer version of the site — update this device.",
+        "partitionInvalide": "This is not a valid score.",
+        "qrNonSupporte": "This browser cannot read QR codes — paste the code instead.",
+        "camera": "The camera did not start.",
+        "scanInterrompu": "Scan interrupted.",
+        "echec": "Sharing failed.",
+        "recuperation": "Retrieval failed.",
+        "relaisInjoignable": "The sharing service is not responding. You can use the QR code instead.",
+        "enteteIllisible": "Unreadable header.",
+        "codeIllisible": "This code is incomplete or miscopied."
+      }
+    },
+    "messages": {
+      "enregistree": "Score saved in this browser.",
+      "importee": "Score imported.",
+      "importRate": "This file could not be read as MusicXML.",
+      "fichierTropGros": "File too large (8 MB maximum).",
+      "sansTitre": "Untitled score",
+      "texteApplique": "Score replaced by the text.",
+      "recue": "Score received from the other device. It is not saved yet."
+    },
+    "son": {
+      "instrument": "Instrument",
+      "piano": "Piano",
+      "pianoDroit": "Upright piano",
+      "pianoFm": "FM piano",
+      "clavecin": "Harpsichord",
+      "accordeon": "Accordion",
+      "guitare": "Guitar",
+      "synthese": "Synth",
+      "etatSynthese": "Synthesiser",
+      "etatGuitare": {
+        "absent": "",
+        "chargement": "Loading the guitar…",
+        "pret": "Sampled classical guitar (public domain)",
+        "indisponible": "Guitar samples missing: the site’s sound takes over"
+      },
+      "etatClavecin": {
+        "absent": "",
+        "chargement": "Loading the harpsichord…",
+        "pret": "Sampled harpsichord (public domain)",
+        "indisponible": "Harpsichord samples missing: the site’s sound takes over"
+      },
+      "etatAccordeon": {
+        "absent": "",
+        "chargement": "Loading the accordion…",
+        "pret": "Sampled accordion, sustained sound (public domain)",
+        "indisponible": "Accordion samples missing: the site’s sound takes over"
+      },
+      "etatPianoDroit": {
+        "absent": "",
+        "chargement": "Loading the upright piano…",
+        "pret": "Sampled Kawai upright, 88 keys (public domain)",
+        "indisponible": "Upright piano samples missing: the site’s sound takes over"
+      },
+      "etatPianoFm": {
+        "absent": "",
+        "chargement": "Loading the electric piano…",
+        "pret": "FM electric piano, DX7 imitation (public domain)",
+        "indisponible": "Electric piano samples missing: the site’s sound takes over"
+      },
+      "etat": {
+        "absent": "",
+        "chargement": "Loading the piano…",
+        "pret": "Sampled Steinway (public domain)",
+        "indisponible": "Samples missing: the synthesiser takes over"
+      },
+      "mesSons": "My sounds…",
+      "mesSonsAide": "Play the score with a sound from the library (timbre or synth patch); the choice is saved with the score.",
+      "etatMesSons": {
+        "loading": "Preparing the sound…",
+        "ready": "Sound from My sounds",
+        "unavailable": "Sound unavailable: the site’s sound takes over"
+      },
+      "mainGauche": "Left-hand sound",
+      "mainGaucheAide": "The left hand can play another sound from My sounds (a synth bass under a timbre, for instance); the choice is saved with the score.",
+      "mainGaucheMeme": "L.H.: same sound",
+      "mainGaucheSon": "L.H.: {{name}}",
+      "volumes": "Volume per hand",
+      "volumesAide": "Balance of the two hands during playback, saved with the score. Double-click: 100%.",
+      "volume": {
+        "droite": "R.H.",
+        "gauche": "L.H."
+      }
+    },
+    "aimant": {
+      "titre": "Snap",
+      "1": "To the beat",
+      "2": "To the half beat",
+      "4": "To the quarter beat",
+      "8": "To the eighth beat"
+    },
+    "manche": {
+      "aria": "Guitar neck, standard tuning, 19 frets: the note read and the held accompaniment are lit on it.",
+      "autres": "Other positions of the selected note",
+      "titre": "On the neck",
+      "vide": "{{corde}} string open",
+      "case": "{{corde}} string, fret {{case}}",
+      "montree": "— the position shown during playback",
+      "aussi": "Also:",
+      "hors": {
+        "grave": "Too low for the guitar (E2 to B5): the note still sounds, but has no place on the neck.",
+        "aigu": "Too high for the guitar (E2 to B5): the note still sounds, but has no place on the neck."
+      }
+    },
+    "editeur": {
+      "surtitre": "Write",
+      "fermer": "Close",
+      "precedente": "Previous measure",
+      "suivante": "Next measure",
+      "contexte": "Around the measure"
+    },
+    "texte": {
+      "surtitre": "Input",
+      "titre": "Score as text",
+      "ongletTexte": "Text",
+      "ongletPartition": "Score",
+      "apercu": "Preview",
+      "ligne": "Line {{n}}",
+      "aucuneErreur": "No errors: the score can be applied.",
+      "erreursRestantes": "The text still contains {{n}} error(s); the preview shows what can be read.",
+      "voirErreurs": "See the errors",
+      "appliquer": "Apply",
+      "annuler": "Cancel",
+      "aide": "All the notation is explained in the tab",
+      "pertesTitre": "What the text does not keep",
+      "pertes": {
+        "silencesCaches": "Invisible padding rests: they become ordinary rests.",
+        "porteeCroisee": "Notes written on the other staff: they go back to their hand’s staff.",
+        "nolets": "Tuplets other than complete triplets of quarter, eighth or sixteenth notes.",
+        "doigtesTriolet": "Fingerings placed on triplet notes.",
+        "liaisonsTriolet": "Ties inside a triplet."
+      },
+      "erreurs": {
+        "dureeManquante": "“{{jeton}}”: missing duration (for example C4:4).",
+        "dureeIllisible": "“{{jeton}}”: unknown duration “{{duree}}” (1, 2, 4, 8, 16, optionally with a dot, or n3, c3, d3).",
+        "doigteIllisible": "“{{jeton}}”: invalid fingering “{{doigte}}” (1 to 5).",
+        "doigteTriolet": "“{{jeton}}”: no fingering on a triplet.",
+        "trioletTroisNotes": "“{{jeton}}”: a triplet has three notes, separated by commas.",
+        "virgulesSansTriolet": "“{{jeton}}”: commas are reserved for triplets (n3, c3, d3).",
+        "silenceEnAccord": "“{{jeton}}”: a rest cannot be part of a chord.",
+        "tropDeNotes": "“{{jeton}}”: {{max}} notes at most in a chord.",
+        "noteIllisible": "“{{jeton}}”: unreadable note “{{note}}” (letter A to G, octave 0 to 8, then # b bb x or /).",
+        "numeroMesure": "“Mesure {{valeur}}”: a measure number is expected.",
+        "tropDeMesures": "{{max}} measures at most.",
+        "tropDEvenements": "{{max}} notes and rests at most per voice in a measure.",
+        "ligneIllisible": "“{{texte}}”: line not understood (expected: “key: value”, “Mesure n” or a voice MD:, MD2:, MG:, MG2:).",
+        "voixHorsMesure": "{{voix}}: write “Mesure 1” first.",
+        "voixEnDouble": "{{voix}} is written twice in measure {{mesure}}.",
+        "tonalite": "Unknown key “{{valeur}}” (for example C, Cm, Bbm, F#).",
+        "chiffrage": "Invalid time signature “{{valeur}}” (for example 4/4, 3/4, 6/8).",
+        "cles": "Unreadable clefs: “{{valeur}}”. Expected “sol fa”, or “MG sol”.",
+        "reprise": "Unreadable repeat: “{{valeur}}”. Expected “ouvre”, “ferme”, or “ferme x3”.",
+        "volta": "Unreadable alternative ending: “{{valeur}}”. Expected “1 debut”, “2 debut fin”.",
+        "repriseHorsMesure": "A repeat must be written under a “Mesure N”.",
+        "tempo": "Invalid tempo “{{valeur}}” (whole number from 20 to 300).",
+        "niveau": "Invalid level “{{valeur}}” (1 to 5).",
+        "cleInconnue": "“{{cle}}”: unknown field (titre, auteur, tonalite, chiffrage, cles, reprise, volta, tempo, niveau).",
+        "aucuneMesure": "No measures: start with “Mesure 1”.",
+        "mesureIncomplete": "Measure {{mesure}}, {{voix}}: {{temps}} beats out of {{attendu}}.",
+        "mesureTropLongue": "Measure {{mesure}}, {{voix}}: {{temps}} beats, for {{attendu}} in the measure.",
+        "partitionInvalide": "The score exceeds what the site can represent."
+      },
+      "ongletAide": "Help",
+      "doc": {
+        "structureTitre": "Structure",
+        "structure": "First the header, one field per line. Then each measure: a “Mesure n” line, followed by one line per voice. The keywords stay in French, whatever the site’s language.",
+        "md": "right hand (main droite)",
+        "mg": "left hand (main gauche)",
+        "voix2": "voice 2 of the right / left hand, on the same staff (optional); each voice fills the measure on its own",
+        "enteteTitre": "Header",
+        "tonalite": "key: letter, optional accidental (# or b), m for minor — C, Cm, Bbm, F#",
+        "chiffrage": "time signature: number of beats / beat unit (4 = quarter note, 8 = eighth note) — 4/4, 3/4, 6/8",
+        "tempo": "tempo: quarter notes per minute (20 to 300)",
+        "niveau": "difficulty level (1 to 5); titre (title) and auteur (author) are written the same way",
+        "noteTitre": "Writing a note",
+        "lettreOctave": "letter A to G (upper or lower case), then the octave; middle C is C4",
+        "dieseBemol": "accidental after the octave: # sharp, b flat",
+        "doubles": "x double sharp, bb double flat",
+        "becarre": "/ natural",
+        "silence": "_ instead of the note: a rest",
+        "accord": "chord: notes joined by +",
+        "doigte": "fingering (optional): @ followed by the finger, 1 to 5",
+        "liaison": "tie (optional): ~ ties the note to the next one, even across the bar line",
+        "regleAlterations": "As on paper, an accidental lasts until the end of the measure: after E4b, an E4 in the same measure is still an E flat. Write E4/ to go back to E natural. The key signature also applies.",
+        "tempsTitre": "Durations",
+        "points": "a dot after the number dots the note (two dots: double-dotted)",
+        "trioletTitre": "Triplets",
+        "triolet": "The three notes of the triplet are separated by commas, followed by the triplet type. No fingering on a triplet.",
+        "n3": "quarter-note triplet: lasts a half note",
+        "c3": "eighth-note triplet: lasts a quarter note",
+        "d3": "sixteenth-note triplet: lasts an eighth note",
+        "trioletAccord": "a triplet note can be a chord or a rest",
+        "controleTitre": "Checking",
+        "controle": "Each voice of each measure must fill the time signature exactly. Errors are listed under the text with their line; “Apply” stays disabled while any remain.",
+        "forme": "<note>:<duration>@<fingering>~"
+      },
+      "tempoApercu": "♩ = {{tempo}}",
+      "departApercu": "From measure {{n}}",
+      "cliquerMesure": "Click a measure to start playback there."
+    },
+    "midi": {
+      "titre": "MIDI player",
+      "fermer": "Close the MIDI player",
+      "ouvrir": "Open a MIDI file",
+      "autre": "Open another file",
+      "aide": "Listen to a .mid file as it was recorded: the keys light up as the piece plays.",
+      "tempoVariable": "variable tempo",
+      "nbNotes": "{{n}} notes",
+      "position": "Position in the piece",
+      "vitesse": "Speed",
+      "pistes": "Tracks",
+      "piste": "Track {{n}}",
+      "batterie": "drums, not played",
+      "illisible": "This file could not be read as a MIDI file.",
+      "sansNotes": "This MIDI file contains no notes to play on the piano.",
+      "limites": "The piece plays with the sound chosen in “What sounds”, exactly as written in the file: nothing is rounded. Percussion is not played.",
+      "familles": {
+        "0": "piano",
+        "1": "chromatic percussion",
+        "2": "organ",
+        "3": "guitar",
+        "4": "bass",
+        "5": "strings",
+        "6": "ensemble",
+        "7": "brass",
+        "8": "reeds",
+        "9": "pipes",
+        "10": "synth lead",
+        "11": "synth pad",
+        "12": "synth effects",
+        "13": "ethnic",
+        "14": "percussive",
+        "15": "sound effects"
+      },
+      "versPartition": "Make it a score",
+      "arrondi": "Round the rhythm to the",
+      "pas": {
+        "6": "sixteenth note",
+        "12": "eighth note"
+      },
+      "aideImport": "The ticked tracks become the two staves; the page’s current score is replaced (remember to save it first).",
+      "rienPerdu": "Everything was kept.",
+      "exporter": "Export the score as MIDI",
+      "exporterAide": "Downloads the page’s score as a .mid file (one track per hand), to open in GarageBand, Logic, MuseScore…",
+      "triolets": "Detect triplets",
+      "reprises": "Repeats",
+      "reprisesAide": "Fold a section played twice into repeat bars."
+    },
+    "entrainement": {
+      "aide": "Practice: click “Practise”, then play the highlighted note or chord on your MIDI keyboard. The keys to play light up on the keyboard below.",
+      "aJouer": "To play: {{notes}}",
+      "fautes": "{{n}} wrong note(s)",
+      "fausse": "{{note}} was not expected",
+      "bilan": "Finished: {{attaques}} attacks played, {{fautes}} wrong note(s).",
+      "rien": "Nothing to play for this hand from this measure on."
+    },
+    "ouvrir": {
+      "surtitre": "Source",
+      "titre": "Open a score",
+      "fermer": "Close the window",
+      "sources": "Where the score comes from",
+      "mesPartitions": "My scores",
+      "exemples": "Site examples",
+      "exemplesAide": "The scores provided with the site. They open without being saved: your work on them becomes a score of your own.",
+      "fichier": "A file",
+      "photo": "A photo",
+      "deposer": "Choose a file",
+      "formats": "MusicXML (.musicxml, .mxl) or MIDI (.mid, .midi, .kar, .rmi)",
+      "choisirFichier": "Choose a file",
+      "autreFichier": "Change file",
+      "ecouterTitre": "Listen first",
+      "ecouterAide": "the file as it was recorded",
+      "conversionTitre": "Make it a score",
+      "conversionAide": "conversion settings",
+      "xmlDirect": "A MusicXML file is already a score: it opens as soon as it is chosen. A MIDI file does not state its written durations — it is listened to and adjusted here first.",
+      "ecrasement": "The open score is not saved: it will be replaced.",
+      "commePartition": "Open as a score",
+      "sousPhoto": "scan"
+    },
+    "enr": {
+      "titre": "Under what name, and where?",
+      "nom": "Name",
+      "nomAide": "Title in “My scores”, and file name:",
+      "ici": "In this browser",
+      "ecraser": "Overwrite",
+      "copie": "Copy",
+      "iciAide": "“Overwrite” replaces the existing save — under this name, if it has changed. “Copy” creates a second one.",
+      "iciAidePremiere": "This score is not saved here yet: both buttons save it for the first time.",
+      "enFichier": "As a file",
+      "mxl": "Compressed MusicXML",
+      "pied": "The window closes as soon as a destination is chosen."
+    },
+    "impr": {
+      "pdf": "PDF",
+      "titre": "Print, or save as PDF",
+      "papier": "Paper",
+      "portrait": "Portrait",
+      "paysage": "Landscape",
+      "aides": "On paper",
+      "resume": "{{pages}} page(s) · {{mesures}} measures per system · {{rastral}} mm staff.",
+      "aide": "The browser’s print dialog opens: choose your printer, or “Save as PDF” to get a file.",
+      "lancer": "Print",
+      "page": "page",
+      "mesures": "meas."
+    },
+    "serveur": {
+      "fichierTropLourd": "File too large: {{max}} MB at most.",
+      "requeteInvalide": "Invalid request.",
+      "imageManquante": "No image received.",
+      "fichierVide": "Empty file.",
+      "scanInconnu": "Unknown or expired scan.",
+      "aucunMusicXml": "No MusicXML for this scan.",
+      "aucunApercu": "No preview for this scan.",
+      "fileSaturee": "{{n}} scans already queued; try again in a few minutes.",
+      "limiteScans": "Limit of {{n}} scans per hour reached.",
+      "pdfIllisible": "Unreadable, protected or truncated PDF.",
+      "pdfVide": "Empty PDF.",
+      "pdfNonSupporte": "The server cannot read PDFs: send an image (JPEG, PNG).",
+      "pdfTropDePages": "This PDF has {{pages}} pages; the service accepts at most {{max}} per scan: split it.",
+      "imageHeic": "File unreadable as an image: the server cannot read HEIC.",
+      "imageIllisible": "File unreadable as an image.",
+      "imageTropPetite": "Image too small ({{largeur}}×{{hauteur}}): at least 400 px per side is needed.",
+      "aucunePortee": "No staff was found in the image. Frame the whole page, straight on, without shadows.",
+      "porteesFloues": "The staves could not be measured: the photo is probably too small or blurry. Take it again closer, flat and well lit.",
+      "memoire": "The recognition engine ran out of memory. Try a lower-resolution image.",
+      "moteurConfiguration": "The recognition engine is not properly installed on the server.",
+      "pdfMoteur": "This engine cannot read PDFs: send an image (JPEG, PNG).",
+      "moteurInacheve": "The recognition engine did not finish.",
+      "interrompue": "Recognition stopped after {{s}} s.",
+      "moteurEchec": "Recognition failed (code {{code}}): {{detail}}",
+      "sansMusicXml": "The engine finished without writing MusicXML. {{detail}}",
+      "mxlSansMusicXml": ".mxl archive without MusicXML.",
+      "erreurInterne": "Internal service error: {{detail}}",
+      "partitionTropVolumineuse": "Score too large: {{max}} MB at most.",
+      "aucunePartitionCode": "No score under this code. It may have expired, already been retrieved, or been mistyped.",
+      "depotInconnu": "Unknown or forgotten upload.",
+      "depotVide": "Empty upload.",
+      "codeQuatreChiffres": "The code must be four digits.",
+      "codePris": "This code is already taken; another one will be tried.",
+      "relaisInactif": "The relay is disabled on this service.",
+      "relaisSature": "Too many shares in progress; try again in three minutes.",
+      "limitePartages": "Limit of {{n}} shares per hour reached.",
+      "tropDeCodes": "Too many wrong codes; wait before trying again.",
+      "statut": "The service responded {{status}}."
+    },
+    "catalogue": {
+      "hymne-a-la-joie": {
+        "titre": "Ode to Joy",
+        "auteur": "Beethoven"
+      },
+      "au-clair-de-la-lune": {
+        "titre": "Au clair de la lune",
+        "auteur": "French traditional"
+      },
+      "frere-jacques": {
+        "titre": "Frère Jacques",
+        "auteur": "Traditional"
+      },
+      "mecanismes": {
+        "titre": "Mechanics — key signature, triplets, two voices",
+        "auteur": "Engraving example"
+      }
+    }
+  },
+  "midi": {
+    "activer": "MIDI keyboard",
+    "aide": "Connect a MIDI keyboard: what you play sounds and lights up on the site’s keyboards.",
+    "demande": "Requesting permission…",
+    "aucun": "No keyboard connected",
+    "desactiver": "Disconnect the site from the MIDI keyboard",
+    "refuse": "MIDI denied",
+    "refuseAide": "Access to the MIDI keyboard was denied. Allow it in your browser’s site settings (icon left of the address), then click again.",
+    "erreur": "MIDI unavailable",
+    "erreurAide": "The MIDI keyboard could not be opened. Check that it is connected, then click again.",
+    "nonSupporte": "MIDI unavailable",
+    "nonSupporteAide": "This browser does not support MIDI keyboards (Safari in particular). Use Chrome, Edge or Firefox."
+  },
+  "langue": {
+    "choisir": "Interface language",
+    "fr": "Français (French)",
+    "en": "English",
+    "it": "Italiano (Italian)"
+  },
+  "maj": {
+    "disponible": "A new version of CCMusic is available.",
+    "casse": "The application must be reloaded to keep working.",
+    "recharger": "Reload"
+  },
+  "commun": {
+    "enConstruction": "Section being integrated",
+    "chargement": "Loading…",
+    "ou": "or"
+  },
+  "accueil": {
+    "surtitre": "Understand, shape, play, write",
+    "titre": "Music, from note to sound",
+    "intro": "Music theory on the keyboard, the anatomy of a timbre, analog and modular synthesizers, and a score editor that plays with your own sounds. Free, no account, works offline.",
+    "ouvrir": "Open",
+    "theorie": {
+      "titre": "Theory",
+      "texte": "Notes, scales and chords, explained on a keyboard and ready to hear."
+    },
+    "timbre": {
+      "titre": "Timbre",
+      "texte": "See what a sound is made of, change it partial by partial, and build your own base sound."
+    },
+    "synthe": {
+      "titre": "Synth",
+      "texte": "An analog synthesizer, a modular rack and a looper, playable with a MIDI keyboard."
+    },
+    "partition": {
+      "titre": "Score",
+      "texte": "Write, import, scan, print and listen to a score, with the sound of your choice."
+    },
+    "sons": "Your timbres and patches, gathered in one place."
+  },
+  "introuvable": {
+    "titre": "Page not found",
+    "texte": "This address does not match any CCMusic page.",
+    "retour": "Back to home"
+  },
+  "seo": {
+    "accueil": {
+      "titre": "CCMusic",
+      "description": "CCMusic: music theory, scales and chords, timbre explorer, analog and modular synthesizers, score editor."
+    },
+    "theorie": {
+      "titre": "Theory",
+      "description": "Music theory, scales and chords explained on a piano keyboard."
+    },
+    "timbre": {
+      "titre": "Timbre",
+      "description": "Explore and edit the timbre of a sound with additive synthesis."
+    },
+    "synthe": {
+      "titre": "Synth",
+      "description": "Analog and modular synthesizers and a looper, playable over MIDI.",
+      "analogique": {
+        "titre": "Analog synth"
+      },
+      "modulaire": {
+        "titre": "Modular synth"
+      }
+    },
+    "partition": {
+      "titre": "Score",
+      "description": "Piano score editor: write, import, scan, print, listen."
+    },
+    "sons": {
+      "titre": "My sounds",
+      "description": "Library of timbres and patches."
+    },
+    "pratique": {
+      "titre": "Hour tracker",
+      "description": "Practice hour tracker."
+    },
+    "introuvable": {
+      "titre": "Page not found"
+    },
+    "accords": {
+      "titre": "Explore chords",
+      "description": "Explore chords and show them on a piano keyboard."
+    },
+    "gammes": {
+      "titre": "Explore scales",
+      "description": "Explore scales and modes, the circle of fifths and harmonization, on a piano keyboard."
+    },
+    "lecons": {
+      "notes": {
+        "titre": "Theory: notes",
+        "description": "Note names, accidentals, tones and semitones."
+      },
+      "fonctions": {
+        "titre": "Theory: note functions",
+        "description": "Tonic, dominant, leading tone: the function of each note in a scale."
+      },
+      "gammes": {
+        "titre": "Theory: scales",
+        "description": "How major and minor scales and modes are built."
+      },
+      "accords": {
+        "titre": "Theory: chords",
+        "description": "What chords are made of: thirds, fifths, sevenths."
+      }
+    }
+  },
+  "clavier": {
+    "aria": "Keyboard"
+  },
+  "synthe": {
+    "chargementModulaire": "Loading the modular synth…",
+    "allumer": "Power on the synths",
+    "allumerAide": "Your browser requires an action from you before it plays sound or accesses MIDI.",
+    "aide": {
+      "modulaire": "Drag from one jack to another to patch (output → input) · drag a cable from its input to move or remove it · move a module by its title · ANALOG IN picks up the analog synth · computer keyboard: rows Z–M and Q–I, arrows ←/→ = octave",
+      "analogique": "Drag vertically on a knob (Shift = fine) · mouse wheel · Tab + ↑/↓ · double-click = default value · click a selector = next option · computer keyboard: rows Z–M and Q–I, arrows ←/→ = octave · MIDI Learn: click a knob, then turn a knob on your controller (Esc = done)"
+    },
+    "analogique": "Analog",
+    "modulaire": "Modular",
+    "barre": {
+      "controles": "Controls",
+      "instrument": "Instrument",
+      "clavierPc": "Computer keys",
+      "octaveMoins": "Octave down",
+      "octavePlus": "Octave up",
+      "preset": "Preset",
+      "modifie": "modified",
+      "modifieAide": "The patch has changed since the preset was loaded",
+      "initPatch": "Init patch",
+      "panic": "Panic",
+      "panicAide": "Stops every note on both synths",
+      "version": "CCMusic version",
+      "deplier": "Show all controls",
+      "replier": "Collapse the controls to enlarge the instrument"
+    },
+    "midi": {
+      "routage": "MIDI input routing",
+      "routageAide": "Each keyboard plays the chosen synth.",
+      "entree": "MIDI input",
+      "destination": "Destination of {{nom}}",
+      "route": {
+        "active": "Screen shown",
+        "analog": "Analog",
+        "modular": "Modular",
+        "both": "Both",
+        "off": "Ignored"
+      },
+      "connecter": "Connect MIDI",
+      "learn": "Learn",
+      "learnAide": "Click a knob, then turn a knob on the MIDI controller",
+      "dissocier": "Unassign",
+      "defaut": "Default",
+      "toutEffacer": "Clear all",
+      "etat": {
+        "unsupported": "Web MIDI is not supported by this browser",
+        "denied": "MIDI access denied",
+        "error": "MIDI unavailable",
+        "pending": "Requesting MIDI access…",
+        "idle": "MIDI off"
+      },
+      "aucunClavier": "No keyboard detected",
+      "uneEntree": "{{count}} MIDI input",
+      "entrees": "{{count}} MIDI inputs"
+    },
+    "rack": {
+      "ajouter": "Add a module",
+      "ajouterOption": "+ Add a module…",
+      "preset": "Modular preset",
+      "presetOption": "Preset…",
+      "patchDefaut": "Default patch",
+      "patchDefautAide": "Reload the startup patch",
+      "vider": "Clear the rack",
+      "voix": "{{count}} voices",
+      "retirer": "Remove module",
+      "horlogeExterne": "External clock (CLOCK input patched)",
+      "horlogeInterne": "Internal clock tempo",
+      "pas": "Sequencer steps (tap to mute)",
+      "unPas": "Step {{n}}",
+      "pasActif": "Step {{n}}: on (tap to mute)",
+      "pasMuet": "Step {{n}}: muted (tap to turn back on)",
+      "largeur": "Width of {{module}}",
+      "largeurAide": "Drag to resize · double-click = default width",
+      "jackEntree": "{{module}} input {{port}}",
+      "jackSortie": "{{module}} output {{port}}",
+      "zoom": "Rack zoom",
+      "zoomMoins": "Zoom out",
+      "zoomPlus": "Zoom in",
+      "ajuster": "Fit",
+      "ajusterAide": "Fit the rack to the screen width",
+      "vide": "Empty rack: add modules with “+ Add a module…” or reload the default patch."
+    },
+    "looper": {
+      "titre": "Looper",
+      "rec": "REC",
+      "couche": "LAYER",
+      "annulerCouche": "Cancel the new layer",
+      "preparerCouche": "Prepare a new layer (REC starts recording it)",
+      "arreter": "Stop the loop",
+      "jouer": "Play the loop",
+      "couches": "{{count}} layer(s) in the stack",
+      "supprimerCouche": "Remove the last layer",
+      "supprimerCoucheAide": "Remove the last layer from the stack",
+      "supprimerBoucleAide": "Remove the loop (start over)",
+      "effacer": "Clear the loop",
+      "entreeSature": "Audio input: clipping!",
+      "entreeActive": "Audio input on",
+      "reglages": "Looper settings and MIDI pads",
+      "tempo": "Tempo",
+      "seq": "Seq.",
+      "sansSequenceur": "No sequencer in the modular rack",
+      "tempoSequenceur": "Use the sequencer’s tempo",
+      "calerSur": "Snap to",
+      "grille": "Loop grid",
+      "grilles": {
+        "free": "Free",
+        "beat": "Beat",
+        "bar": "Bar",
+        "2bars": "2 bars",
+        "4bars": "4 bars"
+      },
+      "mesure": "Time signature",
+      "tempsParMesure": "Beats per bar",
+      "grilleAide": "The first take is rounded to the grid: REC early → the take continues to the end of the bar; late → the excess is trimmed.",
+      "entreeAudio": "Audio input",
+      "couperEntree": "Turn input off",
+      "activerEntree": "Turn input on",
+      "peripherique": "Device",
+      "peripheriqueEntree": "Input device",
+      "parDefaut": "Default",
+      "gainEntree": "Input gain",
+      "niveauEntree": "Input level",
+      "ecouterEntree": "Hear the input through the speakers",
+      "larsen": "With the device’s own microphone and speakers there is a risk of feedback. Use headphones.",
+      "latence": "Latency compensation",
+      "auto": "auto",
+      "latenceAide": "If layers recorded from the input land late against the loop, increase the compensation; if early, decrease it.",
+      "boucle": "Loop",
+      "volume": "Loop volume",
+      "feedback": "Overdub feedback",
+      "feedbackAide": "Feedback < 100%: older layers fade with each overdub.",
+      "pads": "MIDI pads",
+      "padsAide": "Click “Learn”, then hit the pad (note or CC). Esc = cancel.",
+      "frappez": "Hit a pad…",
+      "recu": "Received:",
+      "aucunMessage": "no MIDI message",
+      "pad": {
+        "rec": {
+          "nom": "Rec / Stop",
+          "description": "Starts then ends recording: the first loop, or a layer prepared with “Add a layer”"
+        },
+        "record": {
+          "nom": "Add a layer",
+          "description": "Prepares a new layer; Rec / Stop starts then ends its recording"
+        },
+        "play": {
+          "nom": "Play / Stop",
+          "description": "Plays or stops the loop (never records)"
+        },
+        "restart": {
+          "nom": "Restart",
+          "description": "Restarts the loop from the beginning"
+        },
+        "undo": {
+          "nom": "Remove layer",
+          "description": "Removes the last layer from the stack; on the base loop, clears everything"
+        }
+      },
+      "etatEntree": {
+        "on": "On",
+        "off": "Off",
+        "pending": "Requesting access…",
+        "denied": "Microphone denied: check the browser’s microphone permission in the system settings, then the site’s (padlock)",
+        "blocked": "Microphone blocked by the server (Permissions-Policy header)",
+        "unsupported": "Unavailable (HTTPS required)",
+        "error": "Device unavailable"
+      },
+      "recFinMesure": "Take ends at the end of the bar…",
+      "recTerminer": "Finish the loop and play it",
+      "recTerminerCouche": "Finish the layer",
+      "recEnregistrer": "Record a loop",
+      "recNouvelleCouche": "Record the new layer",
+      "recRemplacer": "Clear the loop and record a new one",
+      "mesures": "{{count}} bars",
+      "temps": "{{count}} beats",
+      "entreeN": "Input {{n}}",
+      "diag": {
+        "permission": "site permission: {{etat}}",
+        "politique": {
+          "allowed": "policy: microphone allowed",
+          "blocked": "policy: microphone blocked",
+          "unknown": "policy: unknown"
+        },
+        "securise": "secure context",
+        "nonSecurise": "NOT a secure context"
+      }
+    },
+    "panneau": "Control panel",
+    "lcd": {
+      "choisir": "SELECT",
+      "tourner": "TURN A KNOB",
+      "pret": "READY"
+    },
+    "presets": {
+      "epiano": "Electric piano",
+      "organ": "Organ",
+      "guitar": "Plucked guitar",
+      "bass": "Synth bass",
+      "acid": "Acid bass",
+      "lead": "Synth lead",
+      "strings": "Strings",
+      "pad": "Pad",
+      "brass": "Brass",
+      "flute": "Flute",
+      "bell": "Bell"
+    },
+    "modules": {
+      "midi": {
+        "titre": "MIDI → CV",
+        "description": "Keyboard notes as pitch, gate and velocity, one voice per channel"
+      },
+      "vco": {
+        "titre": "VCO",
+        "description": "Voltage-controlled oscillator"
+      },
+      "noise": {
+        "titre": "NOISE",
+        "description": "White or pink noise"
+      },
+      "vcf": {
+        "titre": "VCF",
+        "description": "Low-pass, high-pass or band-pass filter"
+      },
+      "vca": {
+        "titre": "VCA",
+        "description": "Voltage-controlled amplifier"
+      },
+      "adsr": {
+        "titre": "ADSR",
+        "description": "Envelope triggered by a gate"
+      },
+      "lfo": {
+        "titre": "LFO",
+        "description": "Low-frequency oscillator"
+      },
+      "mixer": {
+        "titre": "MIXER",
+        "description": "4-channel mixer"
+      },
+      "delay": {
+        "titre": "DELAY",
+        "description": "Echo with feedback"
+      },
+      "reverb": {
+        "titre": "REVERB",
+        "description": "Convolution reverb"
+      },
+      "seq": {
+        "titre": "SEQUENCER",
+        "description": "8-step sequencer (internal or external clock)"
+      },
+      "sh": {
+        "titre": "S & H",
+        "description": "Sample and hold (internal noise when IN is free)"
+      },
+      "scope": {
+        "titre": "SCOPE",
+        "description": "Oscilloscope"
+      },
+      "analog": {
+        "titre": "ANALOG IN",
+        "description": "Output of the analog synth (once patched, it no longer goes straight out)"
+      },
+      "output": {
+        "titre": "OUTPUT",
+        "description": "Stereo output (R free: L on both sides)"
+      },
+      "additive": {
+        "titre": "ADDITIVE",
+        "description": "Full additive engine: plays a timbre from My sounds (partials, envelopes, noise), one voice per channel. V/OCT and GATE like a VCO."
+      }
+    },
+    "presetsModulaires": {
+      "init": {
+        "nom": "Init Poly",
+        "description": "The minimal patch: VCO → VCF → VCA, one ADSR on filter and volume."
+      },
+      "pluck": {
+        "nom": "Pluck",
+        "description": "Plucked sound: envelope without sustain, keyboard-tracking filter, echo and reverb."
+      },
+      "pad": {
+        "nom": "Fat Pad",
+        "description": "Two detuned saws, filter swept by a slow LFO, soft attack, big reverb."
+      },
+      "strings": {
+        "nom": "Strings",
+        "description": "String ensemble: two VCOs an octave apart with vibrato, keyboard-tracking filter."
+      },
+      "bell": {
+        "nom": "FM Bell",
+        "description": "FM bell: a sine VCO modulates another one’s frequency; the modulation index decays with its own envelope."
+      },
+      "lead": {
+        "nom": "Mono Lead",
+        "description": "Monophonic lead: saw and square an octave apart, vibrato, resonant filter, echo."
+      },
+      "sub": {
+        "nom": "Sub Bass",
+        "description": "Monophonic bass: square one octave and sine two octaves below the keyboard, closed filter."
+      },
+      "acid": {
+        "nom": "Acid Line",
+        "description": "Acid line in sixteenth notes at 125 bpm: very resonant filter snapped by a short envelope."
+      },
+      "berlin": {
+        "nom": "Berlin School",
+        "description": "Hypnotic sixteenth-note arpeggio, very slowly swept filter, long echo."
+      },
+      "drums": {
+        "nom": "Drum Kit",
+        "description": "Kick and toms played by the sequencer (quarter notes at 120 bpm), hi-hat in eighth notes from a square LFO."
+      },
+      "bleeps": {
+        "nom": "Random Bleeps",
+        "description": "1970s computer: an S&H picks a random pitch and filter colour on every LFO tick."
+      },
+      "ocean": {
+        "nom": "Ocean",
+        "description": "Waves and wind: pink noise through a swept band-pass, breathing volume, huge reverb."
+      },
+      "fx": {
+        "nom": "FX Rack",
+        "description": "Effects for the analog synth: play it (Analog tab or MIDI routing) and it goes through echo and reverb."
+      },
+      "scope": {
+        "nom": "Scope Lab",
+        "description": "To see the sound: three oscilloscopes on the oscillator, the LFO-swept filter and the envelope."
+      },
+      "additif": {
+        "nom": "Additive",
+        "description": "The Timbre section’s additive engine in the rack: ADDITIVE → VCF → VCA, one ADSR on filter and volume. Pick the timbre in the module’s display."
+      }
+    },
+    "additif": {
+      "aide": "Timbre played by the module: pick one from My sounds. The patch keeps a copy.",
+      "parDefaut": "Default timbre",
+      "choisir": "Choose a timbre…"
+    },
+    "timbre": {
+      "source": "Timbre",
+      "aide": "Additive source: a timbre from My sounds, filtered by the VCF with the VCOs. LEVEL at 0: off. ENV: OWN keeps the timbre’s envelope, AMP multiplies it by AMP ENV."
+    },
+    "bibliotheque": {
+      "mesSons": "My sounds",
+      "vide": "No saved patch",
+      "nom": "Patch name",
+      "enregistrer": "Save",
+      "enregistrerAide": "Saves the patch (and its timbre) to My sounds: scores can play it.",
+      "mettreAJour": "Update",
+      "copie": "New copy",
+      "annuler": "Cancel",
+      "sansNom": "My patch",
+      "enregistre": "“{{name}}” is in My sounds.",
+      "indisponible": "Local storage refused: cannot save here."
+    }
+  },
+  "timbre": {
+    "lecons": {
+      "timbre": {
+        "titre": "Same note, different sound",
+        "intro": "Here are three instruments: same note, same length, same volume.",
+        "tache": "Listen to all three. What changes?",
+        "explication": "What still sets them apart is their [timbre|timbre], the colour of the sound. Look at the bars: each instrument has its own pattern."
+      },
+      "partiels": {
+        "titre": "The simplest sound",
+        "intro": "One bar, one [partial|partiel]: this is a pure tone, close to a whistle or a tuning fork.",
+        "tache": "Hold the note, then raise bars 2, 3 and 4, one by one.",
+        "explication": "You don’t hear several notes, but a single one that grows richer. A sound is a sum of partials that the ear blends together."
+      },
+      "recette": {
+        "titre": "The recipe",
+        "intro": "These partials vibrate 1, 2, 3… times faster than the note: they are [harmonics|harmonique].",
+        "tache": "Hold the note, then pull the even bars all the way down: 2, 4, 6 and 8.",
+        "explication": "The sound turns hollow, a bit like a clarinet, where odd harmonics dominate in the low register. The balance of partials makes the colour."
+      },
+      "fantome": {
+        "titre": "The phantom note",
+        "intro": "Partial 1, the [fundamental|fondamentale], has the frequency of the note.",
+        "tache": "Hold the note, then pull bar 1 all the way down. Does the note change?",
+        "explication": "The note stays the same: the ear infers it from the spacing between the other partials. With only the even ones, that spacing doubles and the note goes up an octave."
+      },
+      "temps": {
+        "titre": "Time matters",
+        "intro": "A piano strikes, then fades away: that is its [envelope|enveloppe]. An organ, on the other hand, holds the note.",
+        "tache": "Push “Sustain” all the way to the right, then play the note again.",
+        "explication": "The starting recipe is the same, yet you no longer really recognise the piano. How the sound evolves matters as much as its partials. Try a longer attack too."
+      },
+      "bruit": {
+        "titre": "Noise",
+        "intro": "The piano’s hammer and the flautist’s breath add [noise|bruit] to the note. The flute’s is exaggerated here.",
+        "tache": "Under “Initial thump”, bring the level down to zero, then play again. Compare the flutes too.",
+        "explication": "Without these noises the sound becomes smoother, almost electronic. They have no pitch, but they bring the instrument to life."
+      },
+      "cloche": {
+        "titre": "Off the series",
+        "intro": "Under a bell’s bars, the numbers no longer follow each other: 1.2 or 2.67 times the note, for instance.",
+        "tache": "Listen to the organ, the bell, then the same bell with its partials put back in series.",
+        "explication": "Partials off the series give a metallic sound with an uncertain pitch. Put back in series, they merge into a clear note. You’ve come full circle: partials, envelope and noise make a timbre."
+      },
+      "sons": {
+        "flute": "Flute",
+        "violon": "Violin",
+        "piano": "Piano",
+        "orgue": "Organ",
+        "cloche": "Bell",
+        "clocheEnSerie": "Bell back in series",
+        "sonPur": "Pure tone",
+        "montrez": "Show me",
+        "serieComplete": "Full series",
+        "clarinette": "Clarinet",
+        "sonComplet": "Full sound",
+        "pairs": "Even only",
+        "fluteSoufflee": "Breathy flute",
+        "fluteSansSouffle": "Flute without breath"
+      }
+    },
+    "lexique": {
+      "timbre": {
+        "titre": "Timbre",
+        "definition": "What sets apart two sounds of the same pitch, loudness and length. It is often called the colour of the sound."
+      },
+      "partiel": {
+        "titre": "Partial",
+        "definition": "One of the simple sounds that add up to a sound. Each partial has its frequency and its strength: here, a bar."
+      },
+      "harmonique": {
+        "titre": "Harmonic",
+        "definition": "A partial whose frequency is a whole multiple of the note’s: 2 times, 3 times, 4 times…"
+      },
+      "fondamentale": {
+        "titre": "Fundamental",
+        "definition": "Partial × 1, whose frequency is that of the note."
+      },
+      "enveloppe": {
+        "titre": "Envelope",
+        "definition": "How the strength of the sound changes over time: it appears (attack), weakens (decay), holds (sustain), then dies away (release)."
+      },
+      "bruit": {
+        "titre": "Noise",
+        "definition": "The part of the sound that has no pitch: a hammer’s thump at the start of the note, or a musician’s breath."
+      },
+      "onde": {
+        "titre": "Waveform",
+        "definition": "A drawing of the air’s vibration over time. The same pattern repeats with every period of the note."
+      },
+      "spectrogramme": {
+        "titre": "Spectrogram",
+        "definition": "Partials over time: each draws a horizontal line at its frequency, brighter when it is strong. You see it appear and then fade."
+      },
+      "morphing": {
+        "titre": "Morphing",
+        "definition": "A gradual move from one timbre to another: each partial glides from its level in the first to its level in the second. Listen for the moment the ear switches from one instrument to the other."
+      },
+      "definitionDe": "Definition: {{term}}"
+    },
+    "retouches": {
+      "bright": {
+        "nom": "Bright",
+        "explication": "Brighter: I raised the high partials, the ones on the right."
+      },
+      "soft": {
+        "nom": "Soft",
+        "explication": "Softer: I lowered the high partials in favour of the first ones."
+      },
+      "hollow": {
+        "nom": "Hollow",
+        "explication": "Hollower: I lowered the even partials (2, 4, 6…) in favour of the odd ones, like a clarinet."
+      },
+      "nasal": {
+        "nom": "Nasal",
+        "explication": "More nasal: I brought out partials 3 to 7 against the first ones, like an oboe."
+      },
+      "percussive": {
+        "nom": "Percussive",
+        "explication": "More percussive: the sound starts and falls away faster, with a stronger thump at the start."
+      },
+      "breathy": {
+        "nom": "Breathy",
+        "explication": "Breathier: I strengthened the breath, the steady noise that follows the note."
+      },
+      "groupe": "Make the sound more…",
+      "titre": "Make it more",
+      "parDefaut": "Each click goes a little further.",
+      "auBout": "I can’t go any further in that direction with this timbre."
+    },
+    "reglages": {
+      "level": {
+        "nom": "Level",
+        "aide": "Strength of each partial. One line every 20 dB."
+      },
+      "sustain": {
+        "nom": "Sustain",
+        "aide": "Share of the overall sustain the partial keeps. One line every 25%."
+      },
+      "attack": {
+        "nom": "Attack",
+        "aide": "Time the partial takes to appear. In the middle (× 1), the partial follows the overall envelope; each line doubles or halves the time."
+      },
+      "decay": {
+        "nom": "Decay",
+        "aide": "Time the partial takes to weaken during the note. In the middle (× 1), the partial follows the overall envelope; each line doubles or halves the time."
+      },
+      "release": {
+        "nom": "Release",
+        "aide": "Time the partial takes to die away after the note. In the middle (× 1), the partial follows the overall envelope; each line doubles or halves the time."
+      },
+      "muet": "silent"
+    },
+    "parametres": {
+      "attack": "Attack",
+      "decay": "Decay",
+      "sustain": "Sustain",
+      "release": "Release",
+      "attackDuration": "Length",
+      "attackLevel": "Level",
+      "attackColor": "Colour",
+      "breathLevel": "Level",
+      "breathColor": "Colour"
+    },
+    "morphing": {
+      "aspects": {
+        "levels": "Levels",
+        "ratios": "Frequencies",
+        "envelopes": "Envelopes",
+        "noise": "Noise"
+      },
+      "departAide": "Your timbre, as it was when you opened this",
+      "curseur": "From the starting timbre to the target timbre",
+      "position": "{{percent}}% towards {{name}}",
+      "arrivee": "Target timbre",
+      "garder": "Keep",
+      "garderAide": "Make this blend your timbre; “Undo” reverts it",
+      "groupeEcoute": "Listen and choose what changes",
+      "ecouter": "Listen",
+      "depart": "Start",
+      "melange": "Blend",
+      "arriveeCourt": "Target",
+      "glisser": "Glide",
+      "glisserAide": "A held note that glides from start to target",
+      "ceQuiChange": "What changes",
+      "modifie": "{{name}} (modified)",
+      "votreTimbre": "Your timbre",
+      "garde": "Blend kept: {{percent}}% towards {{name}}. “Undo” brings back the previous timbre."
+    },
+    "defi": {
+      "niveaux": {
+        "3": "3 partials",
+        "5": "5 partials",
+        "8": "8 partials",
+        "instrument": "Instrument"
+      },
+      "titre": "Challenge: find the timbre",
+      "niveauxAria": "Challenge levels",
+      "meilleur": "Best score: {{score}}",
+      "aucun": "none",
+      "introInstrument": "An instrument is hiding here, reduced to its first {{count}} partials.",
+      "introMystere": "A mystery sound is made of {{count}} partials at most.",
+      "dosage": "Only their balance matters, not the volume.",
+      "tache": "Listen to it, then set the bars so your version sounds the same.",
+      "cEtait": "It was: {{name}}.",
+      "traits": "The light lines show the mystery’s recipe.",
+      "attente": "Start with the first bars. A hint costs {{cost}} points.",
+      "mystere": "Mystery",
+      "tenir": "Hold my note",
+      "nouveau": "New mystery",
+      "indice": "Hint",
+      "valider": "Submit",
+      "verdict": {
+        "parfait": "Perfect, or nearly!",
+        "proche": "Very close.",
+        "essentiel": "The essentials are there.",
+        "loin": "Still far off, but the ear learns fast."
+      },
+      "indiceProche": "Everything is close: you can submit.",
+      "indiceFort": "Hint: partial {{partial}} is too loud.",
+      "indiceFaible": "Hint: partial {{partial}} is too quiet.",
+      "ecartFort": "Biggest gap: partial {{partial}}, too loud.",
+      "ecartFaible": "Biggest gap: partial {{partial}}, too quiet."
+    },
+    "presets": {
+      "orgue": "Organ",
+      "cor": "French horn",
+      "son-pur": "Pure tone",
+      "cloche": "Bell",
+      "cloches-tubulaires": "Tubular bells",
+      "vibraphone": "Vibraphone",
+      "marimba": "Marimba",
+      "glockenspiel": "Glockenspiel",
+      "kalimba": "Kalimba",
+      "xylophone": "Xylophone",
+      "piano": "Grand piano",
+      "piano-droit": "Upright piano",
+      "piano-fm": "Electric piano",
+      "clavecin": "Harpsichord",
+      "accordeon": "Accordion",
+      "guitare": "Guitar",
+      "hautbois": "Oboe",
+      "basson": "Bassoon",
+      "saxophone": "Saxophone",
+      "trompette": "Trumpet",
+      "violon": "Violin",
+      "violoncelle": "Cellos",
+      "contrebasse": "Double bass",
+      "harpe": "Harp",
+      "flute": "Flute",
+      "flute-a-bec": "Recorder",
+      "piccolo": "Piccolo",
+      "ocarina": "Ocarina",
+      "clarinette": "Clarinet",
+      "harmonica": "Harmonica",
+      "trombone": "Trombone",
+      "tuba": "Tuba"
+    },
+    "familles": {
+      "vents": "Winds",
+      "cordes": "Strings",
+      "claviers": "Keyboards",
+      "percussions": "Percussion",
+      "synthese": "Synthesis"
+    },
+    "ui": {
+      "titre": "Timbre",
+      "decouvrir": "Discover",
+      "decouvrirAide": "Understand timbre in seven steps",
+      "defi": "Challenge",
+      "defiAide": "Recreate a mystery timbre by ear",
+      "morphingAide": "Move gradually from your timbre to another",
+      "importe": "Imported: {{name}}",
+      "importer": "Import a sound",
+      "importerAide": "An audio file containing a single note",
+      "enregistrer": "Record",
+      "enregistrerAide": "Play a single note into the microphone",
+      "enregistrerImpossible": "This browser cannot record here (an HTTPS connection is required)",
+      "reinitialiser": "Reset",
+      "modifie": "modified",
+      "volume": "Volume",
+      "couper": "Mute",
+      "arreter": "Stop",
+      "annuler": "Undo",
+      "fermer": "Close",
+      "quitter": "Leave",
+      "quitterAide": "Your timbre is waiting for you, unchanged",
+      "sonEchec": "The sound could not start. Play a note again to retry.",
+      "partiels": "Partials",
+      "reglageAffiche": "Setting shown",
+      "reglagesAffiches": "Settings shown",
+      "enBas": "Below: frequency, as a multiple of the note.",
+      "enBasModifiable": "Below: frequency, as a multiple of the note (click to change).",
+      "vues": "Waveform and spectrogram",
+      "vueAffichee": "View shown",
+      "enveloppeEtBruit": "Envelope and noise",
+      "replier": "Collapse",
+      "replierAide": "Make room for the spectrogram",
+      "clavierOrdinateur": "Computer keyboard: rows Z/W to M and Q/A to I, octave {{octave}}",
+      "octaveInferieure": "Octave down",
+      "octaveSuperieure": "Octave up"
+    },
+    "micro": {
+      "groupe": "Microphone recording",
+      "autoriser": "Allow microphone access…",
+      "consigne": "Recording: play a single note, let it die away, then stop.",
+      "niveau": "Microphone level",
+      "sature": "Too loud: the sound is clipping. Move away from the microphone.",
+      "erreur": {
+        "interdit": "This site is not allowed to use the microphone (server setting).",
+        "refuse": "Microphone access was denied. Allow it in the site settings, then try again.",
+        "absent": "No microphone was found. Plug one in, then try again.",
+        "occupe": "The microphone is in use by another application, or could not start.",
+        "autre": "The microphone could not be opened.",
+        "demarrage": "The sound could not start: recording is not possible."
+      }
+    },
+    "import": {
+      "echec": {
+        "file": {
+          "silence": "This file is silent.",
+          "too-short": "This sound is too short to be analysed.",
+          "no-pitch": "No clear pitch found. Choose a file containing a single note, with no accompaniment."
+        },
+        "microphone": {
+          "silence": "The microphone heard nothing. Check that it is plugged in and its volume is up.",
+          "too-short": "The recording is too short: hold the note a little longer.",
+          "no-pitch": "No clear pitch found. Play a single note somewhere quiet, then try again."
+        }
+      },
+      "sansRelachement": {
+        "file": "The file does not contain the note’s release: it is set to 200 ms.",
+        "microphone": "The recording stopped before the note ended: the release is set to 200 ms."
+      },
+      "nomMicro": "Mic {{hours}}:{{minutes}}",
+      "sonImporte": "Imported sound",
+      "tropGros": "This file is too large (30 MB at most). A single note is enough.",
+      "analyseFichier": "Analysing “{{name}}”…",
+      "illisible": "This browser cannot read this file as a sound.",
+      "analyseEnregistrement": "Analysing the recording…",
+      "analyseEchec": "The analysis of this sound failed.",
+      "reussi": "“{{name}}” imported: note {{note}} ({{frequency}} Hz), {{count}} partials. {{release}}"
+    },
+    "comparer": {
+      "groupe": "Comparison with the original",
+      "titre": "Compare",
+      "original": "Original sound",
+      "depart": "Starting timbre",
+      "maVersion": "My version",
+      "lUnPuisLAutre": "One then the other",
+      "memeHauteur": "Same pitch, same length, same volume.",
+      "derniereNote": "On the last note played, at the same volume.",
+      "modifiez": "Change the timbre to hear a difference."
+    },
+    "parcours": {
+      "etapes": "Tour steps",
+      "etape": "Step {{n}}: {{title}}",
+      "attente": "The explanation will appear here once you have tried.",
+      "tenir": "Hold the note",
+      "rejouer": "Play the note again",
+      "precedent": "Previous",
+      "suivant": "Next",
+      "terminer": "Finish"
+    },
+    "bruit": {
+      "choc": "Initial thump",
+      "chocAide": "hammer, plectrum, tongue",
+      "souffle": "Breath",
+      "souffleAide": "steady, follows the envelope"
+    },
+    "enveloppe": {
+      "legende": "Solid: overall. Dotted: partial × {{ratio}}."
+    },
+    "partiels": {
+      "retirer": "Remove the last partial",
+      "nombre": "Number of partials",
+      "nombreAide": "Number of partials (1 to {{max}})",
+      "ajouter": "Add a partial, silent at first",
+      "ajouterAide": "Add a partial, silent at first: then raise its bar",
+      "groupe": "Partial {{param}}",
+      "barre": "Partial {{n}}, frequency × {{ratio}}",
+      "frequence": "Frequency of partial {{n}}: × {{ratio}}",
+      "ratio": "× {{ratio}}",
+      "ratioModifiable": "× {{ratio}}: click to change",
+      "frequenceSaisie": "Frequency of partial {{n}}, as a multiple of the note",
+      "muet": "(silent partial)",
+      "mystere": "mystery: {{value}}"
+    },
+    "vues": {
+      "ondeAria": "Waveform of the timbre",
+      "spectrogrammeAria": "Spectrogram: time runs from right to left, frequencies go up, the brighter a line, the stronger the partial",
+      "spectrogrammeVide": "Play a note: each partial draws a line here."
+    },
+    "midi": {
+      "connecter": "Connect a MIDI keyboard",
+      "reessayer": "Try again",
+      "attente": "Allow MIDI access in the browser prompt.",
+      "refuse": "MIDI access denied: allow it in the site settings.",
+      "nonSupporte": "MIDI is not available in this browser: use Chrome, Edge or Firefox.",
+      "pret": "MIDI ready: plug in a keyboard and it will be detected automatically.",
+      "geste": "Click once in the page to allow sound.",
+      "entrees": "MIDI: {{names}}"
+    },
+    "bibliotheque": {
+      "mesSons": "My sounds",
+      "choisir": "Open…",
+      "vide": "No saved sounds",
+      "enregistrer": "Save to My sounds",
+      "enregistrerAide": "Keep this timbre in the library: scores can then play it.",
+      "nom": "Name",
+      "mettreAJour": "Update",
+      "copie": "Save a copy",
+      "annuler": "Cancel",
+      "sansNom": "My timbre",
+      "enregistre": "“{{name}}” is in My sounds.",
+      "indisponible": "This browser refuses local storage: the sound could not be saved."
+    },
+    "synthe": {
+      "ouvrir": "Open in the synth",
+      "ouvrirAide": "This timbre becomes the analog synth’s TIMBRE source (VCOs off): filter it, modulate it, play it."
+    }
+  },
+  "theorie": {
+    "lecons": {
+      "nav": {
+        "aria": "Music theory sections",
+        "notes": "Notes",
+        "fonctions": "Note functions",
+        "gammes": "Scales",
+        "accords": "Chords"
+      },
+      "gammes": {
+        "degres": {
+          "1": "The tonic",
+          "2": "The supertonic",
+          "3": "The mediant",
+          "4": "The subdominant",
+          "5": "The dominant",
+          "6": "The submediant",
+          "7": "The leading tone",
+          "8": "The octave (or the tonic)"
+        },
+        "octave": "Octave or root",
+        "lienAvant": "The “",
+        "lienApres": "” page lets you explore different scales in different keys.",
+        "titrePage1": "Piano theory: scales",
+        "titre1": "Building a scale",
+        "texte1": "<p>We have seen a list of 12 note functions:</p>",
+        "colonne1": "Semitones",
+        "colonne2": "Note function",
+        "colonne3": "Number",
+        "texte2": "<p>A scale is made by selecting a subset of these note functions. The functions kept form the formula of the scale.</p><p>For example, the formula of the major scale is: 1 2 3 4 5 6 7.</p><p>In other words, the major scale contains these functions: the root (1), the major second (2), the major third (3), the perfect fourth (4), the perfect fifth (5), the major sixth (6) and the major seventh (7).</p><p>With C as the root, that gives the notes C, D, E, F, G, A and B: all the white keys of the piano.</p><p>This scale is called “C major”.</p>",
+        "texte3": "<p>With B<sup>b</sup> as the root, the notes are: B<sup>b</sup>, C, D, E<sup>b</sup>, F, G and A.</p><p>This scale is called “B flat major”.</p>",
+        "titre2": "Scale types",
+        "texte4": "<p>We saw above how a major scale is built. A major scale is just one type of scale among many.</p><p>A scale type is defined by its formula.</p><p>The formula of the major scale is: 1 2 3 4 5 6 7.</p><p>The formula of the natural minor scale is: 1 2 b3 4 5 b6 b7.</p><p>There are 7-note scales, but also so-called pentatonic scales (5 notes).</p><p>Each scale has its own character. Major scales sound joyful; minor scales sad, melancholic…</p>",
+        "titre3": "Key",
+        "texte5": "<p>A key is a scale type applied to a root.</p><p>For example, choosing a major scale with C as the root puts us in the key of C major (we can also say we are in the C major scale).</p><p>Applying a scale type to a root gives the list of notes we are allowed to use.</p>",
+        "titre4": "Degrees",
+        "texte6": "<p>A degree is a note of the scale (a learned word for “a note” in the context of a scale).</p><p>Degrees are numbered 1 to 7, using Roman numerals. Each degree has its own technical name.</p><p>The degree gives the position of the note in the scale.</p><p>Do not confuse degrees with note functions. A note’s function is the interval (in semitones) between that note and the root.</p><p>In the key of C major, we get this list:</p>",
+        "colonne4": "Degree",
+        "colonne5": "Name of the degree",
+        "colonne6": "Note in C major",
+        "colonne7": "Note function (or interval)",
+        "texte7": "<p>For example, <b>the dominant</b> lies a <b>perfect fifth</b> above <b>the tonic</b>.</p>"
+      },
+      "accords": {
+        "lienAvant": "The “",
+        "lienApres": "” page lets you explore different chords.",
+        "titrePage1": "Piano theory: chords",
+        "titre1": "Building a chord",
+        "texte1": "<p>We have seen what a key is (a scale applied to a root).</p><p>A chord is a set of notes taken from a key.</p><p>Just as there are scale types, there are chord types. A chord type is defined by a formula (a set of note functions).</p><p>For example, the formula of the major chord is: 1 3 5.</p><p>Applying the major chord formula to the root C gives a C major chord: C E G.</p>",
+        "titre2": "Chord types",
+        "texte2": "<p>There are many chord types. Each chord type has its formula.</p><p>A chord contains at least 3 notes.</p><p>For example, the minor chord (formula: 1 b3 5) differs from the major chord only by its third. Listen to the difference:</p>",
+        "titre3": "Harmonization",
+        "texte3": "<p>Harmonizing a scale means building chords on the different degrees of the scale.</p>"
+      },
+      "p1": "This section gives a few basic explanations about notes, note functions, scales and chords.",
+      "notes": {
+        "titrePage1": "Piano theory: notes",
+        "titre1": "Note names",
+        "p1": "In the solfège used in much of Europe, there are 12 notes:",
+        "bloc1": "7 so-called “natural” notes:",
+        "p2": "NB) In France or Italy, everyone learns these names at school: DO RE MI FA SOL LA SI DO. In English, they are written with letters: C D E F G A B C.",
+        "p3": "And 5 so-called “altered” notes. You get them by adding or removing a semitone from a natural note.",
+        "titre2": "International note names",
+        "texte1": "<p>DO, RE, MI, FA, SOL, LA and SI are the “European” (solfège) names of the notes.</p><p>Internationally, and in English, the letters A, B, C, D, E, F and G are used.</p><p>But beware: the letter A does not stand for DO. Here is how they match:</p>",
+        "titre3": "The white keys of a piano",
+        "texte2": "<p>A piano keyboard is the ideal tool for understanding notes and scales.</p><p>A piano keyboard is made of white keys and black keys. The black keys are grouped in blocks of 2 and blocks of 3.</p><p>The white keys are the natural notes.</p><p>The black keys are the altered notes.</p><p>The white key just left of a block of 2 black keys is a C.</p>",
+        "texte3": "<p>Starting from C, the following white keys are the notes D, E, F, G, A and B.</p>",
+        "titre4": "Pitch and “tones”",
+        "texte4": "<p>The keys on the left of the piano produce low sounds: we call them low notes.</p><p>The keys on the right produce high sounds: we call them high notes.</p><p>A note played on a key to the left is lower than a note played further right.</p><p>The difference in pitch between two notes is measured in “tones”.</p><p>Between two neighbouring keys of a piano there is 1 semitone.</p>",
+        "texte5": "<p>For example, between C and D there is a black key. So D is 2 keys above C: there are 2 semitones (or 1 whole tone) between C and D.</p><p>On the other hand, there is no black key between E and F. So F is 1 key above E: there is 1 semitone between E and F.</p>",
+        "titre5": "Accidentals",
+        "texte6": "<p>There are two kinds of accidental:</p>",
+        "sousTitre1": "The flat",
+        "texte7": "<p>A flat lowers a note by 1 semitone.</p><p>It is written by adding “b” after the note name.</p><p>For example, B<sup>b</sup> is read “B flat” (SI<sup>b</sup>, “SI bémol”, in solfège).</p>",
+        "sousTitre2": "The sharp",
+        "texte8": "<p>A sharp raises a note by 1 semitone.</p><p>It is written by adding “#” after the note name.</p><p>For example, F<sup>#</sup> is read “F sharp” (FA<sup>#</sup>, “FA dièse”, in solfège).</p>",
+        "titre6": "The black keys of a piano",
+        "texte9": "<p>The black keys are the altered notes. To name one, take the name of the white key to its left or right and add an accidental.</p><p>Example: for the black key between C and D, there are two possibilities.</p><p>Either start from C and add a semitone: that gives C<sup>#</sup>. Or start from D and remove a semitone: that gives D<sup>b</sup>.</p>",
+        "titre7": "The octave",
+        "texte10": "<p>We have now met the 12 notes (7 natural notes and 5 altered notes).</p><p>In order, they are:</p>",
+        "texte11": "<p>There are 12 notes, so 12 semitones. That makes 6 whole tones, or 1 octave.</p><p>So 1 octave is the distance from one C to the next C on a piano keyboard.</p>",
+        "texte12": "<p>Or, more generally, the distance from any note to the next note of the same name on the keyboard.</p>"
+      },
+      "fonctions": {
+        "titrePage1": "Piano theory: note functions",
+        "titre1": "The function of a note",
+        "texte1": "<p>What matters in music is not so much the name of a note as what it is used for.</p><p>What a note does (its function) depends on the context in which it is used.</p><p>In music, the function of a note is an interval between that note and a reference note.</p><p>So the reference note defines the context.</p><p>The function of the reference note is called “the root”.</p><p>The root is the note from which every other note gets a function (a role to play).</p><p>There are 12 notes, so there are 12 functions. Each function is an interval (counted in semitones) above the root.</p><p>For this example we must pick a note as the root. Let’s say C is the root.</p>",
+        "texte2": "<p>From the root, each note gets a function that depends on the number of semitones between it and the root.</p>",
+        "colonne1": "Semitones",
+        "colonne2": "Note function",
+        "colonne3": "Number",
+        "texte3": "<p>In practice, both the full name of a function and its number are used. On the piano keyboard, that gives:</p>",
+        "bloc1": "Info",
+        "p1": "In practice, people often just say “fifth” for “perfect fifth” and “fourth” for “perfect fourth”.",
+        "titre2": "The octave",
+        "texte4": "<p>We saw that an octave is an interval of 12 semitones.</p><p>So an octave is a note function too.</p>",
+        "titre3": "Functions repeat across the keyboard",
+        "texte5": "<p>A piano keyboard normally has 88 keys, so the 12 notes repeat: there are 7 octaves (84 notes) plus 4 notes.</p><p>The functions repeat in every octave.</p>",
+        "titre4": "Note functions depend on the root",
+        "texte6": "<p>Below, A is chosen as the root. Every other note now gets a function that is an interval (counted in semitones) above A. Here C plays the role of the minor third (b3).</p>",
+        "titre5": "Root, note functions and note names",
+        "texte7": "<p>So far, each piano key has had a fixed name. That does not reflect reality. <b>In fact, the name of the note on a piano key depends on the choice of root.</b></p><p>The names we gave the keys are correct when the root is C.</p><p>If the root changes, the names of the keys may change.</p><p>As we saw, there are 7 natural notes: C, D, E, F, G, A and B.</p><p>Look closely at how functions are numbered (1, b2, 2, b3, 3, 4, b5 (or #4), 5, b6, 6, b7 and 7): there are 7 different digits (1, 2, 3, 4, 5, 6 and 7).</p>",
+        "bloc2": "Rule",
+        "bloc3": "Rule",
+        "p2": "In a given context (that is, for a given root), two functions with the same digit in their number must share the same natural note name, apart from the accidental.",
+        "texte8": "<p>In other words, for example:</p><p>If the minor second (b2) is called F, the major second (2) must be called F<sup>#</sup> (2 is a semitone higher than b2, so a # is needed).</p><p>If the major third (3) is called D, the minor third (b3) must be called D<sup>b</sup> (b3 is a semitone lower than 3, so a flat is needed).</p>",
+        "p3": "In a given context (that is, for a given root), two functions with different digits must have different natural note names. In fact, moving to the next digit (from 2 to 3, say) means moving to the next natural note in the sequence (C D E F G A B).",
+        "texte9": "<p>In other words, for example:</p><p>If the major second (2) is called E, the minor third (b3) must be called F.</p><p>If the major third (3) is called D, the fourth (4) must be called E<sup>b</sup>.</p>",
+        "sousTitre1": "Example: let’s choose B<sup>b</sup> as the root.",
+        "texte10": "<p>B<sup>b</sup> is the black key on the right of the block of 3 black keys.</p><p>You might say that the white key just to its right (a semitone higher) is a B. But it cannot be called that here: we decided that B<sup>b</sup> is the root. So the key just to its right (a semitone higher) is a minor second. The minor second (b2) cannot share the natural note name of the root (1). So this key cannot be called B: it must be some kind of C. That white key is a semitone below C, so the minor second must be called C<sup>b</sup>.</p>",
+        "sousTitre2": "Another example: let’s choose D<sup>#</sup> as the root.",
+        "texte11": "<p>D<sup>#</sup> is the black key on the right of the block of 2 black keys.</p><p>You might say that the white key just to its left (a semitone lower) is a D. But it cannot be called that here: we decided that D<sup>#</sup> is the root. So the key just to its left (a semitone lower) is a major seventh. The major seventh (7) cannot share the natural note name of the root (1). So this key cannot be called D: it must be some kind of C. That white key is 2 semitones above C, so the major seventh must be called C<sup>##</sup>. Note that two # are needed here, because there are 2 semitones.</p>",
+        "sousTitre3": "On the other hand: let’s choose E<sup>b</sup> as the root.",
+        "texte12": "<p>Here the root is the same piano key as in the previous example, but we decide to call it E<sup>b</sup> instead of D<sup>#</sup>.</p><p>In this context, the white key just left of E<sup>b</sup> is called D.</p><p>So the choice of root determines the names of the notes and of the piano keys.</p>"
+      }
+    },
+    "gammes": {
+      "gamme": "Scale",
+      "allumees": "The notes of the scale are lit",
+      "reperes": "Landmarks",
+      "cercleMajeur": "Circle of fifths (major)",
+      "cercleMineur": "Circle of fifths (minor)",
+      "cliquezTonalite": "Click a key to show it on the keyboard.",
+      "notes": "Notes of the scale",
+      "tonaliteHarmonisation": "Key and harmonization",
+      "cliquezDegre": "Click a degree to show it on the keyboard.",
+      "accordQuinte": "Triad",
+      "accordSeptieme": "Seventh chord"
+    },
+    "accords": {
+      "majeurs": "Major",
+      "mineurs": "Minor",
+      "autres": "Other",
+      "abrege": "Short"
+    },
+    "accueil": {
+      "titre": "Music theory, chords and scales on the piano",
+      "intro": "This section helps you better understand chords, scales and music theory.",
+      "pagesAria": "Theory pages",
+      "ouvrir": "open →",
+      "sites": "Here are a few sites offering online music lessons that help me in my own learning.",
+      "leSite": "The “{{name}}” website",
+      "cours": "And of course you can also take lessons at a music school or with a private teacher.",
+      "horsLigne": "Offline",
+      "horsLigneTexte": "This site also works offline: even without an internet connection, typing its address will open it, fully usable.",
+      "installer": "On Windows and Android you can install this site as an app: just click the icon shown to the right of the address bar.",
+      "auteur": "Author: {{name}}",
+      "linkedin": "LinkedIn profile of {{name}}",
+      "accords": "Choose a root and a chord type. The page then shows the formula of the chord type and applies it from the chosen root.",
+      "gammes": "Choose a root and a scale type. The page then shows the formula of the scale type and applies it from the chosen root.",
+      "lecons": "Some music theory basics: notes, note functions, chords and scales.",
+      "liens": {
+        "accords": "Chords",
+        "gammes": "Scales",
+        "solfege": "Theory"
+      }
+    }
+  },
+  "typeGammes": {
+    "ionien": "Ionian mode (major scale)",
+    "dorien": "Dorian mode",
+    "phrygien": "Phrygian mode",
+    "lydien": "Lydian mode",
+    "mixolydien": "Mixolydian mode",
+    "eolien": "Aeolian mode (natural minor scale)",
+    "locrien": "Locrian mode",
+    "mineureHarmonique": "Harmonic minor scale",
+    "pentatoniqueMineure": "Minor pentatonic scale",
+    "pentatoniqueMajeure": "Major pentatonic scale"
+  },
+  "pratique": {
+    "debutMatin": "Start of morning",
+    "finMatin": "End of morning",
+    "debutApresMidi": "Start of afternoon",
+    "finApresMidi": "End of afternoon",
+    "calculer": "Calculate",
+    "resultats": "Calculated times:",
+    "debutJournee": "Start of day: {{time}}",
+    "finMatinHeure": "End of morning: {{time}}",
+    "debutApresMidiHeure": "Start of afternoon: {{time}}",
+    "finIdeale": "Ideal end time: {{time}}",
+    "reinitialiser": "Reset"
+  },
+  "sons": {
+    "surtitre": "Library",
+    "intro": "Timbres from Timbre and patches from the Synth, saved on this device. Scores can play them. Export them to keep them elsewhere or move them to another device.",
+    "importer": "Import a file",
+    "exporterTout": "Export all",
+    "arreter": "■ Stop",
+    "indisponible": "This browser refuses local storage: sounds cannot be saved here.",
+    "nom": "Sound name",
+    "valider": "Confirm",
+    "annuler": "Cancel",
+    "sortes": {
+      "timbre": "timbre",
+      "synth": "synth patch",
+      "modular": "rack patch"
+    },
+    "confirmer": "Delete “{{name}}”?",
+    "oui": "Yes, delete",
+    "non": "No",
+    "ecouter": "▶ Listen",
+    "renommer": "Rename",
+    "exporter": "Export",
+    "supprimer": "Delete",
+    "vide": "No sounds yet. In Timbre, “Save to My sounds”; in the Synth, “Save” next to My sounds.",
+    "supprime": "“{{name}}” was deleted.",
+    "importe": "{{added}} sound(s) added or updated.",
+    "importEcartes": "{{added}} sound(s) added or updated, {{rejected}} unreadable one(s) skipped.",
+    "erreurFichier": "This file is not a CCMusic sound export.",
+    "erreurVersion": "This file comes from a newer version of CCMusic: update this page."
+  }
+}

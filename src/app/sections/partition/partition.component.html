@@ -1,0 +1,1467 @@
+<div class="wrap page-head pt-head">
+    <div class="eyebrow wide">{{ 'menu.partition' | translate }}</div>
+
+    <h1>
+        <span>{{ partition().titre }}</span>
+        <button type="button" class="titre-btn" [attr.aria-expanded]="tonaliteOuverte()"
+                [attr.aria-label]="'partition.changerTonalite' | translate"
+                (click)="tonaliteOuverte.set(!tonaliteOuverte())">
+            {{ 'partition.en' | translate: { tonalite: titreTonalite() } }}
+            <svg class="chevron" width="20" height="12" viewBox="0 0 20 12" aria-hidden="true">
+                <path d="M2 2 L10 10 L18 2" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+    </h1>
+
+    <div class="meta">
+        @if (partition().auteur) { <span class="accent-ink">{{ partition().auteur }}</span> }
+        <span class="muted">{{ partition().chiffrage.num }}/{{ partition().chiffrage.den }}</span>
+        <span class="muted">♩ = {{ partition().tempo }}</span>
+        <span class="muted">{{ 'partition.nbMesures' | translate: { n: nbMesures() } }}</span>
+        <span class="muted">{{ 'partition.niveau' | translate: { n: partition().niveau } }}</span>
+        <span class="muted">{{ dureeTotale() }}</span>
+    </div>
+
+    @if (tonaliteOuverte()) {
+        <div class="pop-fond" (click)="tonaliteOuverte.set(false)"></div>
+        <div class="pop" role="dialog" [attr.aria-label]="'labels.tonalite' | translate">
+            <!-- Où le réglage s'applique : tout le morceau, ou à partir de la mesure courante. -->
+            <div class="eyebrow">{{ 'partition.portee' | translate }}</div>
+            <div class="chips">
+                <button type="button" class="chip" [class.on]="!changementIci()"
+                        (click)="changementIci.set(false)">{{ 'partition.porteeMorceau' | translate }}</button>
+                <button type="button" class="chip" [class.on]="changementIci()"
+                        [disabled]="mesureCourante() === 0"
+                        (click)="changementIci.set(true)">{{ 'partition.porteeIci' | translate: { n: numeroMesureCourante() } }}</button>
+            </div>
+
+            <div class="eyebrow">{{ 'labels.fondamentale' | translate }}</div>
+            <div class="chips">
+                @for (l of lettres; track l) {
+                    <button type="button" class="chip note" [class.on]="tonalite().tonique === l"
+                            (click)="setTonique(l)">{{ nomLettre(l) }}</button>
+                }
+                <span class="spacer"></span>
+                @for (a of alterations; track a.label) {
+                    @if (a.v !== 'n') {
+                        <button type="button" class="chip alt" [class.on]="tonalite().alt === a.v"
+                                (click)="setAltTonique(a.v)">{{ a.label }}</button>
+                    }
+                }
+            </div>
+
+            <div class="eyebrow">{{ 'partition.mode' | translate }}</div>
+            <div class="chips">
+                <button type="button" class="chip" [class.on]="tonalite().mode === 'majeur'"
+                        (click)="setMode('majeur')">{{ 'partition.modes.majeur' | translate }}</button>
+                <button type="button" class="chip" [class.on]="tonalite().mode === 'mineur'"
+                        (click)="setMode('mineur')">{{ 'partition.modes.mineur' | translate }}</button>
+            </div>
+
+            <div class="eyebrow">{{ 'partition.chiffrage' | translate }}</div>
+            <div class="chips">
+                @for (c of [{ n: 4, d: 4 }, { n: 3, d: 4 }, { n: 2, d: 4 }, { n: 6, d: 8 }, { n: 2, d: 2 }]; track c.n + '/' + c.d) {
+                    <button type="button" class="chip"
+                            [class.on]="chiffrage().num === c.n && chiffrage().den === c.d"
+                            (click)="setChiffrage(c.n, c.d)">{{ c.n }}/{{ c.d }}</button>
+                }
+            </div>
+
+            <div class="eyebrow">{{ 'partition.cles' | translate }}</div>
+            @for (main of mains2; track main) {
+                <div class="chips">
+                    <span class="muted cle-main">{{ 'partition.cleMain.' + main | translate }}</span>
+                    @for (c of clesProposees; track c) {
+                        <button type="button" class="chip" [class.on]="cle(main) === c"
+                                (click)="setCle(main, c)">{{ 'partition.clesNoms.' + c | translate }}</button>
+                    }
+                </div>
+            }
+
+            @if (changementCourant()) {
+                <p class="muted armure-aide">
+                    {{ 'partition.changementPose' | translate }}
+                    <button type="button" class="lien" (click)="retirerChangement()">{{ 'partition.retirerChangement' | translate }}</button>
+                </p>
+            }
+            <p class="muted armure-aide">
+                {{ 'partition.armureAide' | translate: { n: arm().lettres.length, alt: arm().alt === '#' ? '♯' : '♭' } }}
+            </p>
+            <p class="muted armure-aide">{{ 'partition.changementAide' | translate }}</p>
+        </div>
+    }
+</div>
+
+<div class="wrap">
+
+    <!-- Barre de transport. Pendant la lecture, elle se colle en haut et ne garde que Pause. -->
+    <div class="card-s transport" #barreHaut>
+        <button type="button" class="chip play" [class.stop]="enLecture() || enEntrainement()" (click)="lire()">
+            {{ libelleLecture() | translate }}
+        </button>
+        @if (concentre()) {
+            <!-- Le titre disparaît avec l'en-tête : il se rappelle ici, avec de quoi se situer. -->
+            <span class="rappel" [class.exercice]="enEntrainement()">
+                <span class="strong titre-vu">{{ partition().titre }}</span>
+                @if (partition().auteur) { <span class="accent-ink">{{ partition().auteur }}</span> }
+                <span class="mono muted">♩ = {{ partition().tempo }}</span>
+                @if (entrainement(); as e) {
+                    <!-- En exercice, ce qui situe est l'attaque à jouer, pas le numéro de mesure. -->
+                    <span class="entrainement" role="status" aria-live="polite" [class.faux]="fausseNote() !== null">
+                        <strong>{{ 'partition.entrainement.aJouer' | translate: { notes: nomsAJouer() } }}</strong>
+                        <span class="muted"> · {{ e.i + 1 }} / {{ e.attaques.length }}</span>
+                        @if (e.fautes) {
+                            <span class="muted"> · {{ 'partition.entrainement.fautes' | translate: { n: e.fautes } }}</span>
+                        }
+                        @if (fausseNote(); as f) {
+                            <span class="fausse"> · {{ 'partition.entrainement.fausse' | translate: { note: nomMidiOctave(f) } }}</span>
+                        }
+                    </span>
+                } @else {
+                    <span class="mono muted">
+                        {{ etiquetteMesureCourante() | translate: etiquetteMesureParams() }}
+                    </span>
+                }
+            </span>
+        }
+        @if (pleinEcranPossible()) {
+            <!-- Plein écran : jamais automatique, on le demande. Visible aussi en vue concentrée. -->
+            <button type="button" class="chip rond plein" [class.soft]="pleinEcran()"
+                    [attr.title]="(pleinEcran() ? 'partition.transport.quitterPleinEcran' : 'partition.transport.pleinEcran') | translate"
+                    [attr.aria-label]="(pleinEcran() ? 'partition.transport.quitterPleinEcran' : 'partition.transport.pleinEcran') | translate"
+                    [attr.aria-pressed]="pleinEcran()" (click)="basculerPleinEcran()">{{ pleinEcran() ? '✕' : '⛶' }}</button>
+        }
+        <button type="button" class="chip rond" [attr.aria-label]="'partition.transport.debut' | translate"
+                [attr.title]="'partition.transport.debut' | translate" (click)="reprendreAuDebut()">↺</button>
+        <button type="button" class="chip" [class.soft]="boucle()" (click)="boucle.set(!boucle())">
+            {{ 'partition.transport.boucle' | translate: { n: nbMesures() } }}
+        </button>
+        <button type="button" class="chip rond" [class.soft]="metronome()"
+                [attr.title]="'partition.transport.metronome' | translate"
+                [attr.aria-label]="'partition.transport.metronome' | translate"
+                (click)="metronome.set(!metronome())">𝅘𝅥</button>
+
+        <div class="tempo">
+            <button type="button" class="chip rond" (click)="setTempo(partition().tempo - 4)" aria-label="-">−</button>
+            <input type="range" min="40" max="200" step="1" [value]="partition().tempo"
+                   [attr.aria-label]="'partition.transport.tempo' | translate"
+                   (input)="setTempo($any($event.target).value)" />
+            <button type="button" class="chip rond" (click)="setTempo(partition().tempo + 4)" aria-label="+">+</button>
+            <span class="mono">{{ partition().tempo }} bpm</span>
+        </div>
+
+        <div class="mains">
+            <span class="pg-lbl">{{ 'partition.transport.mains' | translate }}</span>
+            @for (m of choixMains; track m) {
+                <button type="button" class="chip" [class.on]="mains() === m" (click)="mains.set(m)">
+                    {{ ('partition.mains.' + m) | translate }}
+                </button>
+            }
+        </div>
+    </div>
+
+    <!-- Carte partition : document, outils, état, portée -->
+    <div class="card-s partition-carte">
+
+        <div class="doc-row">
+            <!--
+              Le titre est affiché, non saisi : il se change dans la fenêtre d'enregistrement, où il
+              sert aussi de nom de fichier. Le grand titre de la page le montre déjà en entier.
+            -->
+            <span class="doc-titre">{{ partition().titre }}</span>
+            <span class="etat mono" [class.modifiee]="modifiee()">
+                {{ (modifiee() ? 'partition.doc.modifiee' : 'partition.doc.aJour') | translate }}
+            </span>
+            <span class="pousse"></span>
+
+            <!-- Créer n'est pas ouvrir : le bouton est dans la barre, devant « Ouvrir ». -->
+            <button type="button" class="chip" (click)="nouvelle()">{{ 'partition.stock.nouvelle' | translate }}</button>
+            <button type="button" class="chip" (click)="ouvrirOuvrir()">{{ 'partition.doc.ouvrir' | translate }}</button>
+
+            <!--
+              Bouton scindé : à gauche on enregistre ici, tout de suite, sans rien ouvrir ; la flèche
+              montre toutes les destinations. À jour, la gauche s'éteint et la flèche reste ouvrable —
+              sinon on ne pourrait plus enregistrer en fichier ce qu'on vient de sauver.
+            -->
+            <span class="scinde" role="group" [attr.aria-label]="'partition.doc.enregistrer' | translate">
+                <button type="button" class="chip on gauche" [disabled]="!modifiee()"
+                        [attr.title]="'partition.doc.enregistrerIciAide' | translate"
+                        (click)="enregistrer(partition().titre)">
+                    {{ 'partition.doc.enregistrer' | translate }}
+                </button>
+                <button type="button" class="chip on droite"
+                        [attr.aria-label]="'partition.doc.ouEnregistrer' | translate"
+                        [attr.title]="'partition.doc.ouEnregistrer' | translate"
+                        (click)="ouvrirEnregistrement()">
+                    <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+                        <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"
+                              stroke-linecap="round" />
+                    </svg>
+                </button>
+            </span>
+
+            <!--
+              Le fichier d'origine est resté attaché à la partition : on peut revenir
+              sur ce qu'on en a pris — les parties d'un MusicXML, les pistes d'un MIDI —
+              sans le ressortir ni refaire un scan.
+            -->
+            @if (autresParties()) {
+                <button type="button" class="chip"
+                        [attr.title]="(sourceEstMidi() ? 'partition.parties.changerPistesAide' : 'partition.parties.changerAide') | translate"
+                        (click)="revenirSurLaSource()">
+                    {{ (sourceEstMidi() ? 'partition.parties.changerPistes' : 'partition.parties.changer') | translate }}
+                </button>
+            }
+
+            <button type="button" class="chip" (click)="ouvrirPartage()">{{ 'partition.doc.partager' | translate }}</button>
+        </div>
+
+        <div class="etat-row">
+            <span class="pg-lbl">
+                {{ etiquetteMesureCourante() | translate: etiquetteMesureParams() }}
+            </span>
+            <!-- Barres de reprise de la mesure courante : |: à gauche, :| à droite, fins alternatives. -->
+            <span class="reprises" role="group" [attr.aria-label]="'partition.reprise.groupe' | translate">
+                <button type="button" class="chip petit mono" [class.on]="repriseCourante()?.ouvre"
+                        [attr.title]="'partition.reprise.ouvre' | translate"
+                        [attr.aria-pressed]="!!repriseCourante()?.ouvre"
+                        (click)="basculerReprise('ouvre')">|:</button>
+                <button type="button" class="chip petit mono" [class.on]="repriseCourante()?.ferme"
+                        [attr.title]="'partition.reprise.ferme' | translate"
+                        [attr.aria-pressed]="!!repriseCourante()?.ferme"
+                        (click)="basculerReprise('ferme')">:|</button>
+                @for (n of [1, 2]; track n) {
+                    <button type="button" class="chip petit"
+                            [class.on]="voltaCourante()?.numeros?.includes(n)"
+                            [attr.title]="'partition.reprise.volta' + n | translate"
+                            [attr.aria-pressed]="!!voltaCourante()?.numeros?.includes(n)"
+                            (click)="basculerVolta(n)">{{ n }}.</button>
+                }
+                @if (repriseCourante()?.ferme) {
+                    <label class="muted fois">
+                        {{ 'partition.reprise.fois' | translate }}
+                        <input type="number" min="2" max="32" class="champ-fois"
+                               [value]="repriseCourante()?.fois ?? 2"
+                               (change)="setFoisReprise(+$any($event.target).value)" />
+                    </label>
+                }
+            </span>
+            <!-- Ce qu'un import — fichier, MIDI ou photo — n'a pas pu reprendre -->
+            @if (rapportImport().length) {
+                <details class="rapport-import">
+                    <summary class="muted">
+                        {{ 'partition.xml.rapport' | translate }} · {{ rapportImport().length }}
+                    </summary>
+                    <ul class="kv-list rapport">
+                        @for (r of rapportImport(); track r) {
+                            <li class="muted">· {{ ('partition.import.' + r) | translate }}</li>
+                        }
+                    </ul>
+                    <button type="button" class="chip petit" (click)="oublierRapportImport()">
+                        {{ 'partition.doc.oublierRapport' | translate }}
+                    </button>
+                </details>
+            }
+
+            <!-- Après un scan : les mesures que la reconnaissance a probablement mal lues -->
+            @if (mesuresAVerifier().length) {
+                <span class="a-verifier" role="status">
+                    {{ 'partition.scan.aVerifier' | translate: { n: mesuresAVerifier().length } }}
+                    @for (m of mesuresMontrees(); track m) {
+                        <button type="button" class="chip petit" (click)="allerMesureNumero(m)">{{ m }}</button>
+                    }
+                    <button type="button" class="chip petit" (click)="mesuresAVerifier.set([])"
+                            [attr.aria-label]="'partition.scan.oublierDoute' | translate">×</button>
+                </span>
+            }
+            <!--
+              L'indication vive de l'exercice n'est pas ici : l'entraînement passe en vue
+              concentrée, qui masque cette ligne. Elle est dans le bloc « rappel » de la barre
+              collée. Restent le bilan, une fois l'exercice fini, et l'invitation à jouer.
+            -->
+            @if (bilanEntrainement(); as b) {
+                <span class="entrainement fini" role="status">{{ 'partition.entrainement.bilan' | translate: b }}</span>
+            } @else if (attendreMidi()) {
+                <span class="muted aide">{{ 'partition.entrainement.aide' | translate }}</span>
+            } @else {
+                <span class="muted aide">
+                    {{ 'partition.etat.aideLecture' | translate }}
+                </span>
+            }
+            <span class="pousse"></span>
+
+            @if (!guitare()) {
+                <button type="button" class="chip petit" [class.on]="doigtes()" (click)="doigtes.set(!doigtes())">
+                    {{ 'partition.aides.doigtes' | translate }}
+                </button>
+            }
+            <button type="button" class="chip petit" [class.on]="noms()" (click)="noms.set(!noms())">
+                {{ 'partition.aides.noms' | translate }}
+            </button>
+            <button type="button" class="chip petit" [class.on]="degres()" (click)="degres.set(!degres())">
+                {{ 'partition.aides.degres' | translate }}
+            </button>
+
+            <!--
+              Les deux portes de l'écriture, côte à côte : une mesure en grand, ou tout le morceau
+              en texte. « Texte » était dans la barre de document, où il n'était ni une entrée, ni
+              une sortie, ni un stockage.
+            -->
+            <button type="button" class="chip" (click)="ouvrirEditeur(mesureCourante())">
+                {{ 'partition.btnEditer' | translate }}
+            </button>
+            <button type="button" class="chip" (click)="ouvrirTexte()">
+                {{ 'partition.doc.editerTexte' | translate }}
+            </button>
+
+            <div class="groupe">
+                <button type="button" class="mini" (click)="zoom.set(zoom() > 0.7 ? zoom() - 0.1 : zoom())" aria-label="-">−</button>
+                <span class="mono">{{ (zoom() * 100).toFixed(0) }} %</span>
+                <button type="button" class="mini" (click)="zoom.set(zoom() < 1.6 ? zoom() + 0.1 : zoom())" aria-label="+">+</button>
+            </div>
+        </div>
+
+        <app-pt-portee [partition]="partition()" [lecture]="true"
+                       [numeroDebut]="decalageNumeros()" [decalageLevee]="decalageLeveePour(0)"
+                       [suivreMesure]="suivreMesure()" [margeHaut]="margeHaut()" [margeBas]="margeBas()"
+                       [selection]="selectionId()" [mesureActive]="mesureCourante()" [jouees]="jouees()"
+                       [doigtes]="doigtesVisibles()" [noms]="noms()" [degres]="degres()" [zoom]="zoom()"
+                       [portees]="porteesVisibles()"
+                       [nomDeNote]="nomHauteur" [degreDeNote]="degreHauteur"
+                       [etiquette]="etiquettePortee()"
+                       (mesureChoisie)="allerMesure($event)" (noteCliquee)="jouerNoteCliquee($event)" (ecouter)="ecouterNote($event)" />
+
+        @if (message(); as m) {
+            <p class="muted message" role="status">{{ m | translate }}</p>
+        }
+    </div>
+
+    <!-- Clavier et analyse. Pendant la lecture, l'instrument se fixe en bas de l'écran. -->
+    <div class="duo">
+        <div class="card-s instrument-carte" #barreBas>
+            <div class="carte-tete">
+                <span class="eyebrow">{{ 'partition.clavier.titre' | translate }}</span>
+                @if (etatSon(); as e) {
+                    <span class="mono muted etat-son"><i class="voyant"></i>{{ e | translate }}</span>
+                }
+            </div>
+            <div class="carte-tete instrument-row">
+                <div class="instrument" role="group" [attr.aria-label]="'partition.son.instrument' | translate">
+                    @for (i of instruments; track i) {
+                        <button type="button" [class.on]="!sonChoisi() && instrument() === i"
+                                [attr.aria-pressed]="!sonChoisi() && instrument() === i"
+                                (click)="choisirInstrument(i)">{{ ('partition.son.' + i) | translate }}</button>
+                    }
+                    @if (timbres().length) {
+                        <select class="mes-sons" [class.on]="!!sonChoisi()" [attr.aria-label]="'partition.son.mesSons' | translate"
+                                [title]="'partition.son.mesSonsAide' | translate"
+                                (change)="choisirSon($any($event.target).value)">
+                            <option value="" [selected]="!sonChoisi()">{{ 'partition.son.mesSons' | translate }}</option>
+                            @for (s of timbres(); track s.id) {
+                                <option [value]="s.id" [selected]="s.id === sonChoisi()?.id">{{ s.name }}</option>
+                            }
+                        </select>
+                        <select class="mes-sons" [class.on]="!!sonGaucheChoisi()" [attr.aria-label]="'partition.son.mainGauche' | translate"
+                                [title]="'partition.son.mainGaucheAide' | translate"
+                                (change)="choisirSonGauche($any($event.target).value)">
+                            <option value="" [selected]="!sonGaucheChoisi()">{{ 'partition.son.mainGaucheMeme' | translate }}</option>
+                            @for (s of timbres(); track s.id) {
+                                <option [value]="s.id" [selected]="s.id === sonGaucheChoisi()?.id">{{ 'partition.son.mainGaucheSon' | translate: { name: s.name } }}</option>
+                            }
+                        </select>
+                    }
+                </div>
+                <div class="volumes" role="group" [attr.aria-label]="'partition.son.volumes' | translate"
+                     [title]="'partition.son.volumesAide' | translate">
+                    @for (main of mainsVolume; track main) {
+                        <label class="volume">
+                            <span>{{ ('partition.son.volume.' + main) | translate }}</span>
+                            <input type="range" min="0" [max]="volumeMax" step="0.05" [value]="volume(main)"
+                                   [attr.aria-valuetext]="pourcent(main)"
+                                   (change)="reglerVolume(main, +$any($event.target).value)"
+                                   (dblclick)="reglerVolume(main, 1)" />
+                            <span class="mono muted valeur">{{ pourcent(main) }}</span>
+                        </label>
+                    }
+                </div>
+                @if (evenementSelectionne(); as s) {
+                    <span class="muted">
+                        {{ 'partition.clavier.resume' | translate: { main: ('partition.mains.' + s.main) | translate,
+                                                                     note: nomIntl(hauteurSelectionnee()) } }}
+                    </span>
+                }
+            </div>
+            @if (guitare()) {
+                <app-manche [notes]="notesManche()" [selection]="midiSelection()" [audioId]="source"
+                            [nom]="nomMidiCourt" [nomComplet]="nomMidiOctave"
+                            [etiquette]="'partition.manche.aria' | translate" />
+                <div class="legende muted">
+                    <span><i class="pastille lue rond"></i>{{ 'partition.clavier.noteLue' | translate }}</span>
+                    <span><i class="pastille tenue rond"></i>{{ 'partition.clavier.tenue' | translate }}</span>
+                    <span><i class="pastille autre rond"></i>{{ 'partition.manche.autres' | translate }}</span>
+                </div>
+            } @else {
+                <!-- En lecture, le clavier montre toute l'étendue du morceau : les touches s'ajustent. -->
+                <app-clavier [touches]="clavier()" size="compact" [centered]="true" [audioId]="source"
+                             [ajuster]="concentre()" [lit]="estLit" labels="white" [tooltips]="true" />
+                <div class="legende muted">
+                    <span><i class="pastille lue"></i>{{ 'partition.clavier.noteLue' | translate }}</span>
+                    <span><i class="pastille tenue"></i>{{ 'partition.clavier.tenue' | translate }}</span>
+                </div>
+            }
+        </div>
+
+        <div class="card-s panneau">
+            <span class="eyebrow">{{ 'partition.panneau.titre' | translate }}</span>
+            @if (evenementSelectionne(); as s) {
+                <div class="note-tete">
+                    <span class="gros">
+                        {{ hauteurSelectionnee() ? nomHauteur(hauteurSelectionnee()!) : ('partition.panneau.silence' | translate) }}
+                    </span>
+                    <span class="mono accent-ink">{{ nomIntl(hauteurSelectionnee()) }}</span>
+                    <span class="mono muted">{{ dureeLisible(s.e) }}</span>
+                </div>
+
+                @if (notesDeLaSelection().length > 1) {
+                    <p class="muted accord-notes">
+                        {{ 'partition.panneau.accord' | translate }}
+                        @for (n of notesDeLaSelection(); track $index) {
+                            <span [class.strong]="n.visee">{{ nomHauteur(n.h) }}{{ n.h.octave }}</span>@if (!$last) {<span> · </span>}
+                        }
+                    </p>
+                }
+
+                <ul class="kv-list accord">
+                    @for (n of accordTenu(); track n.midi) {
+                        <li [class.moi]="n.moi">
+                            <span class="mono degre">{{ n.fn }}</span>
+                            <span class="strong">{{ nomMidi(n.midi) }}</span>
+                            <span class="muted">{{ ('solfege.fonctionNote.' + n.fn) | translate }}</span>
+                        </li>
+                    }
+                </ul>
+
+                @if (guitare()) {
+                    @if (placesSelection(); as pl) {
+                        <div class="sur-manche">
+                            <span class="eyebrow">{{ 'partition.manche.titre' | translate }}</span>
+                            @if (pl.montree; as m) {
+                                <p class="montree">
+                                    <span class="strong">{{ (m.case === 0 ? 'partition.manche.vide' : 'partition.manche.case')
+                                        | translate: { corde: ordinal(m.corde), case: m.case } }}</span>
+                                    <span class="muted">{{ 'partition.manche.montree' | translate }}</span>
+                                </p>
+                                @if (pl.autres.length) {
+                                    <p class="muted autres">
+                                        {{ 'partition.manche.aussi' | translate }}
+                                        @for (a of pl.autres; track a.corde) {
+                                            <span>{{ (a.case === 0 ? 'partition.manche.vide' : 'partition.manche.case')
+                                                | translate: { corde: ordinal(a.corde), case: a.case } }}</span>@if (!$last) {<span> · </span>}
+                                        }
+                                    </p>
+                                }
+                            } @else {
+                                <p class="muted autres">{{ ('partition.manche.hors.' + pl.hors) | translate }}</p>
+                            }
+                        </div>
+                    }
+                }
+
+                <div class="actions">
+                    <button type="button" class="chip on" (click)="ecouterMesure()">
+                        {{ 'partition.panneau.ecouterMesure' | translate }}
+                    </button>
+                    @if (!guitare()) {
+                        <span class="pg-lbl">{{ 'partition.panneau.doigte' | translate }}</span>
+                        @for (d of [1, 2, 3, 4, 5]; track d) {
+                            <button type="button" class="mini" [class.on]="s.e.doigte === d" (click)="choisirDoigte(d)">{{ d }}</button>
+                        }
+                    }
+                </div>
+            } @else {
+                <p class="muted vide">{{ 'partition.panneau.aucune' | translate }}</p>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Réglages -->
+<div class="wrap reglages">
+
+    <div class="opt-row">
+        <div class="eyebrow">{{ 'partition.reglages.portees' | translate }}</div>
+        <div class="chips">
+            @for (v of portees; track v) {
+                <button type="button" class="chip" [class.on]="affichagePortees() === v" (click)="affichagePortees.set(v)">
+                    {{ ('partition.portees.' + v) | translate }}
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="opt-row">
+        <div class="eyebrow">{{ 'partition.reglages.vitesse' | translate }}</div>
+        <div class="chips">
+            @for (v of vitesses; track v) {
+                <button type="button" class="chip" [class.on]="vitesse() === v" (click)="vitesse.set(v)">
+                    {{ v * 100 }} %
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="opt-row">
+        <div class="eyebrow">{{ 'partition.reglages.aides' | translate }}</div>
+        <div class="chips">
+            @if (!guitare()) {
+                <button type="button" class="chip" [class.on]="doigtes()" (click)="doigtes.set(!doigtes())">
+                    {{ 'partition.aides.doigtes' | translate }}
+                </button>
+            }
+            <button type="button" class="chip" [class.on]="noms()" (click)="noms.set(!noms())">
+                {{ 'partition.aides.noms' | translate }}
+            </button>
+            <button type="button" class="chip" [class.on]="degres()" (click)="degres.set(!degres())">
+                {{ 'partition.aides.degres' | translate }}
+            </button>
+            <button type="button" class="chip" [class.on]="suivi()" (click)="suivi.set(!suivi())">
+                {{ 'partition.aides.suivi' | translate }}
+            </button>
+            <button type="button" class="chip" [class.on]="attendreMidi()" [attr.aria-pressed]="attendreMidi()"
+                    [disabled]="midi.etat() === 'non-supporte'"
+                    [attr.title]="(midi.etat() === 'non-supporte' ? 'midi.nonSupporteAide' : 'partition.aides.attendreMidiAide') | translate"
+                    (click)="basculerAttendreMidi()">
+                {{ 'partition.aides.attendreMidi' | translate }}
+            </button>
+        </div>
+    </div>
+</div>
+
+<!--
+  La partition sur papier. Hors écran en permanence, elle n'est calculée qu'à la demande, et le
+  navigateur n'imprime qu'elle : le composant se déplace sous <body>, hors de <app-root>.
+  Elle est ici, et non dans une fenêtre, pour que `viewChild` la trouve toujours.
+-->
+<app-pt-impression #impression [partition]="partition()" [titre]="partition().titre"
+                   [sousTitre]="sousTitreImpression()" [auteur]="partition().auteur"
+                   [mention]="'MyPianoTool'"
+                   [motPage]="'partition.impr.page' | translate"
+                   [motMesures]="'partition.impr.mesures' | translate"
+                   [format]="pdfFormat()" [orientation]="pdfOrientation()"
+                   [doigtes]="pdfDoigtes()" [noms]="pdfNoms()" [degres]="pdfDegres()"
+                   [portees]="porteesVisibles()" [numeroDebut]="decalageNumeros()"
+                   [decalageLevee]="decalageLeveePour(0)"
+                   [nomDeNote]="nomHauteur" [degreDeNote]="degreHauteur" />
+
+<!-- Fenêtre d'édition d'une mesure : les outils, la mesure en grand, le contexte -->
+<ng-template #tplEditeur let-modal>
+    <div class="modal-header">
+        <div>
+            <div class="eyebrow">{{ 'partition.editeur.surtitre' | translate }}</div>
+            <h2 class="modal-title">
+                {{ 'partition.etat.mesure' | translate: { i: (mesureEditee() ?? 0) + 1, n: nbMesures() } }}
+            </h2>
+        </div>
+        <button type="button" class="btn-close" [attr.aria-label]="'partition.editeur.fermer' | translate"
+                (click)="modal.dismiss()"></button>
+    </div>
+
+    <div class="modal-body editeur">
+
+        <div class="outils-row">
+            <span class="pg-lbl">{{ 'partition.ecrire.titre' | translate }}</span>
+
+            <button type="button" class="outil" [class.on]="outil() === 'selection'"
+                    [attr.title]="'partition.ecrire.selection' | translate"
+                    [attr.aria-label]="'partition.ecrire.selection' | translate"
+                    (click)="outil.set('selection')">➤</button>
+
+            <span class="sep"></span>
+
+            @for (f of figures; track f) {
+                <button type="button" class="outil figure" [class.on]="outil() !== 'silence' && figure() === f"
+                        [attr.title]="('partition.figures.' + f) | translate"
+                        [attr.aria-label]="('partition.figures.' + f) | translate"
+                        (click)="choisirFigure(f)">
+                    <svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true">
+                        <ellipse cx="8" cy="21" rx="6.2" ry="4.6" transform="rotate(-20 8 21)"
+                                 [attr.fill]="f === 'ronde' || f === 'blanche' ? 'none' : 'currentColor'"
+                                 stroke="currentColor" stroke-width="1.6" />
+                        @if (f !== 'ronde') {
+                            <line x1="14" y1="20" x2="14" y2="3" stroke="currentColor" stroke-width="1.5" />
+                        }
+                        @if (f === 'croche' || f === 'double') {
+                            <path d="M14 3 c5 3 6 7 4 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                        }
+                        @if (f === 'double') {
+                            <path d="M14 9 c5 3 6 7 4 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                        }
+                    </svg>
+                </button>
+            }
+
+            <button type="button" class="outil" [class.on]="points() > 0"
+                    [attr.title]="'partition.ecrire.point' | translate"
+                    [attr.aria-label]="'partition.ecrire.point' | translate" (click)="basculerPoint()">♩.</button>
+
+            <button type="button" class="outil" [class.on]="outil() === 'silence'"
+                    [attr.title]="'partition.ecrire.silence' | translate"
+                    [attr.aria-label]="'partition.ecrire.silence' | translate"
+                    (click)="outil.set('silence')">𝄽</button>
+
+            <button type="button" class="outil" [class.on]="nolet()"
+                    [attr.title]="'partition.ecrire.nolet' | translate"
+                    [attr.aria-label]="'partition.ecrire.nolet' | translate" (click)="basculerNolet()">3</button>
+
+            <button type="button" class="outil" [class.on]="estLiee()" [disabled]="!selection()"
+                    [attr.title]="'partition.ecrire.liaison' | translate"
+                    [attr.aria-label]="'partition.ecrire.liaison' | translate" (click)="basculerLiaison()">
+                <svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true">
+                    <path d="M3 18 Q11 26 19 18" fill="none" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+            </button>
+
+            <span class="sep"></span>
+
+            @for (a of alterations; track a.label) {
+                <button type="button" class="outil" [class.on]="alteration() === a.v"
+                        [attr.title]="('partition.alterations.' + a.v) | translate"
+                        [attr.aria-label]="('partition.alterations.' + a.v) | translate"
+                        (click)="choisirAlteration(a.v)">{{ a.label }}</button>
+            }
+
+            <span class="pousse"></span>
+
+            <button type="button" class="outil" [disabled]="!selection()"
+                    [attr.title]="'partition.ecrire.effacer' | translate"
+                    [attr.aria-label]="'partition.ecrire.effacer' | translate" (click)="effacerSelection()">🗑</button>
+            <button type="button" class="outil" [class.on]="outil() === 'gomme'"
+                    [attr.title]="'partition.ecrire.gomme' | translate"
+                    [attr.aria-label]="'partition.ecrire.gomme' | translate"
+                    (click)="outil.set(outil() === 'gomme' ? 'note' : 'gomme')">
+                <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                    <path d="M3 16 L9 16 L18.5 6.5 a2 2 0 0 0 0-2.8 l-2.7-2.7 a2 2 0 0 0-2.8 0 L3.5 10.5 a2 2 0 0 0 0 2.8 Z"
+                          fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <line x1="9" y1="16" x2="19" y2="16" stroke="currentColor" stroke-width="1.6" />
+                    <line x1="10.2" y1="4.2" x2="16.6" y2="10.6" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+            </button>
+            <button type="button" class="outil" [disabled]="!peutAnnuler()"
+                    [attr.title]="'partition.ecrire.annuler' | translate"
+                    [attr.aria-label]="'partition.ecrire.annuler' | translate" (click)="annuler()">↶</button>
+            <button type="button" class="outil" [disabled]="!peutRetablir()"
+                    [attr.title]="'partition.ecrire.retablir' | translate"
+                    [attr.aria-label]="'partition.ecrire.retablir' | translate" (click)="retablir()">↷</button>
+            <button type="button" class="outil" [attr.title]="'partition.ecrire.ajouterMesure' | translate"
+                    [attr.aria-label]="'partition.ecrire.ajouterMesure' | translate" (click)="ajouterMesure()">+</button>
+        </div>
+
+        <div class="etat-row editeur-reglages">
+            @if (hauteurSelectionnee(); as h) {
+                <span class="pg-lbl note-vue">
+                    {{ nomHauteur(h) }}{{ h.octave }}
+                    <span class="muted">· {{ degreHauteur(h) }}</span>
+                </span>
+            }
+            <span class="muted aide">
+                @if (outil() === 'gomme') {
+                    <span class="aide-gomme">{{ 'partition.etat.aideGomme' | translate }}</span>
+                } @else if (effacable() && outil() !== 'selection') {
+                    <span class="aide-effacer">{{ 'partition.etat.aideEffacer' | translate }}</span>
+                } @else {
+                    {{ (outil() === 'selection' ? 'partition.etat.aideSelection' : 'partition.etat.aidePose')
+                        | translate: { figure: ('partition.figures.' + figure()) | translate } }}
+                }
+            </span>
+            <span class="pousse"></span>
+
+            <div class="groupe aimant">
+                <span class="pg-lbl petit">{{ 'partition.aimant.titre' | translate }}</span>
+                @for (gr of grilles; track gr) {
+                    <button type="button" class="mini" [class.on]="grille() === gr"
+                            [attr.title]="('partition.aimant.' + gr) | translate"
+                            [attr.aria-label]="('partition.aimant.' + gr) | translate"
+                            (click)="grille.set(gr)">{{ libellesGrille[gr] }}</button>
+                }
+            </div>
+
+            <div class="groupe">
+                <button type="button" class="mini" [class.on]="voixActive() === 1" (click)="voixActive.set(1)">
+                    {{ 'partition.etat.voix' | translate: { n: 1 } }}
+                </button>
+                <button type="button" class="mini" [class.on]="voixActive() === 2" (click)="voixActive.set(2)">
+                    {{ 'partition.etat.voix' | translate: { n: 2 } }}
+                </button>
+            </div>
+
+            <button type="button" class="chip petit" (click)="ecouterMesure()">
+                {{ 'partition.panneau.ecouterMesure' | translate }}
+            </button>
+        </div>
+
+        <div class="editeur-corps">
+            <button type="button" class="nav-mesure" [disabled]="(mesureEditee() ?? 0) === 0"
+                    [attr.title]="'partition.editeur.precedente' | translate"
+                    [attr.aria-label]="'partition.editeur.precedente' | translate"
+                    (click)="allerMesure((mesureEditee() ?? 0) - 1)">‹</button>
+
+            <div class="editeur-portee">
+                @if (vueEditeur(); as vue) {
+                    <app-pt-portee [partition]="vue" [figure]="figure()"
+                                   [duree]="dureeFigure()" [grille]="grille()" [nolet]="nolet()"
+                                   [nomFigure]="('partition.figures.' + figure()) | translate"
+                                   [motAccord]="'partition.etat.accord' | translate"
+                                   [voixActive]="voixActive()" [outil]="outil()" [selection]="selectionId()"
+                                   [mesuresParSysteme]="1" [numeroDebut]="(mesureEditee() ?? 0) + decalageNumeros()" [finale]="false"
+                                   [decalageLevee]="decalageLeveePour(mesureEditee() ?? 0)"
+                                   [jouees]="jouees()" [doigtes]="doigtesVisibles()" [noms]="noms()" [degres]="degres()"
+                                   [portees]="porteesVisibles()"
+                                   [nomDeNote]="nomHauteur" [degreDeNote]="degreHauteur"
+                                   [etiquette]="etiquettePortee()"
+                                   [effacable]="effacable()"
+                                   (poser)="poserEnEdition($event)" (effacer)="effacerPosee($event)"
+                                   (choisir)="selection.set($event)"
+                                   (glisser)="glisser($event)" (glisserFin)="finGlissement()"
+                                   (ecouter)="ecouterNote($event)" />
+                }
+            </div>
+
+            <button type="button" class="nav-mesure" [disabled]="(mesureEditee() ?? 0) >= nbMesures() - 1"
+                    [attr.title]="'partition.editeur.suivante' | translate"
+                    [attr.aria-label]="'partition.editeur.suivante' | translate"
+                    (click)="allerMesure((mesureEditee() ?? 0) + 1)">›</button>
+        </div>
+
+        <div class="editeur-bande">
+            <div class="eyebrow">{{ 'partition.editeur.contexte' | translate }}</div>
+            <app-pt-portee [partition]="vueBande()" [lecture]="true"
+                           [mesureActive]="(mesureEditee() ?? 0) - debutBande()"
+                           [numeroDebut]="debutBande() + decalageNumeros()" [finale]="false"
+                           [decalageLevee]="decalageLeveePour(debutBande())"
+                           [mesuresParSysteme]="5" [selection]="selectionId()"
+                           [portees]="porteesVisibles()" [zoom]="0.8"
+                           [etiquette]="'partition.editeur.contexte' | translate"
+                           (mesureChoisie)="allerMesure(debutBande() + $event)" />
+        </div>
+    </div>
+</ng-template>
+
+<!--
+  Fenêtre « Ouvrir » : les quatre provenances d'une partition dans un seul endroit. Avant, chacune
+  avait sa fenêtre — « Mes partitions », « MusicXML », « Scanner », « Lecteur MIDI » — et trois
+  d'entre elles savaient ouvrir un fichier. Le rail les range par provenance, pas par format.
+-->
+<!--
+  Choix des parties d'un MusicXML. Le site ne grave que deux portées : un fichier à
+  plusieurs instruments — orchestre, chant-piano, parties séparées, ou une page
+  scannée dont Audiveris a coupé la grande portée — demande qu'on désigne ce qu'on
+  reprend. La proposition cochée d'avance est celle du choix automatique (piano,
+  puis instrument, puis voix) ; l'aperçu est un vrai import des premières mesures,
+  donc exactement ce qu'« Ouvrir » donnera.
+-->
+<ng-template #tplParties>
+    @if (choixAnalyse(); as a) {
+        <div class="rule-box choix-parties">
+            <div class="eyebrow">{{ 'partition.parties.titre' | translate }}</div>
+            <p class="muted">{{ 'partition.parties.aide' | translate }}</p>
+
+            <ul class="ouvrir-liste parties-liste">
+                @for (p of a.parties; track p.id) {
+                    <li>
+                        <button type="button" class="ouvrir-ligne" [class.on]="rangPartie(p.id) > 0"
+                                [attr.aria-pressed]="rangPartie(p.id) > 0" (click)="basculerPartie(p.id)">
+                            <span class="ligne-titre">
+                                {{ p.nom || ('partition.parties.partie' | translate: { n: $index + 1 }) }}
+                                @if (rangPartie(p.id); as rang) {
+                                    <span class="chip petit on">
+                                        {{ (rang === 1 ? 'partition.parties.droite' : 'partition.parties.gauche') | translate }}
+                                    </span>
+                                }
+                            </span>
+                            <span class="sub mono muted">
+                                {{ 'partition.parties.resume' | translate: { mesures: p.mesures, notes: p.notes } }}
+                                · {{ ('partition.parties.genres.' + p.genre) | translate }}
+                                @for (c of p.cles; track c) { · {{ 'partition.clesNoms.' + c | translate }} }
+                                @if (p.portees > 1) { · {{ 'partition.parties.deuxPortees' | translate }} }
+                                @if (p.paroles) { · {{ 'partition.parties.paroles' | translate }} }
+                            </span>
+                        </button>
+                    </li>
+                }
+            </ul>
+
+            @if (apercuChoix(); as vue) {
+                <div class="eyebrow">{{ 'partition.parties.apercuTitre' | translate }}</div>
+                <!-- Les deux portées toujours montrées : un aperçu qui cache une main ne sert à rien -->
+                <app-pt-portee [partition]="vue" [lecture]="true" [doigtes]="false"
+                               [etiquette]="'partition.parties.apercuTitre' | translate" />
+            } @else {
+                <p class="muted" role="alert">{{ 'partition.parties.apercuImpossible' | translate }}</p>
+            }
+
+            <div class="ouvrir-pied">
+                <span class="sub mono muted">
+                    @if (choixCochees().length > 1) {
+                        {{ 'partition.parties.deuxMains' | translate }}
+                    } @else {
+                        {{ 'partition.parties.uneSeule' | translate }}
+                    }
+                </span>
+                <span class="pousse"></span>
+                <button type="button" class="chip" (click)="abandonnerChoixParties()">
+                    {{ 'partition.texte.annuler' | translate }}
+                </button>
+                <button type="button" class="chip on" [disabled]="!choixCochees().length"
+                        (click)="appliquerChoixParties()">
+                    {{ 'partition.ouvrir.commePartition' | translate }}
+                </button>
+            </div>
+        </div>
+    }
+</ng-template>
+
+<!-- « Reprendre une autre partie », depuis la page : la même liste, dans sa fenêtre. -->
+<ng-template #tplChangerPartie let-modal>
+    <div class="modal-header">
+        <div>
+            <div class="eyebrow">{{ 'partition.parties.surtitre' | translate }}</div>
+            <h2 class="modal-title">{{ 'partition.parties.titre' | translate }}</h2>
+        </div>
+        <button type="button" class="btn-close" [attr.aria-label]="'partition.ouvrir.fermer' | translate"
+                (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body">
+        @if (modifiee()) {
+            <p class="muted" role="alert">{{ 'partition.parties.ecrasement' | translate }}</p>
+        }
+        <ng-container [ngTemplateOutlet]="tplParties" />
+    </div>
+</ng-template>
+
+<ng-template #tplOuvrir let-modal>
+    <div class="modal-header">
+        <div>
+            <div class="eyebrow">{{ 'partition.ouvrir.surtitre' | translate }}</div>
+            <h2 class="modal-title">{{ 'partition.ouvrir.titre' | translate }}</h2>
+        </div>
+        <button type="button" class="btn-close" [attr.aria-label]="'partition.ouvrir.fermer' | translate"
+                (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body ouvrir-corps">
+
+        <nav class="ouvrir-rail" [attr.aria-label]="'partition.ouvrir.sources' | translate">
+            <button type="button" class="rail-item" [class.on]="sourceOuvrir() === 'partitions'"
+                    [attr.aria-current]="sourceOuvrir() === 'partitions'" (click)="choisirSource('partitions')">
+                <span>{{ 'partition.ouvrir.mesPartitions' | translate }}</span>
+                <span class="sub mono">{{ stock.partitions().length }}</span>
+            </button>
+            <button type="button" class="rail-item" [class.on]="sourceOuvrir() === 'exemples'"
+                    [attr.aria-current]="sourceOuvrir() === 'exemples'" (click)="choisirSource('exemples')">
+                <span>{{ 'partition.ouvrir.exemples' | translate }}</span>
+                <span class="sub mono">{{ catalogue.length }}</span>
+            </button>
+            <span class="rail-sep"></span>
+            <button type="button" class="rail-item" [class.on]="sourceOuvrir() === 'fichier'"
+                    [attr.aria-current]="sourceOuvrir() === 'fichier'" (click)="choisirSource('fichier')">
+                <span>{{ 'partition.ouvrir.fichier' | translate }}</span>
+                <span class="sub mono">xml · mid</span>
+            </button>
+            <button type="button" class="rail-item" [class.on]="sourceOuvrir() === 'photo'"
+                    [attr.aria-current]="sourceOuvrir() === 'photo'" (click)="choisirSource('photo')">
+                <span>{{ 'partition.ouvrir.photo' | translate }}</span>
+                <span class="sub mono">{{ 'partition.ouvrir.sousPhoto' | translate }}</span>
+            </button>
+        </nav>
+
+        <section class="ouvrir-pan">
+            @switch (sourceOuvrir()) {
+
+                <!-- 1. Ce que l'utilisateur a enregistré dans ce navigateur -->
+                @case ('partitions') {
+                    <p class="muted">{{ 'partition.stock.aide' | translate }}</p>
+                    <app-pt-partitions [partitions]="stock.partitions()" [disponible]="stock.disponible()"
+                                       [courant]="enregistreId()" [nomCourant]="partition().titre" [message]="message()"
+                                       (enregistrer)="enregistrer($event)" (copier)="enregistrerCopie($event)"
+                                       (ouvrir)="ouvrirPartition($event)"
+                                       (supprimer)="supprimer($event)" />
+                }
+
+                <!-- 2. Le catalogue fourni avec le site : il était en bas de page, dans les réglages -->
+                @case ('exemples') {
+                    <p class="muted">{{ 'partition.ouvrir.exemplesAide' | translate }}</p>
+                    <ul class="ouvrir-liste">
+                        @for (p of catalogue; track p.id) {
+                            <li>
+                                <button type="button" class="ouvrir-ligne" (click)="ouvrirDuCatalogue(p)">
+                                    <span class="ligne-titre">{{ titreCatalogue(p) }}</span>
+                                    <span class="sub mono muted">
+                                        {{ 'partition.niveau' | translate: { n: p.niveau } }}
+                                        · {{ 'partition.nbMesures' | translate: { n: p.mesures.length } }}
+                                        @if (p.auteur) { · {{ auteurCatalogue(p) }} }
+                                    </span>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                }
+
+                <!-- 3. Un fichier. Un MusicXML est déjà une partition ; un MIDI s'écoute d'abord. -->
+                @case ('fichier') {
+                    <div class="depot">
+                        <div class="depot-texte">
+                            @if (morceauMidi(); as m) {
+                                <div class="ligne-titre">{{ titreMidi() }}</div>
+                                <div class="sub mono muted">
+                                    MIDI · {{ 'partition.midi.nbNotes' | translate: { n: notesMidi().length } }}
+                                    · ♩ = {{ m.tempo }}@if (m.changementsTempo) { · {{ 'partition.midi.tempoVariable' | translate }} }
+                                </div>
+                            } @else {
+                                <div class="ligne-titre">{{ 'partition.ouvrir.deposer' | translate }}</div>
+                                <div class="sub mono muted">{{ 'partition.ouvrir.formats' | translate }}</div>
+                            }
+                        </div>
+                        <button type="button" class="chip" [class.on]="!morceauMidi()" (click)="fichier.click()">
+                            {{ (morceauMidi() ? 'partition.ouvrir.autreFichier' : 'partition.ouvrir.choisirFichier') | translate }}
+                        </button>
+                        <input #fichier type="file" hidden (change)="ouvrirFichier($event)"
+                               accept=".musicxml,.xml,.mxl,.mid,.midi,.kar,.rmi,audio/midi,audio/x-midi" />
+                    </div>
+
+                    @if (erreurMidi(); as e) {
+                        <p class="muted midi-erreur" role="alert">{{ e | translate }}</p>
+                    }
+
+                    <!-- Plusieurs instruments dans le fichier : on choisit avant d'ouvrir -->
+                    <ng-container [ngTemplateOutlet]="tplParties" />
+
+                    <!--
+                      L'ancien « Lecteur MIDI », replié ici : un MIDI ne dit pas ses durées écrites, donc
+                      on l'écoute et on règle l'arrondi avant d'en faire une partition.
+                    -->
+                    @if (morceauMidi(); as m) {
+                        <div class="rule-box ecoute">
+                            <div class="ecoute-tete">
+                                <div class="eyebrow">{{ 'partition.ouvrir.ecouterTitre' | translate }}</div>
+                                <span class="sub mono muted">{{ 'partition.ouvrir.ecouterAide' | translate }}</span>
+                            </div>
+
+                            <div class="midi-transport">
+                                <button type="button" class="chip play" [class.stop]="enLectureMidi()"
+                                        [disabled]="!notesMidi().length" (click)="lireMorceau()">
+                                    {{ (enLectureMidi() ? 'partition.transport.pause'
+                                        : positionMidi() > 0 ? 'partition.transport.reprendre' : 'partition.transport.lecture') | translate }}
+                                </button>
+                                <button type="button" class="chip rond" [attr.aria-label]="'partition.transport.debut' | translate"
+                                        [attr.title]="'partition.transport.debut' | translate" (click)="reprendreMidiAuDebut()">↺</button>
+                                <div class="midi-position">
+                                    <span class="mono">{{ temps(glisseMidi() ?? positionMidi()) }}</span>
+                                    <input type="range" min="0" [max]="m.duree" step="0.1" [value]="glisseMidi() ?? positionMidi()"
+                                           [attr.aria-label]="'partition.midi.position' | translate"
+                                           (input)="glisseMidi.set(+$any($event.target).value)"
+                                           (change)="chercherMidi($any($event.target).value)" />
+                                    <span class="mono muted">{{ temps(m.duree) }}</span>
+                                </div>
+                                <div class="midi-vitesse">
+                                    <span class="pg-lbl">{{ 'partition.midi.vitesse' | translate }}</span>
+                                    @for (v of vitessesMidi; track v) {
+                                        <button type="button" class="chip petit" [class.on]="vitesseMidi() === v"
+                                                (click)="choisirVitesseMidi(v)">{{ v * 100 }} %</button>
+                                    }
+                                </div>
+                            </div>
+
+                            @if (m.pistes.length > 1) {
+                                <div class="midi-pistes">
+                                    <span class="pg-lbl">{{ 'partition.midi.pistes' | translate }}</span>
+                                    @for (p of m.pistes; track p.index) {
+                                        <button type="button" class="chip petit" [class.on]="!p.percussions && pistesMidi().has(p.index)"
+                                                [disabled]="p.percussions" [attr.aria-pressed]="pistesMidi().has(p.index)"
+                                                (click)="basculerPisteMidi(p.index)">
+                                            {{ p.nom || ('partition.midi.piste' | translate: { n: p.index + 1 }) }}
+                                            <span class="muted">· {{ instrumentPiste(p) | translate }}</span>
+                                        </button>
+                                    }
+                                </div>
+                            }
+
+                            <app-clavier [touches]="clavierMidi()" size="compact" [centered]="true" [audioId]="sourceMidi"
+                                         [ajuster]="true" labels="root" [tooltips]="true" />
+                            <p class="muted midi-aide">{{ 'partition.midi.limites' | translate }}</p>
+                        </div>
+
+                        <div class="rule-box conversion">
+                            <div class="ecoute-tete">
+                                <div class="eyebrow">{{ 'partition.ouvrir.conversionTitre' | translate }}</div>
+                                <span class="sub mono muted">{{ 'partition.ouvrir.conversionAide' | translate }}</span>
+                            </div>
+                            <div class="midi-import">
+                                <span class="pg-lbl">{{ 'partition.midi.arrondi' | translate }}</span>
+                                @for (q of pasImport; track q) {
+                                    <button type="button" class="chip petit" [class.on]="pasImportMidi() === q"
+                                            (click)="pasImportMidi.set(q)">{{ ('partition.midi.pas.' + q) | translate }}</button>
+                                }
+                                <span class="spacer"></span>
+                                <button type="button" class="chip petit" [class.on]="trioletsMidi()" [attr.aria-pressed]="trioletsMidi()"
+                                        (click)="trioletsMidi.set(!trioletsMidi())">{{ 'partition.midi.triolets' | translate }}</button>
+                                <button type="button" class="chip petit" [class.on]="reprisesMidi()" [attr.aria-pressed]="reprisesMidi()"
+                                        [attr.title]="'partition.midi.reprisesAide' | translate"
+                                        (click)="reprisesMidi.set(!reprisesMidi())">{{ 'partition.midi.reprises' | translate }}</button>
+                            </div>
+                            <p class="muted midi-aide">{{ 'partition.midi.aideImport' | translate }}</p>
+                        </div>
+                    } @else {
+                        <p class="muted aide">{{ 'partition.ouvrir.xmlDirect' | translate }}</p>
+                    }
+
+                    <div class="ouvrir-pied">
+                        @if (modifiee()) {
+                            <span class="sub mono muted">{{ 'partition.ouvrir.ecrasement' | translate }}</span>
+                        }
+                        <span class="pousse"></span>
+                        <button type="button" class="chip" (click)="modal.dismiss()">{{ 'partition.texte.annuler' | translate }}</button>
+                        <button type="button" class="chip on" [disabled]="!morceauMidi() || !notesMidi().length"
+                                (click)="versPartition()">
+                            {{ 'partition.ouvrir.commePartition' | translate }}
+                        </button>
+                    </div>
+                }
+
+                <!-- 4. Une photo, reconnue par le service -->
+                @case ('photo') {
+                    @if (scan.disponible() === false) {
+                        <div class="rule-box">
+                            <div class="eyebrow">{{ 'partition.scan.indispoTitre' | translate }}</div>
+                            <p class="muted">{{ 'partition.scan.indispo' | translate }}</p>
+                        </div>
+                    } @else {
+                        <p class="muted">{{ 'partition.scan.aide' | translate }}</p>
+
+                        <div class="depot">
+                            <div class="depot-texte">
+                                @if (nomPhoto(); as n) {
+                                    <div class="ligne-titre">{{ n }}</div>
+                                    <div class="sub mono muted">
+                                        {{ (scanEnCours() ? 'partition.scan.enCours' : 'partition.scan.terminee') | translate }}
+                                        <!-- Un PDF : on dit combien de pages partent au moteur, le temps d'attente en dépend -->
+                                        @if ((scan.travail()?.pages ?? 1) > 1) {
+                                            · {{ 'partition.scan.pages' | translate: { n: scan.travail()?.pages } }}
+                                        }
+                                    </div>
+                                } @else {
+                                    <div class="ligne-titre">{{ 'partition.scan.choisir' | translate }}</div>
+                                    <div class="sub mono muted">{{ 'partition.scan.formats' | translate }}</div>
+                                }
+                            </div>
+                            <button type="button" class="chip" [class.on]="!nomPhoto()" [disabled]="scanEnCours()"
+                                    (click)="photo.click()">
+                                {{ (nomPhoto() ? 'partition.scan.recommencer' : 'partition.scan.choisir') | translate }}
+                            </button>
+                            <input #photo type="file" accept="image/*,.pdf" hidden (change)="scannerPhoto($event)" />
+                        </div>
+
+                        @if (scanEnCours()) {
+                            @let t = scan.travail();
+                            <div class="scan-progres">
+                                <div class="barre" role="progressbar" [attr.aria-valuemin]="0" [attr.aria-valuemax]="100"
+                                     [attr.aria-valuenow]="t?.progression ?? 0" [attr.aria-label]="t?.etape">
+                                    <span [style.width.%]="t?.progression ?? 0"></span>
+                                </div>
+                                <div class="muted mono">
+                                    {{ t?.etape }} · {{ t?.progression ?? 0 }} %
+                                    @if (t?.positionFile) {
+                                        · {{ 'partition.scan.file' | translate: { n: t?.positionFile } }}
+                                    }
+                                </div>
+                                <div class="chips">
+                                    <button type="button" class="chip" (click)="annulerScan()">
+                                        {{ 'partition.scan.annuler' | translate }}
+                                    </button>
+                                </div>
+                            </div>
+                        }
+
+                        @if (scanErreur(); as e) {
+                            <div class="rule-box erreur">
+                                <div class="eyebrow">{{ 'partition.scan.echecTitre' | translate }}</div>
+                                <p class="muted">{{ e | message }}</p>
+                            </div>
+                        }
+
+                        @if (scanResultat()) {
+                            @let t = scan.travail();
+                            @if (t?.rapport; as r) {
+                                <div class="rule-box">
+                                    <div class="eyebrow">{{ 'partition.scan.lu' | translate }}</div>
+                                    <p class="muted">
+                                        {{ 'partition.scan.resume' | translate: { mesures: r.mesures, notes: r.notes, accords: r.accords } }}
+                                        @if (r.chiffrage) { · {{ r.chiffrage }} }
+                                    </p>
+
+                                    @if (r.mesuresSuspectes.length) {
+                                        <div class="eyebrow">{{ 'partition.scan.douteTitre' | translate }}</div>
+                                        <p class="muted">{{ 'partition.scan.doute' | translate: { n: r.mesuresSuspectesTotal } }}</p>
+                                        <div class="chips mesures-suspectes">
+                                            @for (m of r.mesuresSuspectes; track m) {
+                                                <span class="chip petit">{{ m }}</span>
+                                            }
+                                            @if (r.mesuresSuspectesTotal > r.mesuresSuspectes.length) { <span class="muted">…</span> }
+                                        </div>
+                                    } @else {
+                                        <p class="muted">{{ 'partition.scan.toutesJustes' | translate }}</p>
+                                    }
+
+                                    @if (r.avertissements.length || t!.remarques.length) {
+                                        <ul class="kv-list rapport">
+                                            @for (a of r.avertissements; track a) { <li class="muted">· {{ a }}</li> }
+                                            @for (x of t!.remarques; track x) { <li class="muted">· {{ x }}</li> }
+                                        </ul>
+                                    }
+                                </div>
+
+                                @if (scan.apercu(); as img) {
+                                    <details class="scan-apercu">
+                                        <summary class="muted">{{ 'partition.scan.apercu' | translate }}</summary>
+                                        <img [src]="img" [alt]="'partition.scan.apercuAlt' | translate" />
+                                    </details>
+                                }
+                            }
+                        }
+
+                        @if (choixAnalyse()) {
+                            <!-- Le scan a plusieurs parties : son propre pied, avec l'aperçu -->
+                            <ng-container [ngTemplateOutlet]="tplParties" />
+                        } @else {
+                            <div class="ouvrir-pied">
+                                @if (scanResultat() && modifiee()) {
+                                    <span class="sub mono muted">{{ 'partition.scan.ecrasement' | translate }}</span>
+                                }
+                                <span class="pousse"></span>
+                                <button type="button" class="chip" (click)="modal.dismiss()">{{ 'partition.texte.annuler' | translate }}</button>
+                                <button type="button" class="chip on" [disabled]="!scanResultat()" (click)="appliquerScan()">
+                                    {{ 'partition.ouvrir.commePartition' | translate }}
+                                </button>
+                            </div>
+                        }
+                    }
+                }
+            }
+        </section>
+    </div>
+</ng-template>
+
+<!--
+  Fenêtre d'enregistrement. Un seul nom en haut, qui sert à la fois de titre dans « Mes
+  partitions » et de nom de fichier : c'est pourquoi le titre n'est plus éditable dans la barre.
+  En dessous, les destinations — ici, ou un format précis. « Exporter » n'existe plus : exporter,
+  c'est enregistrer dans un format.
+-->
+<ng-template #tplEnregistrer let-modal>
+    <div class="modal-header">
+        <div>
+            <div class="eyebrow">{{ 'partition.doc.enregistrer' | translate }}</div>
+            <h2 class="modal-title">{{ 'partition.enr.titre' | translate }}</h2>
+        </div>
+        <button type="button" class="btn-close" [attr.aria-label]="'partition.ouvrir.fermer' | translate"
+                (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body enr-corps">
+
+        <div class="enr-nom">
+            <label class="eyebrow" for="enr-champ-nom">{{ 'partition.enr.nom' | translate }}</label>
+            <input id="enr-champ-nom" class="enr-champ" [value]="nomEnregistrement()"
+                   (input)="nomEnregistrement.set($any($event.target).value)" />
+            <p class="muted aide">
+                {{ 'partition.enr.nomAide' | translate }}
+                <span class="mono">{{ nomFichierPropose() }}</span>
+            </p>
+        </div>
+
+        <div class="enr-groupe">
+            <div class="eyebrow">{{ 'partition.enr.ici' | translate }}</div>
+            <div class="chips">
+                <button type="button" class="chip on" (click)="ecraser()">{{ 'partition.enr.ecraser' | translate }}</button>
+                <button type="button" class="chip" (click)="copier()">{{ 'partition.enr.copie' | translate }}</button>
+            </div>
+            <p class="muted aide">
+                {{ (enregistreId() ? 'partition.enr.iciAide' : 'partition.enr.iciAidePremiere') | translate }}
+            </p>
+        </div>
+
+        <div class="enr-groupe">
+            <div class="eyebrow">{{ 'partition.enr.enFichier' | translate }}</div>
+            <div class="chips formats">
+                <button type="button" class="format" (click)="enregistrerFichier('musicxml')">
+                    <span class="format-nom">MusicXML</span><span class="sub mono">.musicxml</span>
+                </button>
+                <button type="button" class="format" (click)="enregistrerFichier('mxl')">
+                    <span class="format-nom">{{ 'partition.enr.mxl' | translate }}</span><span class="sub mono">.mxl</span>
+                </button>
+                <button type="button" class="format" (click)="enregistrerFichier('mid')">
+                    <span class="format-nom">MIDI</span><span class="sub mono">.mid</span>
+                </button>
+                <!--
+                  Le PDF n'est pas écrit par le site : il sort de l'impression du navigateur, qui
+                  sait « Enregistrer au format PDF ». D'où une fenêtre à lui, où se règle le papier.
+                -->
+                <button type="button" class="format" (click)="ouvrirImpression()">
+                    <span class="format-nom">{{ 'partition.impr.pdf' | translate }}</span>
+                    <span class="sub mono">.pdf</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <span class="sub mono muted pousse">{{ 'partition.enr.pied' | translate }}</span>
+        <button type="button" class="chip" (click)="modal.dismiss()">{{ 'partition.texte.annuler' | translate }}</button>
+    </div>
+</ng-template>
+
+<!--
+  Fenêtre d'impression. Le site ne fabrique pas le PDF : il met la partition en pages et laisse
+  le navigateur imprimer, ce qui donne un PDF vectoriel sans rien ajouter au site.
+-->
+<ng-template #tplImprimer let-modal>
+    <div class="modal-header">
+        <div>
+            <div class="eyebrow">{{ 'partition.impr.pdf' | translate }}</div>
+            <h2 class="modal-title">{{ 'partition.impr.titre' | translate }}</h2>
+        </div>
+        <button type="button" class="btn-close" [attr.aria-label]="'partition.ouvrir.fermer' | translate"
+                (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body">
+
+        <div class="opt-row">
+            <span class="pg-lbl">{{ 'partition.impr.papier' | translate }}</span>
+            <button type="button" class="chip" [class.on]="pdfFormat() === 'a4'"
+                    [attr.aria-pressed]="pdfFormat() === 'a4'" (click)="pdfFormat.set('a4')">A4</button>
+            <button type="button" class="chip" [class.on]="pdfFormat() === 'letter'"
+                    [attr.aria-pressed]="pdfFormat() === 'letter'" (click)="pdfFormat.set('letter')">Letter</button>
+            <span class="sep"></span>
+            <button type="button" class="chip" [class.on]="pdfOrientation() === 'portrait'"
+                    [attr.aria-pressed]="pdfOrientation() === 'portrait'"
+                    (click)="pdfOrientation.set('portrait')">{{ 'partition.impr.portrait' | translate }}</button>
+            <button type="button" class="chip" [class.on]="pdfOrientation() === 'paysage'"
+                    [attr.aria-pressed]="pdfOrientation() === 'paysage'"
+                    (click)="pdfOrientation.set('paysage')">{{ 'partition.impr.paysage' | translate }}</button>
+        </div>
+
+        <!-- Les aides du papier se choisissent ici : ce ne sont pas celles de l'écran. -->
+        <div class="opt-row">
+            <span class="pg-lbl">{{ 'partition.impr.aides' | translate }}</span>
+            <button type="button" class="chip" [class.on]="pdfDoigtes()" [attr.aria-pressed]="pdfDoigtes()"
+                    (click)="pdfDoigtes.set(!pdfDoigtes())">{{ 'partition.aides.doigtes' | translate }}</button>
+            <button type="button" class="chip" [class.on]="pdfNoms()" [attr.aria-pressed]="pdfNoms()"
+                    (click)="pdfNoms.set(!pdfNoms())">{{ 'partition.aides.noms' | translate }}</button>
+            <button type="button" class="chip" [class.on]="pdfDegres()" [attr.aria-pressed]="pdfDegres()"
+                    (click)="pdfDegres.set(!pdfDegres())">{{ 'partition.aides.degres' | translate }}</button>
+        </div>
+
+        <p class="muted aide">{{ resumePapier() }}</p>
+        <p class="muted aide">{{ 'partition.impr.aide' | translate }}</p>
+    </div>
+    <div class="modal-footer">
+        <span class="pousse"></span>
+        <button type="button" class="chip" (click)="modal.dismiss()">{{ 'partition.texte.annuler' | translate }}</button>
+        <button type="button" class="chip on" (click)="imprimer()">{{ 'partition.impr.lancer' | translate }}</button>
+    </div>
+</ng-template>
+
+<!-- Partage entre deux appareils du même réseau : QR code à montrer, QR code à lire, puis transfert -->
+<ng-template #tplPartage let-modal>
+    <div class="modal-header">
+        <div>
+            <div class="eyebrow">{{ 'partition.partage.surtitre' | translate }}</div>
+            <h2 class="modal-title">{{ 'partition.partage.titre' | translate }}</h2>
+        </div>
+        <button type="button" class="btn-close" [attr.aria-label]="'partition.editeur.fermer' | translate" (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body">
+        <app-pt-partage [partition]="partition()"
+                        (ouverte)="partitionRecue($event)" (termine)="modal.close()" />
+    </div>
+</ng-template>
+
+<!-- Modale Texte : la partition écrite en texte, et son aperçu gravé -->
+<ng-template #tplTexte let-modal>
+    @let lu = lectureTexte();
+    <div class="modal-header">
+        <div>
+            <div class="eyebrow">{{ 'partition.texte.surtitre' | translate }}</div>
+            <h2 class="modal-title">{{ 'partition.texte.titre' | translate }}</h2>
+        </div>
+        <button type="button" class="btn-close" [attr.aria-label]="'partition.editeur.fermer' | translate" (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body texte-corps">
+        <div class="chips onglets" role="tablist">
+            <button type="button" class="chip" role="tab" [class.on]="ongletTexte() === 'texte'"
+                    [attr.aria-selected]="ongletTexte() === 'texte'" (click)="choisirOngletTexte('texte')">
+                {{ 'partition.texte.ongletTexte' | translate }}
+                @if (lu.diagnostics.length) { <span class="sub mono nb-erreurs">{{ lu.diagnostics.length }}</span> }
+            </button>
+            <button type="button" class="chip" role="tab" [class.on]="ongletTexte() === 'partition'"
+                    [attr.aria-selected]="ongletTexte() === 'partition'" (click)="choisirOngletTexte('partition')">
+                {{ 'partition.texte.ongletPartition' | translate }}
+            </button>
+            <button type="button" class="chip" role="tab" [class.on]="ongletTexte() === 'aide'"
+                    [attr.aria-selected]="ongletTexte() === 'aide'" (click)="choisirOngletTexte('aide')">
+                {{ 'partition.texte.ongletAide' | translate }}
+            </button>
+        </div>
+
+        <!-- La zone reste dans la page quand l'onglet Partition est ouvert : curseur et défilement sont gardés. -->
+        <div class="onglet-texte" [hidden]="ongletTexte() !== 'texte'">
+            <textarea #zone class="zone-texte mono" spellcheck="false" autocapitalize="off" autocomplete="off"
+                      [attr.aria-label]="'partition.texte.titre' | translate"
+                      [value]="texte()" (input)="saisirTexte($any($event.target).value)"></textarea>
+            @if (lu.diagnostics.length) {
+                <ul class="erreurs">
+                    @for (d of lu.diagnostics; track $index) {
+                        <li>
+                            <button type="button" class="erreur" (click)="allerLigne(zone, d)">
+                                <span class="mono ligne">{{ 'partition.texte.ligne' | translate: { n: d.ligne } }}</span>
+                                {{ ('partition.texte.erreurs.' + d.cle) | translate: d.params }}
+                            </button>
+                        </li>
+                    }
+                </ul>
+            } @else {
+                <p class="muted ok">{{ 'partition.texte.aucuneErreur' | translate }}</p>
+            }
+            @if (pertesTexte().length) {
+                <div class="rule-box">
+                    <div class="eyebrow">{{ 'partition.texte.pertesTitre' | translate }}</div>
+                    <ul class="kv-list rapport">
+                        @for (r of pertesTexte(); track r) {
+                            <li class="muted">· {{ ('partition.texte.pertes.' + r) | translate }}</li>
+                        }
+                    </ul>
+                </div>
+            }
+            <p class="muted aide-texte">
+                {{ 'partition.texte.aide' | translate }}
+                <button type="button" class="lien" (click)="choisirOngletTexte('aide')">{{ 'partition.texte.ongletAide' | translate }}</button>
+            </p>
+        </div>
+
+        @if (ongletTexte() === 'aide') {
+            <div class="onglet-aide">
+                <section>
+                    <h3>{{ 'partition.texte.doc.structureTitre' | translate }}</h3>
+                    <p>{{ 'partition.texte.doc.structure' | translate }}</p>
+                    <pre class="exemple mono">titre: Hymne à la joie
+auteur: Beethoven
+tonalite: C
+chiffrage: 4/4
+tempo: 92
+niveau: 1
+
+Mesure 1
+ MD: E4:4&#64;3 E4:4&#64;3 F4:4&#64;4 G4:4&#64;5
+ MG: C3+G3:1
+
+Mesure 2
+ MD: G4:4&#64;5 F4#:4&#64;4 E4b:4&#64;3 D4,E4,F4:c3
+ MG: C3+G3:1</pre>
+                    <table class="doc-table">
+                        <tr><td class="mono">MD:</td><td>{{ 'partition.texte.doc.md' | translate }}</td></tr>
+                        <tr><td class="mono">MG:</td><td>{{ 'partition.texte.doc.mg' | translate }}</td></tr>
+                        <tr><td class="mono">MD2: MG2:</td><td>{{ 'partition.texte.doc.voix2' | translate }}</td></tr>
+                    </table>
+                </section>
+
+                <section>
+                    <h3>{{ 'partition.texte.doc.enteteTitre' | translate }}</h3>
+                    <table class="doc-table">
+                        <tr><td class="mono">tonalite: C</td><td>{{ 'partition.texte.doc.tonalite' | translate }}</td></tr>
+                        <tr><td class="mono">chiffrage: 3/4</td><td>{{ 'partition.texte.doc.chiffrage' | translate }}</td></tr>
+                        <tr><td class="mono">tempo: 92</td><td>{{ 'partition.texte.doc.tempo' | translate }}</td></tr>
+                        <tr><td class="mono">niveau: 1</td><td>{{ 'partition.texte.doc.niveau' | translate }}</td></tr>
+                    </table>
+                </section>
+
+                <section>
+                    <h3>{{ 'partition.texte.doc.noteTitre' | translate }}</h3>
+                    <p class="mono forme">{{ 'partition.texte.doc.forme' | translate }}</p>
+                    <table class="doc-table">
+                        <tr><td class="mono">E4</td><td>{{ 'partition.texte.doc.lettreOctave' | translate }}</td></tr>
+                        <tr><td class="mono">F4# E4b</td><td>{{ 'partition.texte.doc.dieseBemol' | translate }}</td></tr>
+                        <tr><td class="mono">F4x B3bb</td><td>{{ 'partition.texte.doc.doubles' | translate }}</td></tr>
+                        <tr><td class="mono">E4/</td><td>{{ 'partition.texte.doc.becarre' | translate }}</td></tr>
+                        <tr><td class="mono">_:4</td><td>{{ 'partition.texte.doc.silence' | translate }}</td></tr>
+                        <tr><td class="mono">C3+E3+G3:1</td><td>{{ 'partition.texte.doc.accord' | translate }}</td></tr>
+                        <tr><td class="mono">E4:4&#64;3</td><td>{{ 'partition.texte.doc.doigte' | translate }}</td></tr>
+                        <tr><td class="mono">E4:2~ E4:4</td><td>{{ 'partition.texte.doc.liaison' | translate }}</td></tr>
+                    </table>
+                    <p class="muted note">{{ 'partition.texte.doc.regleAlterations' | translate }}</p>
+                </section>
+
+                <section>
+                    <h3>{{ 'partition.texte.doc.tempsTitre' | translate }}</h3>
+                    <table class="doc-table">
+                        <tr><td class="mono">1</td><td>{{ 'partition.figures.ronde' | translate }}</td></tr>
+                        <tr><td class="mono">2</td><td>{{ 'partition.figures.blanche' | translate }}</td></tr>
+                        <tr><td class="mono">4</td><td>{{ 'partition.figures.noire' | translate }}</td></tr>
+                        <tr><td class="mono">8</td><td>{{ 'partition.figures.croche' | translate }}</td></tr>
+                        <tr><td class="mono">16</td><td>{{ 'partition.figures.double' | translate }}</td></tr>
+                        <tr><td class="mono">4. &nbsp;2..</td><td>{{ 'partition.texte.doc.points' | translate }}</td></tr>
+                    </table>
+                </section>
+
+                <section>
+                    <h3>{{ 'partition.texte.doc.trioletTitre' | translate }}</h3>
+                    <p>{{ 'partition.texte.doc.triolet' | translate }}</p>
+                    <table class="doc-table">
+                        <tr><td class="mono">D4,E4,F4:n3</td><td>{{ 'partition.texte.doc.n3' | translate }}</td></tr>
+                        <tr><td class="mono">D4,E4,F4:c3</td><td>{{ 'partition.texte.doc.c3' | translate }}</td></tr>
+                        <tr><td class="mono">D4,E4,F4:d3</td><td>{{ 'partition.texte.doc.d3' | translate }}</td></tr>
+                        <tr><td class="mono">C4+E4,_,F4:c3</td><td>{{ 'partition.texte.doc.trioletAccord' | translate }}</td></tr>
+                    </table>
+                </section>
+
+                <section>
+                    <h3>{{ 'partition.texte.doc.controleTitre' | translate }}</h3>
+                    <p>{{ 'partition.texte.doc.controle' | translate }}</p>
+                </section>
+            </div>
+        }
+
+        @if (ongletTexte() === 'partition') {
+            <div class="onglet-partition">
+                @if (lu.diagnostics.length) {
+                    <p class="muted avertissement">
+                        {{ 'partition.texte.erreursRestantes' | translate: { n: lu.diagnostics.length } }}
+                        <button type="button" class="lien" (click)="choisirOngletTexte('texte')">
+                            {{ 'partition.texte.voirErreurs' | translate }}
+                        </button>
+                    </p>
+                }
+                @if (lu.apercu; as vue) {
+                    <div class="chips transport-apercu">
+                        <button type="button" class="chip play" [class.stop]="enLectureApercu()" (click)="lireApercu()">
+                            {{ (enLectureApercu() ? 'partition.transport.pause'
+                                : pauseApercu() !== null ? 'partition.transport.reprendre' : 'partition.transport.lecture') | translate }}
+                        </button>
+                        <span class="sub mono muted">
+                            {{ 'partition.texte.departApercu' | translate: { n: mesureDepartApercu() + 1 } }}
+                            · {{ 'partition.texte.tempoApercu' | translate: { tempo: vue.tempo } }}
+                        </span>
+                    </div>
+                    <p class="muted aide-texte">{{ 'partition.texte.cliquerMesure' | translate }}</p>
+                    <app-pt-portee [partition]="vue" [lecture]="true" [jouees]="joueesApercu()"
+                                   [mesureActive]="mesureDepartApercu()" (mesureChoisie)="choisirMesureApercu($event)" [portees]="porteesVisibles()"
+                                   [doigtes]="doigtesVisibles()" [noms]="noms()" [degres]="degres()"
+                                   [nomDeNote]="nomHauteur" [degreDeNote]="degreHauteur"
+                                   [etiquette]="'partition.texte.apercu' | translate" />
+                }
+            </div>
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="chip" (click)="modal.dismiss()">{{ 'partition.texte.annuler' | translate }}</button>
+        <button type="button" class="chip on" [disabled]="!lu.partition" (click)="appliquerTexte()">
+            {{ 'partition.texte.appliquer' | translate }}
+        </button>
+    </div>
+</ng-template>

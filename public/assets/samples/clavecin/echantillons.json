@@ -1,0 +1,94 @@
+{
+  "instrument": "Harpsichord « Unk » — Versilian Community Sample Library (CC0), clavecin, 5 octaves",
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord, Unk/Sustains/",
+  "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "formats": [
+    "flac"
+  ],
+  "echantillons": [
+    {
+      "midi": 29,
+      "nom": "clavecin-029"
+    },
+    {
+      "midi": 32,
+      "nom": "clavecin-032"
+    },
+    {
+      "midi": 35,
+      "nom": "clavecin-035"
+    },
+    {
+      "midi": 38,
+      "nom": "clavecin-038"
+    },
+    {
+      "midi": 41,
+      "nom": "clavecin-041"
+    },
+    {
+      "midi": 44,
+      "nom": "clavecin-044"
+    },
+    {
+      "midi": 47,
+      "nom": "clavecin-047"
+    },
+    {
+      "midi": 50,
+      "nom": "clavecin-050"
+    },
+    {
+      "midi": 53,
+      "nom": "clavecin-053"
+    },
+    {
+      "midi": 56,
+      "nom": "clavecin-056"
+    },
+    {
+      "midi": 59,
+      "nom": "clavecin-059"
+    },
+    {
+      "midi": 62,
+      "nom": "clavecin-062"
+    },
+    {
+      "midi": 65,
+      "nom": "clavecin-065"
+    },
+    {
+      "midi": 68,
+      "nom": "clavecin-068"
+    },
+    {
+      "midi": 71,
+      "nom": "clavecin-071"
+    },
+    {
+      "midi": 74,
+      "nom": "clavecin-074"
+    },
+    {
+      "midi": 77,
+      "nom": "clavecin-077"
+    },
+    {
+      "midi": 80,
+      "nom": "clavecin-080"
+    },
+    {
+      "midi": 83,
+      "nom": "clavecin-083"
+    },
+    {
+      "midi": 86,
+      "nom": "clavecin-086"
+    },
+    {
+      "midi": 89,
+      "nom": "clavecin-089"
+    }
+  ]
+}

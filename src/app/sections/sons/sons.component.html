@@ -1,0 +1,91 @@
+<section class="wrap page-head">
+  <span class="eyebrow accent">{{ 'sons.surtitre' | translate }}</span>
+  <h1>{{ 'menu.sons' | translate }}</h1>
+  <p class="lead">{{ 'sons.intro' | translate }}</p>
+</section>
+
+<section class="wrap">
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <button type="button" class="btn btn-outline-primary" (click)="fichier.click()">
+      {{ 'sons.importer' | translate }}
+    </button>
+    <input #fichier type="file" accept=".json,application/json" hidden (change)="importFile($event)" />
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      [disabled]="!library.sounds().length"
+      (click)="exportAll()"
+    >
+      {{ 'sons.exporterTout' | translate }}
+    </button>
+    @if (playing()) {
+      <button type="button" class="btn btn-outline-secondary" (click)="stop()">
+        {{ 'sons.arreter' | translate }}
+      </button>
+    }
+  </div>
+
+  @if (status(); as s) {
+    <p class="alert alert-info py-2" role="status">{{ s | message }}</p>
+  }
+  @if (!library.available()) {
+    <p class="alert alert-warning">{{ 'sons.indisponible' | translate }}</p>
+  }
+
+  @if (library.sounds().length) {
+    <ul class="list-group">
+      @for (sound of library.sounds(); track sound.id) {
+        <li class="list-group-item d-flex flex-wrap align-items-center gap-2">
+          <div class="flex-grow-1">
+            @if (renaming() === sound.id) {
+              <form class="d-flex gap-2" (submit)="$event.preventDefault(); rename(sound, nom.value)">
+                <input
+                  #nom
+                  class="form-control form-control-sm"
+                  maxlength="80"
+                  [value]="sound.name"
+                  [attr.aria-label]="'sons.nom' | translate"
+                />
+                <button type="submit" class="btn btn-sm btn-primary">
+                  {{ 'sons.valider' | translate }}
+                </button>
+                <button type="button" class="btn btn-sm btn-link" (click)="renaming.set(null)">
+                  {{ 'sons.annuler' | translate }}
+                </button>
+              </form>
+            } @else {
+              <strong>{{ sound.name }}</strong>
+              <span class="text-body-secondary small ms-2">
+                {{ ('sons.sortes.' + sound.kind) | translate }} · {{ dates().get(sound.id) }}
+              </span>
+            }
+          </div>
+          @if (confirming() === sound.id) {
+            <span>{{ 'sons.confirmer' | translate: { name: sound.name } }}</span>
+            <button type="button" class="btn btn-sm btn-danger" (click)="remove(sound)">
+              {{ 'sons.oui' | translate }}
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="confirming.set(null)">
+              {{ 'sons.non' | translate }}
+            </button>
+          } @else {
+            <button type="button" class="btn btn-sm btn-primary" (click)="listen(sound)">
+              {{ 'sons.ecouter' | translate }}
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="renaming.set(sound.id)">
+              {{ 'sons.renommer' | translate }}
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="exportOne(sound)">
+              {{ 'sons.exporter' | translate }}
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-danger" (click)="confirming.set(sound.id)">
+              {{ 'sons.supprimer' | translate }}
+            </button>
+          }
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="text-body-secondary">{{ 'sons.vide' | translate }}</p>
+  }
+</section>

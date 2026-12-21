@@ -1,0 +1,12 @@
+node_modules
+dist
+.angular
+.git
+.vscode
+.claude
+Dockerfile
+.dockerignore
+*.md
+analyse
+plan
+samples

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ccmusic",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "port": 4230
+    },
+    {
+      "name": "ccmusic-prod",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4330", "-d", "dist/ccmusic/browser"],
+      "port": 4330
+    }
+  ]
+}

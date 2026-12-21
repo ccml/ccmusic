@@ -1,0 +1,8 @@
+Piano électrique FM — échantillons « FM Synthesized Piano #2 » du projet FreePats :
+imitation du piano électrique du Yamaha DX7, enregistrée du synthétiseur Hexter
+par Roberto en novembre 2016, publiée sous Creative Commons CC0 1.0 (domaine public).
+Aucune attribution n'est exigée ; elle est donnée ici par courtoisie.
+https://freepats.zenvoid.org/ElectricPiano/synthesized-piano.html
+Dépôt : https://github.com/freepats/fm-piano2 (commit 2e1241f5db3ff6b938b1645a2f2f82f7e510c708)
+Converti pour le site en FLAC mono 16 bits, décroissance rognée (jamais sur un échantillon bouclé) (voir scripts/banque-freepats.mjs).
+https://creativecommons.org/publicdomain/zero/1.0/

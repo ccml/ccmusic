@@ -1,0 +1,71 @@
+<div class="synth">
+  <div class="cheek"></div>
+  <div class="body">
+    <section class="panel" [attr.aria-label]="'synthe.panneau' | translate">
+      @for (section of sections; track section.id) {
+        <div class="section" [style.--accent]="section.accent">
+          <h2>{{ section.title }}</h2>
+          <div
+            class="knobs"
+            [style.grid-template-columns]="'repeat(' + section.columns + ', var(--knob-size, 72px))'"
+          >
+            @for (desc of section.params; track desc.key) {
+              <app-knob-2d
+                [desc]="desc"
+                [normalized]="normalized()[desc.key]"
+                [accent]="section.accent"
+                [sectionTitle]="section.title"
+                [learnState]="learnStates()(desc.key)"
+                (valueChange)="setParam(desc.key, $event)"
+                (reset)="resetParam(desc.key)"
+                (learnSelect)="learnSelect(desc.key)"
+              />
+            }
+            @if (section.id === 'timbre') {
+              <label class="lcd timbre-lcd" [title]="'synthe.timbre.aide' | translate">
+                <span class="lcd-title">{{ 'synthe.timbre.source' | translate }}</span>
+                <span class="lcd-value">{{ timbreName() ?? ('synthe.additif.parDefaut' | translate) }}</span>
+                <select
+                  [attr.aria-label]="'synthe.additif.choisir' | translate"
+                  (change)="chooseTimbre($any($event.target).value); $any($event.target).value = 'none'"
+                >
+                  <option value="none" selected disabled>{{ 'synthe.additif.choisir' | translate }}</option>
+                  <option value="">{{ 'synthe.additif.parDefaut' | translate }}</option>
+                  @for (s of timbres(); track s.id) {
+                    <option [value]="s.id">{{ s.name }}</option>
+                  }
+                </select>
+              </label>
+            }
+            @if (section.id === 'out') {
+              <div class="led-cell">
+                <span class="led" [class.on]="ledOn()"></span>
+                <span class="led-label">MIDI</span>
+              </div>
+              <div class="lcd" role="status" aria-live="polite">
+                <span class="lcd-title">{{ display().title }}</span>
+                <span class="lcd-value">{{ display().value }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </section>
+
+    <div class="strip">
+      <span class="brand">CCSYNTH</span>
+      <span class="tagline">3-VCO ANALOG SYNTHESIZER</span>
+    </div>
+
+    <div class="keyboard-scroll">
+      <app-keyboard
+        style="--keyboard-lit: #ff7a2e; --keyboard-marker: #8b8d96"
+        class="keyboard"
+        [activeNotes]="activeNotes()"
+        (noteOn)="noteOn($event)"
+        (noteOff)="noteOff($event)"
+      />
+    </div>
+  </div>
+  <div class="cheek"></div>
+</div>

@@ -1,0 +1,196 @@
+{
+  "instrument": "Upright Piano KW — FreePats (CC0), Kawai droit, 88 touches, graves bouclés",
+  "source": "https://raw.githubusercontent.com/freepats/upright-piano-KW/570f6c60ed2eff67accad3b85d5b452e57a3ad28/",
+  "commit": "570f6c60ed2eff67accad3b85d5b452e57a3ad28",
+  "sfz": "UprightPianoKW-20220221.sfz",
+  "formats": [
+    "flac"
+  ],
+  "relachement": 0.6,
+  "echantillons": [
+    {
+      "midi": 21,
+      "nom": "piano-droit-021",
+      "boucle": {
+        "debut": 5.146304,
+        "fin": 7.034399
+      }
+    },
+    {
+      "midi": 24,
+      "nom": "piano-droit-024",
+      "boucle": {
+        "debut": 6.947347,
+        "fin": 9.629433
+      }
+    },
+    {
+      "midi": 27,
+      "nom": "piano-droit-027",
+      "boucle": {
+        "debut": 7.839796,
+        "fin": 10.471587
+      }
+    },
+    {
+      "midi": 30,
+      "nom": "piano-droit-030",
+      "boucle": {
+        "debut": 5.458163,
+        "fin": 7.971814
+      }
+    },
+    {
+      "midi": 33,
+      "nom": "piano-droit-033",
+      "boucle": {
+        "debut": 7.533605,
+        "fin": 10.032494
+      }
+    },
+    {
+      "midi": 36,
+      "nom": "piano-droit-036",
+      "boucle": {
+        "debut": 5.81941,
+        "fin": 8.539184
+      }
+    },
+    {
+      "midi": 39,
+      "nom": "piano-droit-039",
+      "boucle": {
+        "debut": 6.534444,
+        "fin": 9.034966
+      }
+    },
+    {
+      "midi": 42,
+      "nom": "piano-droit-042",
+      "boucle": {
+        "debut": 5.674286,
+        "fin": 8.923175
+      }
+    },
+    {
+      "midi": 45,
+      "nom": "piano-droit-045",
+      "boucle": {
+        "debut": 5.448798,
+        "fin": 8.189524
+      }
+    },
+    {
+      "midi": 48,
+      "nom": "piano-droit-048",
+      "boucle": {
+        "debut": 4.461746,
+        "fin": 6.963061
+      }
+    },
+    {
+      "midi": 51,
+      "nom": "piano-droit-051",
+      "boucle": {
+        "debut": 3.695828,
+        "fin": 5.44932
+      }
+    },
+    {
+      "midi": 54,
+      "nom": "piano-droit-054",
+      "boucle": {
+        "debut": 4.406871,
+        "fin": 6.023469
+      }
+    },
+    {
+      "midi": 57,
+      "nom": "piano-droit-057",
+      "boucle": {
+        "debut": 2.736485,
+        "fin": 4.235873
+      }
+    },
+    {
+      "midi": 60,
+      "nom": "piano-droit-060",
+      "boucle": {
+        "debut": 4.520952,
+        "fin": 8.032857
+      }
+    },
+    {
+      "midi": 63,
+      "nom": "piano-droit-063",
+      "boucle": {
+        "debut": 3.444354,
+        "fin": 4.934195
+      }
+    },
+    {
+      "midi": 66,
+      "nom": "piano-droit-066",
+      "boucle": {
+        "debut": 3.141202,
+        "fin": 4.202517
+      }
+    },
+    {
+      "midi": 69,
+      "nom": "piano-droit-069"
+    },
+    {
+      "midi": 72,
+      "nom": "piano-droit-072"
+    },
+    {
+      "midi": 75,
+      "nom": "piano-droit-075"
+    },
+    {
+      "midi": 78,
+      "nom": "piano-droit-078"
+    },
+    {
+      "midi": 81,
+      "nom": "piano-droit-081"
+    },
+    {
+      "midi": 84,
+      "nom": "piano-droit-084"
+    },
+    {
+      "midi": 87,
+      "nom": "piano-droit-087"
+    },
+    {
+      "midi": 90,
+      "nom": "piano-droit-090"
+    },
+    {
+      "midi": 93,
+      "nom": "piano-droit-093"
+    },
+    {
+      "midi": 96,
+      "nom": "piano-droit-096"
+    },
+    {
+      "midi": 99,
+      "nom": "piano-droit-099"
+    },
+    {
+      "midi": 102,
+      "nom": "piano-droit-102"
+    },
+    {
+      "midi": 105,
+      "nom": "piano-droit-105"
+    },
+    {
+      "midi": 108,
+      "nom": "piano-droit-108"
+    }
+  ]
+}

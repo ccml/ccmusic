@@ -1,0 +1,33 @@
+<main class="shell">
+  @if (workspace.screen() === 'modular') {
+    @defer (on immediate) {
+      <app-modular-screen class="modular" />
+    } @placeholder {
+      <div class="message">{{ 'synthe.chargementModulaire' | translate }}</div>
+    }
+  } @else {
+    @defer (on immediate) {
+      <app-synth-panel-2d class="panel-2d" />
+    } @placeholder {
+      <div class="message">{{ 'commun.chargement' | translate }}</div>
+    }
+  }
+
+  <app-control-bar class="toolbar" />
+
+  @if (!audio.running()) {
+    <div class="power">
+      <button type="button" (click)="powerOn()">{{ 'synthe.allumer' | translate }}</button>
+      <p>{{ 'synthe.allumerAide' | translate }}</p>
+    </div>
+  }
+
+
+  <footer class="help">
+    @if (workspace.screen() === 'modular') {
+      {{ 'synthe.aide.modulaire' | translate }}
+    } @else {
+      {{ 'synthe.aide.analogique' | translate }}
+    }
+  </footer>
+</main>

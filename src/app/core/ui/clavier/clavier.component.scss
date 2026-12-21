@@ -1,0 +1,83 @@
+:host {
+  display: block;
+  padding: 22px 2px 14px;
+  overflow-x: auto;
+}
+
+.keys { display: flex; }
+/* Clavier ajusté à la largeur : pas de défilement, l'hôte sert de conteneur aux unités `cqw`. */
+:host(.ajuste) { container-type: inline-size; overflow-x: visible; }
+:host(.centered) .keys { justify-content: safe center; }
+
+.key {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10px;
+  width: var(--ww);
+  height: var(--wh);
+  border-radius: 0 0 6px 6px;
+  border-left: 1px solid rgba(0, 0, 0, .18);
+  background: var(--keyW);
+  color: var(--keyWInk);
+  text-align: center;
+  line-height: 1.2;
+  transition: background .15s, box-shadow .15s, transform .08s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &.playable { cursor: pointer; }
+
+  /* Touche en train de sonner */
+  &.sounding, &.sounding.on {
+    transform: translateY(2px);
+    box-shadow: inset 0 -6px 0 var(--accent), 0 0 0 2px var(--accent);
+  }
+
+  &.on {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 12px 34px -8px var(--accent);
+  }
+
+  &.black {
+    width: var(--bw);
+    height: var(--bh);
+    margin: 0 calc(var(--bw) / -2);
+    z-index: 2;
+    border: 0;
+    border-radius: 0 0 5px 5px;
+    background: var(--keyB);
+    color: var(--keyBInk);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+    font-size: .85em;
+
+    /* Plus foncée que la touche blanche allumée pour rester distincte */
+    &.on {
+      background: var(--accentDeep);
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), 0 10px 28px -6px var(--accent);
+    }
+
+    &.sounding {
+      box-shadow: inset 0 -5px 0 var(--accent), 0 0 0 2px var(--accent), 0 2px 6px rgba(0, 0, 0, .45);
+    }
+  }
+}
+
+.name { font-size: 13px; font-weight: 600; }
+.fr { font-size: 10px; opacity: .6; margin-top: 2px; }
+.fn { font-family: var(--mono); font-size: 10px; opacity: .75; margin-top: 3px; }
+sup { font-size: 9px; }
+
+:host([data-size=explore]) {
+  .name { font-size: 15px; }
+  .fn { font-size: 11px; margin-top: 4px; }
+}
+:host([data-size=lesson]), :host([data-size=wide]), :host([data-size=xl]) {
+  .name { font-size: 14px; }
+  .fr { font-size: 11px; }
+}
+:host([data-size=compact]) .name { font-size: 12px; }

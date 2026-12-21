@@ -1,0 +1,201 @@
+@if (gamme.notes?.length) {
+    @let root = gamme.notes[0];
+    <div class="wrap page-head">
+        <div class="eyebrow wide">{{ 'theorie.gammes.gamme' | translate }}</div>
+        <h1 class="scale-title">
+            {{ (root.noteNonAlteree) | noteName: 'upper' }}{{ glyph(root.alteration) }}
+            — {{ cleGamme(gamme.type.nom) | translate }}
+        </h1>
+        <div class="meta">
+            <span class="accent-ink">{{ gamme.type.formule?.join(' · ') }}</span>
+            <span class="muted">
+                @for (note of gamme.notes; track $index) {
+                    {{ note.noteNonAlteree }}<sup>{{ alt(note) }}</sup>&nbsp;
+                }
+            </span>
+        </div>
+        <div class="hint muted">{{ 'theorie.gammes.allumees' | translate }}</div>
+    </div>
+
+    <div class="wrap listen">
+        <button type="button" class="chip soft" (click)="ecouterGamme()">▶ {{ 'audio.gamme' | translate }}</button>
+        @if (audio.lecture() === audioId) {
+            <button type="button" class="chip" (click)="audio.stop()">■ {{ 'audio.stop' | translate }}</button>
+        }
+        <span class="muted hint">{{ 'audio.astuce' | translate }}</span>
+    </div>
+
+    <div class="wrap keyboard">
+        <app-clavier [touches]="clavierPiano" size="explore" [centered]="true" [audioId]="audioId"
+                     [showFn]="true" [tooltips]="true" [lit]="isLit" />
+    </div>
+}
+
+<form class="wrap" [formGroup]="selectionForm">
+    <div class="opt-row">
+        <div class="eyebrow">{{ 'labels.fondamentale' | translate }}</div>
+        <div class="chips">
+            @for (note of notes; track note) {
+                <button type="button" class="chip" [class.on]="note === selectionForm.controls.note.value" (click)="setNote(note)">
+                    {{ note }} <span class="sub">{{ (note) | noteName: 'upper' }}</span>
+                </button>
+            }
+            <span class="spacer"></span>
+            @for (a of alterationChoices; track a.value) {
+                <button type="button" class="chip" [class.on]="a.value === selectionForm.controls.alteration.value"
+                        [attr.aria-label]="('labels.alteration' | translate) + ' ' + (('solfege.alteration.' + a.value) | translate)"
+                        (click)="setAlteration(a.value)">{{ a.label }}</button>
+            }
+        </div>
+    </div>
+    <div class="opt-row">
+        <div class="eyebrow">{{ 'labels.typeGamme' | translate }}</div>
+        <div class="chips">
+            @for (typeGamme of solfege.typeGammes; track typeGamme.nom) {
+                <button type="button" class="chip" [class.on]="isSelectedType(typeGamme)" (click)="setTypeGamme(typeGamme)">
+                    {{ cleGamme(typeGamme.nom) | translate }}
+                </button>
+            }
+        </div>
+    </div>
+    <div class="opt-row">
+        <div class="eyebrow">{{ 'theorie.gammes.reperes' | translate }}</div>
+        <div class="chips">
+            @if (gamme.type?.nom === NOM_FORMULE_GAMME_MODE_IONIEN) {
+                <button type="button" class="chip soft" (click)="relativeMineure()">{{ 'labels.relativeMineure' | translate }}</button>
+            }
+            @if (gamme.type?.nom === NOM_FORMULE_GAMME_MODE_EOLIEN) {
+                <button type="button" class="chip soft" (click)="relativeMajeure()">{{ 'labels.relativeMajeure' | translate }}</button>
+            }
+            <button type="button" class="chip" [class.on]="cercle === 'majeur'" (click)="toggleCercle('majeur')">
+                {{ 'theorie.gammes.cercleMajeur' | translate }}
+            </button>
+            <button type="button" class="chip" [class.on]="cercle === 'mineur'" (click)="toggleCercle('mineur')">
+                {{ 'theorie.gammes.cercleMineur' | translate }}
+            </button>
+        </div>
+    </div>
+</form>
+
+@if (cercle) {
+    <div class="wrap circle-block">
+        <div class="circle-card">
+            <div>
+                <div class="eyebrow">{{ (cercle === 'majeur' ? 'labels.cercleQuinteMajeur' : 'labels.cercleQuinteMineur') | translate }}</div>
+                <p class="muted">
+                    {{ 'labels.cercleQuinteSensHoraire' | translate }}<br />
+                    {{ 'labels.cercleQuarteSensAntiHoraire' | translate }}
+                </p>
+                <p class="muted">{{ 'theorie.gammes.cliquezTonalite' | translate }}</p>
+            </div>
+            <div class="circle">
+                <div class="ring"></div>
+                <div class="ring inner mono">
+                    <div>{{ 'labels.Quartes' | translate | uppercase }} ←</div>
+                    <div>→ {{ 'labels.Quintes' | translate | uppercase }}</div>
+                </div>
+                @for (p of cerclePoints; track $index; let i = $index) {
+                    <button type="button" class="point" [class.on]="isPointActive(p)"
+                            [style.left.%]="pointLeft(i)" [style.top.%]="pointTop(i)"
+                            (click)="selectPoint(p)">
+                        <span class="lbl">{{ p.note | noteName }}{{ glyph(p.alteration) }}</span>
+                        <span class="acc mono">{{ p.armure }}</span>
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@if (gamme.notes?.length) {
+    <div class="wrap block">
+        <h2>{{ 'theorie.gammes.notes' | translate }}</h2>
+        <div class="table-scroll">
+            <table class="data">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'labels.formule' | translate }}</th>
+                        <th scope="col">{{ 'labels.fonctionNote' | translate }}</th>
+                        <th scope="col">{{ 'labels.nomNote' | translate }}</th>
+                        <th scope="col">{{ 'labels.nomIntlNote' | translate }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (note of gamme.notes; track $index) {
+                        <tr>
+                            <td class="code">{{ note.fonctionNote }}</td>
+                            <td class="muted">{{ ('solfege.fonctionNote.' + note.fonctionNote) | translate }}</td>
+                            <td class="strong">{{ note.noteNonAlteree }}<sup>{{ alt(note) }}</sup></td>
+                            <td class="strong">{{ (note.noteNonAlteree) | noteName: 'upper' }}<sup>{{ alt(note) }}</sup></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (degrees) {
+    <div class="wrap block last">
+        <h2>{{ 'theorie.gammes.tonaliteHarmonisation' | translate }}</h2>
+        <p class="muted help">{{ 'theorie.gammes.cliquezDegre' | translate }}</p>
+        <div class="degrees">
+            @for (degree of degrees; track $index; let j = $index) {
+                @let chordRoot = degree.accord.notes[0];
+                <div class="degree-item" [class.on]="selectedDegree === j">
+                    <button type="button" class="degree" [attr.aria-expanded]="selectedDegree === j" (click)="selectDegree(j)">
+                        <span class="deg mono">{{ ('solfege.fonctionNoteDegree.' + degree.fonctionNote) | translate }}</span>
+                        <span class="nom muted">{{ ('solfege.fonctionNoteDegreeNom.' + degree.fonctionNote) | translate }}</span>
+                        <span class="chord">
+                            {{ (chordRoot.noteNonAlteree) | noteName: 'upper' }}<sup>{{ alt(chordRoot) }}</sup><sub>{{ ('typeAccords.' + (getTypeTriade(degree)?.nom ?? '') + '.suffixe') | translate }}</sub>
+                        <span class="decomp muted">
+                            (
+                            @for (note of degree.accord.notes; track $index; let last = $last) {
+                                @if(!last) {
+                                    @let prelast = ($index === degree.accord.notes.length - 2);
+                                    {{ (note.noteNonAlteree) | noteName: 'upper' }}<sup>{{ alt(note) }}</sup>{{ prelast ? '' : ' + ' }}
+                                }
+                            }
+                            )
+                        </span>
+                        </span>
+                        <span class="chord">
+                            {{ (chordRoot.noteNonAlteree) | noteName: 'upper' }}<sup>{{ alt(chordRoot) }}</sup><sub>{{ ('typeAccords.' + (getTypeAccord(degree)?.nom ?? '') + '.suffixe') | translate }}</sub>
+                        <span class="decomp muted">
+                            (
+                            @for (note of degree.accord.notes; track $index; let last = $last) {
+                                {{ (note.noteNonAlteree) | noteName: 'upper' }}<sup>{{ alt(note) }}</sup>{{ last ? '' : ' + ' }}
+                            }
+                            )
+                        </span>
+                        </span>
+                    </button>
+                    @if (selectedDegree === j) {
+                        <div class="degree-detail">
+                            @for (acc of degreeChords; track acc.titre) {
+                                <div class="degree-chord">
+                                    <div class="eyebrow">{{ acc.titre | translate }}</div>
+                                    <div class="chord-name">
+                                        {{ (chordRoot.noteNonAlteree) | noteName: 'upper' }}<sup>{{ alt(chordRoot) }}</sup><sub>{{ ('typeAccords.' + (acc.type?.nom ?? '') + '.suffixe') | translate }}</sub>
+                                        <span class="muted formula">
+                                            =
+                                            @for (note of acc.notes; track $index; let last = $last) {
+                                                {{ (note.noteNonAlteree) | noteName: 'upper' }}<sup>{{ alt(note) }}</sup>{{ last ? '' : ' + ' }}
+                                            }
+                                            <span class="mono">({{ acc.type?.formule?.join(' ') }})</span>
+                                        </span>
+                                    </div>
+                                    <div class="listen">
+                                        <button type="button" class="chip soft" (click)="ecouterAccord(acc.cles, acc.audioId, false)">▶ {{ 'audio.plaque' | translate }}</button>
+                                        <button type="button" class="chip soft" (click)="ecouterAccord(acc.cles, acc.audioId, true)">▶ {{ 'audio.arpege' | translate }}</button>
+                                    </div>
+                                    <app-clavier [touches]="degreeClavier" size="compact" [showFn]="true" [tooltips]="true" [lit]="acc.lit" [audioId]="acc.audioId" />
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+}
