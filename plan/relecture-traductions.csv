@@ -1606,3 +1606,6 @@ sons.importe,{{added}} son(s) ajouté(s) ou mis à jour.,{{added}} sound(s) adde
 sons.importEcartes,"{{added}} son(s) ajouté(s) ou mis à jour, {{rejected}} illisible(s) écarté(s).","{{added}} sound(s) added or updated, {{rejected}} unreadable one(s) skipped.","{{added}} suono/i aggiunto/i o aggiornato/i, {{rejected}} illeggibile/i scartato/i.",,,nouvelle
 sons.erreurFichier,Ce fichier n’est pas un export de sons CCMusic.,This file is not a CCMusic sound export.,Questo file non è un’esportazione di suoni CCMusic.,,,nouvelle
 sons.erreurVersion,Ce fichier vient d’une version plus récente de CCMusic : mettez cette page à jour.,This file comes from a newer version of CCMusic: update this page.,Questo file viene da una versione più recente di CCMusic: aggiorna questa pagina.,,,nouvelle
+pwa.echantillons.chargement,Instruments pour le hors ligne : {{pourcent}},Instruments for offline use: {{pourcent}},Strumenti per l’uso offline: {{pourcent}},,,nouvelle
+pwa.echantillons.fini,Instruments disponibles hors ligne.,Instruments available offline.,Strumenti disponibili offline.,,,nouvelle
+pwa.echantillons.echec,"Instruments : téléchargement incomplet, nouvel essai à la prochaine ouverture.","Instruments: download incomplete, will retry next time the app opens.","Strumenti: download incompleto, nuovo tentativo alla prossima apertura.",,,nouvelle

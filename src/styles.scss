@@ -466,6 +466,14 @@ table.data {
 }
 
 /* ---------- Coque ---------- */
+.update-banner.echantillons {
+  bottom: 72px;
+  progress {
+    width: 120px;
+    accent-color: var(--accent);
+  }
+}
+
 .update-banner {
   position: fixed;
   left: 50%;

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icône « maskable » : fond plein jusqu'aux bords, dessin réduit dans la zone sûre
+       (cercle de 80 % au centre) ; le téléphone y découpe la forme qu'il veut. -->
+  <rect width="512" height="512" fill="#15140f"/>
+  <g transform="translate(256 256) scale(0.72) translate(-260 -220)">
+    <g fill="#f3efe4">
+      <rect x="96" y="150" width="56" height="230" rx="10"/>
+      <rect x="164" y="150" width="56" height="230" rx="10"/>
+      <rect x="232" y="150" width="56" height="230" rx="10"/>
+      <rect x="300" y="150" width="56" height="230" rx="10"/>
+      <rect x="368" y="150" width="56" height="230" rx="10"/>
+    </g>
+    <g fill="#0c0b08">
+      <rect x="136" y="150" width="40" height="140" rx="6"/>
+      <rect x="204" y="150" width="40" height="140" rx="6"/>
+      <rect x="340" y="150" width="40" height="140" rx="6"/>
+    </g>
+    <path d="M96 118 C 170 70, 230 166, 300 118 S 400 70, 424 104" fill="none" stroke="#0d6efd" stroke-width="18" stroke-linecap="round"/>
+  </g>
+</svg>

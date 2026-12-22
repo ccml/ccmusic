@@ -2111,5 +2111,12 @@
     "importEcartes": "{{added}} son(s) ajouté(s) ou mis à jour, {{rejected}} illisible(s) écarté(s).",
     "erreurFichier": "Ce fichier n’est pas un export de sons CCMusic.",
     "erreurVersion": "Ce fichier vient d’une version plus récente de CCMusic : mettez cette page à jour."
+  },
+  "pwa": {
+    "echantillons": {
+      "chargement": "Instruments pour le hors ligne : {{pourcent}}",
+      "fini": "Instruments disponibles hors ligne.",
+      "echec": "Instruments : téléchargement incomplet, nouvel essai à la prochaine ouverture."
+    }
   }
 }

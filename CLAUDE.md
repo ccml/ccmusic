@@ -61,7 +61,9 @@ Celle des trois projets, sans changement de framework :
 - **Formatage** : Prettier (`printWidth` 100, guillemets simples).
 - **UI** : Bootstrap 5 pour la coque et les pages de contenu ; les instruments
   (panneau du synthé, rack, éditeur de timbre) gardent leur SCSS propre.
-- **PWA** : `@angular/service-worker`, coque préchargée, échantillons à la demande.
+- **PWA** : `@angular/service-worker`, coque préchargée, échantillons à la demande dans un
+  onglet ; **application installée** : tous les échantillons (~23 Mo) téléchargés une fois
+  (`core/pwa/offline-samples.service.ts`, à `appinstalled` et à chaque lancement installé).
 - **Stockage** : IndexedDB `ccmusic` (bibliothèque de sons, partitions),
   `localStorage` pour les petites préférences, clés préfixées `ccmusic.`.
 - **Déploiement** : image Docker Nginx non privilégié (port 8080) derrière

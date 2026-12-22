@@ -116,6 +116,23 @@
   </main>
 </div>
 
+@if (echantillons.status(); as s) {
+  <div class="update-banner echantillons" role="status">
+    @switch (s.state) {
+      @case ('loading') {
+        <span>{{ 'pwa.echantillons.chargement' | translate: { pourcent: pourcentEchantillons() } }}</span>
+        <progress [value]="s.done" [max]="s.total"></progress>
+      }
+      @case ('done') {
+        <span>{{ 'pwa.echantillons.fini' | translate }}</span>
+      }
+      @case ('failed') {
+        <span>{{ 'pwa.echantillons.echec' | translate }}</span>
+      }
+    }
+  </div>
+}
+
 @if (update.ready() || update.broken()) {
   <div class="update-banner" role="status">
     <span>{{ (update.broken() ? 'maj.casse' : 'maj.disponible') | translate }}</span>

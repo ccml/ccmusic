@@ -2111,5 +2111,12 @@
     "importEcartes": "{{added}} suono/i aggiunto/i o aggiornato/i, {{rejected}} illeggibile/i scartato/i.",
     "erreurFichier": "Questo file non è un’esportazione di suoni CCMusic.",
     "erreurVersion": "Questo file viene da una versione più recente di CCMusic: aggiorna questa pagina."
+  },
+  "pwa": {
+    "echantillons": {
+      "chargement": "Strumenti per l’uso offline: {{pourcent}}",
+      "fini": "Strumenti disponibili offline.",
+      "echec": "Strumenti: download incompleto, nuovo tentativo alla prossima apertura."
+    }
   }
 }

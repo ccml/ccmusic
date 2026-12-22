@@ -16,6 +16,9 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { filter, map } from 'rxjs';
 import { LanguagePickerComponent } from './core/i18n/language-picker.component';
 import { AppUpdateService } from './core/pwa/app-update.service';
+import { OfflineSamplesService } from './core/pwa/offline-samples.service';
+import { LanguageService } from './core/i18n/language.service';
+import { numberFormat } from './core/i18n/number-format';
 import { BoutonClavierMidiComponent } from './core/ui/clavier-midi/bouton-clavier-midi.component';
 
 interface Page {
@@ -51,6 +54,14 @@ const CLE_REPLIE = 'ccmusic.menu.replie';
 export class App {
   /** Vérifie dès le lancement si une nouvelle version est disponible. */
   protected readonly update = inject(AppUpdateService);
+  /** Application installée : les échantillons d'instruments se téléchargent pour le hors ligne. */
+  protected readonly echantillons = inject(OfflineSamplesService);
+  private readonly langue = inject(LanguageService);
+  protected readonly pourcentEchantillons = computed(() => {
+    const s = this.echantillons.status();
+    if (s?.state !== 'loading') return '';
+    return numberFormat(this.langue.current(), { style: 'percent' }).format(s.done / s.total);
+  });
   private readonly router = inject(Router);
 
   private readonly entete = viewChild.required<ElementRef<HTMLElement>>('entete');

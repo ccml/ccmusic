@@ -2111,5 +2111,12 @@
     "importEcartes": "{{added}} sound(s) added or updated, {{rejected}} unreadable one(s) skipped.",
     "erreurFichier": "This file is not a CCMusic sound export.",
     "erreurVersion": "This file comes from a newer version of CCMusic: update this page."
+  },
+  "pwa": {
+    "echantillons": {
+      "chargement": "Instruments for offline use: {{pourcent}}",
+      "fini": "Instruments available offline.",
+      "echec": "Instruments: download incomplete, will retry next time the app opens."
+    }
   }
 }
