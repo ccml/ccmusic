@@ -45,6 +45,10 @@ section n'a pas été reprise : en cas de doute, lire leur `CLAUDE.md` /
 - **Théorie** : barre « Accords · Gammes · Solfège » fixe en haut de chaque page
   (`theorie-section.component`), onglets des leçons fixes juste dessous ; pas d'intitulé
   répétant le nom de la page. Maquettes : canevas « Théorie CCMusic » (claude.ai).
+- **Timbre** : pas de titre de page ; deux lignes de commandes au-dessus des partiels (le son :
+  une seule liste, « Mes sons » compris ; puis comparer et retoucher), volume et coupure du
+  son au-dessus du clavier, explication des retouches à la place de l'aide sous les barres.
+  Maquettes : canevas « Timbre CCMusic » (claude.ai).
 - **Menu en colonne à gauche** (logo, sections avec leurs pages, clavier MIDI, langue),
   repliable aux icônes (`ccmusic.menu.replie`) ; sous 900 px, barre de 56 px en haut et menu
   en tiroir. Maquettes : canevas « Menu CCMusic » (claude.ai). La section

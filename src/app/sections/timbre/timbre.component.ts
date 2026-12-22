@@ -110,8 +110,17 @@ export class TimbreComponent {
   protected readonly librarySounds = computed(() =>
     this.library.sounds().filter((s) => s.kind === 'timbre'),
   );
-  /** Son de la bibliothèque ouvert dans l'éditeur (null : un timbre fourni ou importé). */
-  protected readonly libraryId = signal<string | null>(null);
+  /** Son de la bibliothèque ouvert dans l'éditeur (sinon : un timbre fourni ou importé). */
+  protected readonly libraryId = computed(() => this.store.opened()?.id);
+  protected readonly libraryPrefix = LIBRARY_PREFIX;
+  /** Ce que fait entendre la comparaison, en infobulle. */
+  protected readonly compareHint = computed(() =>
+    this.store.original()
+      ? 'timbre.comparer.memeHauteur'
+      : this.store.modified()
+        ? 'timbre.comparer.derniereNote'
+        : 'timbre.comparer.modifiez',
+  );
   protected readonly saving = signal(false);
   protected readonly saveName = signal('');
   protected readonly libraryMessage = signal<Message | null>(null);
@@ -190,7 +199,13 @@ export class TimbreComponent {
     // Quitter la section coupe les notes qui sonnent encore (le contexte reste ouvert).
     const destroyRef = inject(DestroyRef);
     destroyRef.onDestroy(() => this.performance.panic());
-    void this.library.load();
+    void this.library.load().then(() => {
+      // Le son ouvert a pu être supprimé depuis la page « Mes sons ».
+      const id = this.libraryId();
+      if (id && !this.library.get(id)) {
+        this.store.forgetSaved();
+      }
+    });
     // Tant que la section est affichée, le clavier MIDI joue le timbre.
     inject(MidiInputService).claim(destroyRef);
     this.computerKeyboard.claim(
@@ -229,25 +244,26 @@ export class TimbreComponent {
     select.blur();
   }
 
-  protected onPreset(event: Event): void {
+  /** Un timbre fourni ou importé, ou un son de la bibliothèque. */
+  protected onSound(event: Event): void {
     const select = event.target as HTMLSelectElement;
-    this.libraryId.set(null);
-    this.store.loadPreset(select.value);
+    if (select.value.startsWith(LIBRARY_PREFIX)) {
+      this.openFromLibrary(select.value.slice(LIBRARY_PREFIX.length));
+    } else {
+      this.store.loadPreset(select.value);
+    }
     // Rend les lettres au clavier musical.
     select.blur();
   }
 
   /** Ouvre un timbre de la bibliothèque dans l'éditeur. */
-  protected onLibrary(event: Event): void {
-    const select = event.target as HTMLSelectElement;
-    const sound = this.library.get(select.value);
+  private openFromLibrary(id: string): void {
+    const sound = this.library.get(id);
     const timbre = sound && timbreOf(sound);
     if (sound && timbre) {
-      this.store.replaceTimbre(timbre);
-      this.libraryId.set(sound.id);
+      this.store.openSaved(sound.id, timbre);
       this.libraryMessage.set(null);
     }
-    select.blur();
   }
 
   /** Le timbre en cours, tel quel, comme source TIMBRE du synthé analogique. */
@@ -275,12 +291,15 @@ export class TimbreComponent {
   protected async save(asCopy: boolean): Promise<void> {
     const name = this.saveName().trim() || this.t('timbre.bibliotheque.sansNom');
     const timbre = { ...this.store.timbre(), name };
-    const id = this.libraryId();
+    let id = this.libraryId();
     if (id && !asCopy && this.library.get(id)) {
       await this.library.update(id, timbre, name);
     } else {
-      const sound = await this.library.add('timbre', name, timbre);
-      this.libraryId.set(sound.id);
+      id = (await this.library.add('timbre', name, timbre)).id;
+    }
+    // Stockage refusé : rien n'a été enregistré, le timbre de départ ne change pas.
+    if (this.library.get(id)) {
+      this.store.markSaved(id, timbre);
     }
     this.saving.set(false);
     this.libraryMessage.set(
@@ -376,6 +395,9 @@ export class TimbreComponent {
     this.performance.noteOff(note, 'pointer');
   }
 }
+
+/** Distingue, dans la liste des sons, ceux de la bibliothèque. */
+const LIBRARY_PREFIX = 'son:';
 
 type WaveView = 'wave' | 'spectrogram';
 const VIEW_KEY = 'ccmusic.timbre.vue';

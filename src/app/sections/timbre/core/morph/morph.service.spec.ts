@@ -7,6 +7,7 @@ import { TimbreStore } from '../storage/timbre-store.service';
 import { TweakService } from '../storage/tweak.service';
 import { PRESETS } from '../timbre/presets';
 import { Timbre, sameSound } from '../timbre/timbre';
+import { TWEAKS } from '../timbre/tweaks';
 import { MIX, MorphService, SWEEP_SECONDS } from './morph.service';
 
 describe('MorphService', () => {
@@ -73,6 +74,19 @@ describe('MorphService', () => {
     });
     tweaker.undo();
     expect(store.timbre()).toBe(mine);
+  });
+
+  it('nomme les timbres par un message, traduit aussi au milieu d’une phrase', () => {
+    store.loadPreset('violoncelle');
+    TestBed.inject(TweakService).apply(TWEAKS[0]);
+    service.open();
+    expect(service.sourceName()).toEqual({
+      key: 'timbre.morphing.modifie',
+      params: { name: { key: 'timbre.presets.violoncelle' } },
+    });
+    service.setTarget('hautbois');
+    expect(service.target().name).toEqual({ key: 'timbre.presets.hautbois' });
+    service.close();
   });
 
   it('ne garde rien au départ du curseur', () => {

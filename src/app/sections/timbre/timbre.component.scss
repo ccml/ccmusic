@@ -1,3 +1,7 @@
+:host {
+  container: timbre / inline-size;
+}
+
 .shell {
   display: flex;
   flex-direction: column;
@@ -22,26 +26,81 @@
   }
 }
 
-header {
+// Deux lignes au-dessus de l'éditeur : le son, puis l'écoute et les retouches.
+header,
+.tools,
+.playing {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 8px 16px;
+}
 
-  label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sound {
+  width: 184px;
+  font-weight: 600;
+}
+
+// Boutons accolés : un seul choix parmi trois.
+.segments {
+  display: flex;
+
+  button {
+    padding-inline: 10px;
+    border-radius: 0;
+
+    &:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+
+    &:last-child {
+      border-radius: 0 6px 6px 0;
+    }
+
+    + button {
+      margin-left: 1px;
+    }
+  }
+}
+
+.tweaks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  button {
+    padding-inline: 9px;
+  }
+}
+
+.icon,
+.tweaks .icon {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  padding: 4px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 }
 
 select {
   max-width: 240px;
-}
-
-h1 {
-  margin: 0;
-  font-size: 20px;
 }
 
 h2 {
@@ -55,12 +114,9 @@ h2 {
 }
 
 .volume {
-  margin-left: auto;
-
-  input {
-    width: 120px;
-    accent-color: var(--accent);
-  }
+  width: 120px;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 .notice {
@@ -153,11 +209,6 @@ h2 {
   }
 }
 
-// À côté des boutons s'il y a la place, sinon en dessous.
-.message {
-  flex: 1 1 220px;
-}
-
 main {
   flex: 1;
   display: grid;
@@ -180,6 +231,12 @@ app-waveform-view,
 app-spectrogram-view {
   flex: 1 1 0;
   min-height: 0;
+}
+
+// Jamais écrasée par les réglages voisins : au besoin, la page défile.
+app-waveform-view,
+app-spectrogram-view {
+  min-height: 64px;
 }
 
 .title {
@@ -246,18 +303,16 @@ app-spectrogram-view {
   color: var(--muted);
 }
 
-.octave app-midi-status {
-  flex: 1;
+.playing {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .octave {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 8px;
-  margin-bottom: 8px;
-  font-size: 13px;
-  color: var(--muted);
 
   button {
     min-width: 36px;
@@ -283,7 +338,7 @@ app-keyboard {
 @media (min-width: 900px) {
   main {
     grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
-    grid-template-rows: minmax(110px, 1fr) auto;
+    grid-template-rows: minmax(min-content, 1fr) auto;
   }
 
   .partials {
@@ -304,12 +359,6 @@ app-keyboard {
   }
 }
 
-@media (max-height: 780px) and (min-width: 900px) {
-  main {
-    grid-template-rows: minmax(90px, 1fr) auto;
-  }
-}
-
 @media (max-width: 899px) {
   main {
     grid-template-rows: minmax(204px, 2fr) minmax(102px, 1fr) auto;
@@ -322,13 +371,107 @@ app-keyboard {
 }
 
 @media (max-width: 899px) {
-  // Laisse la place du bouton « Défi » sur la première ligne.
   select {
     max-width: 170px;
+  }
+}
+
+// Téléphone : le titre des partiels passe sur plusieurs lignes. Les barres gardent leur
+// hauteur, et la page défile.
+@media (max-width: 699px) {
+  main,
+  main:has(.envelope.folded) {
+    grid-template-rows: auto minmax(219px, 1fr) auto;
+  }
+
+  .tour:has(.envelope) {
+    grid-template-rows: auto auto;
+  }
+
+  app-partial-bars {
+    flex: none;
+    height: 220px;
   }
 }
 
 // Défi avant la réponse : les barres occupent toute la place.
 .tour > .partials:only-child {
   grid-area: 1 / 1 / -1 / -1;
+}
+
+// Largeur réelle de la section, menu déduit (tablette, téléphone déplié) : les commandes
+// restent sur deux lignes. Le groupe « Comparer » garde son nom pour les lecteurs d'écran.
+@container timbre (max-width: 970px) {
+  .sound {
+    width: 140px;
+  }
+
+  header button,
+  .segments button {
+    padding-inline: 8px;
+  }
+
+  .tweaks button {
+    padding-inline: 6px;
+  }
+
+  .group {
+    gap: 6px;
+  }
+
+  header,
+  .tools {
+    column-gap: 10px;
+  }
+
+  .compare-label {
+    display: none;
+  }
+
+  .wave .params button {
+    padding-inline: 6px;
+  }
+
+  // Morphing : sur deux lignes aussi.
+  .compare {
+    gap: 6px;
+
+    button {
+      padding-inline: 7px;
+    }
+  }
+
+  .morph {
+    input[type='range'] {
+      flex-basis: 80px;
+      min-width: 80px;
+    }
+
+    .end {
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    select {
+      max-width: 160px;
+    }
+  }
+
+  .aspects {
+    column-gap: 8px;
+  }
+
+  .wave .about {
+    margin-left: 2px;
+  }
+
+  .playing {
+    column-gap: 8px;
+  }
+
+  .volume {
+    width: 80px;
+  }
 }

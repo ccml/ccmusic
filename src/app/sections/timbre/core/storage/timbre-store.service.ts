@@ -17,6 +17,12 @@ import { Draft, DraftRepository, IMPORTED_ID, ImportedSound } from './draft-repo
 
 const SAVE_DELAY = 300;
 
+/** Son de la bibliothèque ouvert dans l'éditeur, tel qu'il y est enregistré. */
+export interface OpenedSound {
+  readonly id: string;
+  readonly timbre: Timbre;
+}
+
 /** Timbre de départ : celui qui a été importé, ou un timbre fourni. */
 function originOf(id: string, imported: Timbre | undefined): { id: string; timbre: Timbre } {
   return id === IMPORTED_ID && imported
@@ -35,6 +41,11 @@ export class TimbreStore {
   /** Timbre provisoire du parcours « Découvrir » : jamais enregistré. */
   private readonly sandbox = signal<Timbre | undefined>(undefined);
   private readonly sound = signal<ImportedSound | undefined>(undefined);
+  /** `recorded` : issu de l'enregistrement importé en cours, qui reste son original. */
+  private readonly saved = signal<(OpenedSound & { readonly recorded: boolean }) | undefined>(
+    undefined,
+  );
+  readonly opened = computed<OpenedSound | undefined>(() => this.saved());
   /** Partiels retirés depuis l'ouverture du timbre : les rajouter les rend tels quels. */
   private spare: readonly Partial[] = [];
   private touched = false;
@@ -43,10 +54,14 @@ export class TimbreStore {
   readonly timbre = computed(() => this.sandbox() ?? this.draft().timbre);
   readonly presetId = computed(() => this.draft().presetId);
   readonly imported = computed(() => this.draft().imported);
-  /** Timbre de départ : fourni, ou tel qu'importé. */
-  readonly origin = computed(() => originOf(this.presetId(), this.imported()).timbre);
+  /** Timbre de départ : son de la bibliothèque, timbre fourni, ou tel qu'importé. */
+  readonly origin = computed(
+    () => this.saved()?.timbre ?? originOf(this.presetId(), this.imported()).timbre,
+  );
   /** Son d'origine, quand le timbre ouvert en est issu. */
-  readonly original = computed(() => (this.presetId() === IMPORTED_ID ? this.sound() : undefined));
+  readonly original = computed(() =>
+    this.presetId() === IMPORTED_ID && (this.saved()?.recorded ?? true) ? this.sound() : undefined,
+  );
   readonly modified = computed(() => !sameSound(this.timbre(), this.origin()));
 
   constructor() {
@@ -68,7 +83,25 @@ export class TimbreStore {
   loadPreset(id: string): void {
     const origin = originOf(id, this.imported());
     this.spare = [];
+    this.saved.set(undefined);
     this.update({ ...this.draft(), presetId: origin.id, timbre: origin.timbre });
+  }
+
+  /** Ouvre un son de la bibliothèque : il devient le timbre de départ. */
+  openSaved(id: string, timbre: Timbre): void {
+    this.spare = [];
+    this.saved.set({ id, timbre, recorded: false });
+    this.update({ ...this.draft(), timbre });
+  }
+
+  /** Le timbre en cours vient d'être enregistré sous ce son, sans quitter son original. */
+  markSaved(id: string, timbre: Timbre): void {
+    this.saved.set({ id, timbre, recorded: this.original() !== undefined });
+  }
+
+  /** Le son ouvert n'est plus dans la bibliothèque. */
+  forgetSaved(): void {
+    this.saved.set(undefined);
   }
 
   /** Remplace le timbre importé précédent, et l'ouvre. */
@@ -78,6 +111,7 @@ export class TimbreStore {
     this.spare = [];
     clearTimeout(this.timer);
     this.timer = undefined;
+    this.saved.set(undefined);
     this.draft.set(draft);
     this.sound.set(sound);
     this.repository
@@ -97,6 +131,11 @@ export class TimbreStore {
 
   /** Revient au timbre de départ. */
   reset(): void {
+    if (this.saved()) {
+      this.spare = [];
+      this.update({ ...this.draft(), timbre: this.origin() });
+      return;
+    }
     this.loadPreset(this.presetId());
   }
 

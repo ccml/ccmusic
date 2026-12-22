@@ -1304,19 +1304,19 @@ timbre.familles.claviers,Claviers,Keyboards,Tastiere,,,
 timbre.familles.percussions,Percussions,Percussion,Percussioni,,,
 timbre.familles.synthese,Synthèse,Synthesis,Sintesi,,,
 timbre.ui.titre,Timbre,Timbre,Timbro,,,
+timbre.ui.son,Son,Sound,Suono,,,nouvelle
 timbre.ui.decouvrir,Découvrir,Discover,Scopri,,,
 timbre.ui.decouvrirAide,Comprendre le timbre en sept étapes,Understand timbre in seven steps,Capire il timbro in sette tappe,,,
 timbre.ui.defi,Défi,Challenge,Sfida,,,
 timbre.ui.defiAide,Reproduire un timbre mystère à l’oreille,Recreate a mystery timbre by ear,Riprodurre a orecchio un timbro misterioso,,,
 timbre.ui.morphingAide,Passer peu à peu de votre timbre à un autre,Move gradually from your timbre to another,Passare a poco a poco dal tuo timbro a un altro,,,
 timbre.ui.importe,Importé : {{name}},Imported: {{name}},Importato: {{name}},,,
-timbre.ui.importer,Importer un son,Import a sound,Importa un suono,,,
+timbre.ui.importer,Importer,Import,Importa,,,nouvelle
 timbre.ui.importerAide,Un fichier audio contenant une seule note,An audio file containing a single note,Un file audio che contiene una sola nota,,,
-timbre.ui.enregistrer,Enregistrer,Record,Registra,,,
-timbre.ui.enregistrerAide,Jouer une seule note devant le micro,Play a single note into the microphone,Suonare una sola nota davanti al microfono,,,
+timbre.ui.micro,Micro,Mic,Microfono,,,nouvelle
+timbre.ui.microAide,Enregistrer une seule note au micro,Record a single note with the microphone,Registrare una sola nota al microfono,,,nouvelle
 timbre.ui.enregistrerImpossible,Ce navigateur ne permet pas d’enregistrer ici (une connexion HTTPS est nécessaire),This browser cannot record here (an HTTPS connection is required),Questo browser non permette di registrare qui (serve una connessione HTTPS),,,
 timbre.ui.reinitialiser,Réinitialiser,Reset,Ripristina,,,
-timbre.ui.modifie,modifié,modified,modificato,,,
 timbre.ui.volume,Volume,Volume,Volume,,,
 timbre.ui.couper,Couper le son,Mute,Silenzia,,,
 timbre.ui.arreter,Arrêter,Stop,Ferma,,,
@@ -1368,8 +1368,9 @@ timbre.import.reussi,"« {{name}} » importé : note {{note}} ({{frequency}} Hz)
 timbre.comparer.groupe,Comparaison avec l’original,Comparison with the original,Confronto con l’originale,,,
 timbre.comparer.titre,Comparer,Compare,Confronta,,,
 timbre.comparer.original,Son d’origine,Original sound,Suono originale,,,
-timbre.comparer.depart,Timbre de départ,Starting timbre,Timbro di partenza,,,
+timbre.comparer.depart,Départ,Start,Partenza,,,nouvelle
 timbre.comparer.maVersion,Ma version,My version,La mia versione,,,
+timbre.comparer.alterner,Alterner,Alternate,Alterna,,,nouvelle
 timbre.comparer.lUnPuisLAutre,L’un puis l’autre,One then the other,L’uno poi l’altro,,,
 timbre.comparer.memeHauteur,"Même hauteur, même durée, même volume.","Same pitch, same length, same volume.","Stessa altezza, stessa durata, stesso volume.",,,
 timbre.comparer.derniereNote,"Sur la dernière note jouée, au même volume.","On the last note played, at the same volume.","Sull’ultima nota suonata, allo stesso volume.",,,
@@ -1412,10 +1413,9 @@ timbre.midi.pret,"MIDI prêt : branchez un clavier, il sera reconnu tout seul.",
 timbre.midi.geste,Cliquez une fois dans la page pour autoriser le son.,Click once in the page to allow sound.,Clicca una volta nella pagina per consentire il suono.,,,
 timbre.midi.entrees,MIDI : {{names}},MIDI: {{names}},MIDI: {{names}},,,
 timbre.bibliotheque.mesSons,Mes sons,My sounds,I miei suoni,,,nouvelle
-timbre.bibliotheque.choisir,Ouvrir…,Open…,Apri…,,,nouvelle
 timbre.bibliotheque.vide,Aucun son enregistré,No saved sounds,Nessun suono salvato,,,nouvelle
-timbre.bibliotheque.enregistrer,Enregistrer dans Mes sons,Save to My sounds,Salva nei miei suoni,,,nouvelle
-timbre.bibliotheque.enregistrerAide,Garde ce timbre dans la bibliothèque : la partition pourra le jouer.,Keep this timbre in the library: scores can then play it.,Conserva questo timbro nella libreria: lo spartito potrà suonarlo.,,,nouvelle
+timbre.bibliotheque.enregistrer,Enregistrer,Save,Salva,,,nouvelle
+timbre.bibliotheque.enregistrerAide,Garde ce timbre dans Mes sons : la partition pourra le jouer.,Keep this timbre in My sounds: scores can then play it.,Conserva questo timbro nei miei suoni: lo spartito potrà suonarlo.,,,nouvelle
 timbre.bibliotheque.nom,Nom,Name,Nome,,,nouvelle
 timbre.bibliotheque.mettreAJour,Mettre à jour,Update,Aggiorna,,,nouvelle
 timbre.bibliotheque.copie,Enregistrer une copie,Save a copy,Salva una copia,,,nouvelle

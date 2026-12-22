@@ -1,120 +1,112 @@
 <div class="shell">
-  <header>
-    <h1>{{ 'timbre.ui.titre' | translate }}</h1>
-    @if (!guided() && !morph.active()) {
-      <button
-        #discover
-        type="button"
-        class="discover"
-        [title]="'timbre.ui.decouvrirAide' | translate"
-        (click)="tour.start()"
-      >
-        {{ 'timbre.ui.decouvrir' | translate }}
-      </button>
-      <button
-        #dare
-        type="button"
-        class="discover"
-        [title]="'timbre.ui.defiAide' | translate"
-        (click)="challenge.start()"
-      >
-        {{ 'timbre.ui.defi' | translate }}
-      </button>
-      <button
-        #mix
-        type="button"
-        class="discover"
-        [title]="'timbre.ui.morphingAide' | translate"
-        [disabled]="importer.busy() || mic.state() !== 'idle'"
-        (click)="morph.open()"
-      >
-        {{ 'timbre.lexique.morphing.titre' | translate }}
-      </button>
-      <label>
-        {{ 'timbre.lexique.timbre.titre' | translate }}
-        <select (change)="onPreset($event)">
+  <h1 class="visually-hidden-h1">{{ 'timbre.ui.titre' | translate }}</h1>
+  @if (!guided() && !morph.active()) {
+    <header>
+      <div class="group">
+        <select
+          class="sound"
+          [attr.aria-label]="'timbre.ui.son' | translate"
+          (change)="onSound($event)"
+        >
           @for (family of families; track family.name) {
             <optgroup [label]="family.name | translate">
               @for (preset of family.presets; track preset.id) {
-                <option [value]="preset.id" [selected]="preset.id === store.presetId()">
+                <option
+                  [value]="preset.id"
+                  [selected]="!libraryId() && preset.id === store.presetId()"
+                >
                   {{ 'timbre.presets.' + preset.id | translate }}
                 </option>
               }
             </optgroup>
           }
           @if (store.imported(); as imported) {
-            <option [value]="importedId" [selected]="store.presetId() === importedId">
+            <option
+              [value]="importedId"
+              [selected]="!libraryId() && store.presetId() === importedId"
+            >
               {{ 'timbre.ui.importe' | translate: { name: imported.name } }}
             </option>
           }
+          <optgroup [label]="'timbre.bibliotheque.mesSons' | translate">
+            @for (sound of librarySounds(); track sound.id) {
+              <option [value]="libraryPrefix + sound.id" [selected]="sound.id === libraryId()">
+                {{ sound.name }}
+              </option>
+            } @empty {
+              <option disabled>{{ 'timbre.bibliotheque.vide' | translate }}</option>
+            }
+          </optgroup>
         </select>
-      </label>
-      <button
-        type="button"
-        [title]="'timbre.ui.importerAide' | translate"
-        [disabled]="importer.busy() || mic.state() !== 'idle'"
-        (click)="file.click()"
-      >
-        {{ 'timbre.ui.importer' | translate }}
-      </button>
-      <input #file type="file" accept="audio/*" hidden (change)="onFile($event)" />
-      <button
-        type="button"
-        [title]="
-          mic.supported
-            ? ('timbre.ui.enregistrerAide' | translate)
-            : ('timbre.ui.enregistrerImpossible' | translate)
-        "
-        [disabled]="!mic.supported || importer.busy() || mic.state() !== 'idle'"
-        (click)="mic.start()"
-      >
-        {{ 'timbre.ui.enregistrer' | translate }}
-      </button>
-      <button type="button" [disabled]="!store.modified()" (click)="store.reset()">
-        {{ 'timbre.ui.reinitialiser' | translate }}
-      </button>
-      <label>
-        {{ 'timbre.bibliotheque.mesSons' | translate }}
-        <select (change)="onLibrary($event)" [disabled]="!librarySounds().length">
-          <option value="" [selected]="!libraryId()">
-            {{
-              (librarySounds().length ? 'timbre.bibliotheque.choisir' : 'timbre.bibliotheque.vide')
-                | translate
-            }}
-          </option>
-          @for (sound of librarySounds(); track sound.id) {
-            <option [value]="sound.id" [selected]="sound.id === libraryId()">{{ sound.name }}</option>
-          }
-        </select>
-      </label>
-      <button
-        type="button"
-        [title]="'timbre.bibliotheque.enregistrerAide' | translate"
-        [disabled]="saving()"
-        (click)="openSave()"
-      >
-        {{ 'timbre.bibliotheque.enregistrer' | translate }}
-      </button>
-      <button type="button" [title]="'timbre.synthe.ouvrirAide' | translate" (click)="openInSynth()">
-        {{ 'timbre.synthe.ouvrir' | translate }}
-      </button>
-      <span class="state" role="status">{{
-        store.modified() ? ('timbre.ui.modifie' | translate) : ''
-      }}</span>
-    }
-    <label class="volume">
-      {{ 'timbre.ui.volume' | translate }}
-      <input
-        type="range"
-        min="0"
-        max="1"
-        step="0.01"
-        [value]="engine.volume()"
-        (input)="onVolume($event)"
-      />
-    </label>
-    <button type="button" (click)="silence()">{{ 'timbre.ui.couper' | translate }}</button>
-  </header>
+        <button
+          type="button"
+          [title]="'timbre.ui.importerAide' | translate"
+          [disabled]="importer.busy() || mic.state() !== 'idle'"
+          (click)="file.click()"
+        >
+          {{ 'timbre.ui.importer' | translate }}
+        </button>
+        <input #file type="file" accept="audio/*" hidden (change)="onFile($event)" />
+        <button
+          type="button"
+          [title]="
+            mic.supported
+              ? ('timbre.ui.microAide' | translate)
+              : ('timbre.ui.enregistrerImpossible' | translate)
+          "
+          [disabled]="!mic.supported || importer.busy() || mic.state() !== 'idle'"
+          (click)="mic.start()"
+        >
+          {{ 'timbre.ui.micro' | translate }}
+        </button>
+        <button
+          type="button"
+          [title]="'timbre.bibliotheque.enregistrerAide' | translate"
+          [disabled]="saving()"
+          (click)="openSave()"
+        >
+          {{ 'timbre.bibliotheque.enregistrer' | translate }}
+        </button>
+        <button
+          type="button"
+          [title]="'timbre.synthe.ouvrirAide' | translate"
+          (click)="openInSynth()"
+        >
+          {{ 'timbre.synthe.ouvrir' | translate }}
+        </button>
+      </div>
+      <div class="group">
+        <button
+          #discover
+          type="button"
+          class="discover"
+          [title]="'timbre.ui.decouvrirAide' | translate"
+          (click)="tour.start()"
+        >
+          {{ 'timbre.ui.decouvrir' | translate }}
+        </button>
+        <button
+          #dare
+          type="button"
+          class="discover"
+          [title]="'timbre.ui.defiAide' | translate"
+          (click)="challenge.start()"
+        >
+          {{ 'timbre.ui.defi' | translate }}
+        </button>
+        <button
+          #mix
+          type="button"
+          class="discover"
+          [title]="'timbre.ui.morphingAide' | translate"
+          [disabled]="importer.busy() || mic.state() !== 'idle'"
+          (click)="morph.open()"
+        >
+          {{ 'timbre.lexique.morphing.titre' | translate }}
+        </button>
+      </div>
+    </header>
+  }
   @if (saving()) {
     <form class="save-row" (submit)="$event.preventDefault(); save(false)">
       <label>
@@ -305,49 +297,80 @@
       </span>
     </div>
   } @else {
-    <div class="compare" role="group" [attr.aria-label]="'timbre.comparer.groupe' | translate">
-      <span>{{ 'timbre.comparer.titre' | translate }}</span>
-      <button
-        type="button"
-        [attr.aria-pressed]="comparison.playing() === 'original'"
-        (click)="comparison.toggle('original')"
-      >
-        {{ (store.original() ? 'timbre.comparer.original' : 'timbre.comparer.depart') | translate }}
-      </button>
-      <button
-        type="button"
-        [attr.aria-pressed]="comparison.playing() === 'version'"
-        (click)="comparison.toggle('version')"
-      >
-        {{ 'timbre.comparer.maVersion' | translate }}
-      </button>
-      <button type="button" (click)="comparison.toggle('both')">
-        {{
-          (comparison.mode() === 'both' ? 'timbre.ui.arreter' : 'timbre.comparer.lUnPuisLAutre')
-            | translate
-        }}
-      </button>
-      <span class="hint message">
-        @if (store.original()) {
-          {{ 'timbre.comparer.memeHauteur' | translate }}
-        } @else if (store.modified()) {
-          {{ 'timbre.comparer.derniereNote' | translate }}
-        } @else {
-          {{ 'timbre.comparer.modifiez' | translate }}
-        }
-      </span>
-    </div>
-    <div class="compare" role="group" [attr.aria-label]="'timbre.retouches.groupe' | translate">
-      <span>{{ 'timbre.retouches.titre' | translate }}</span>
-      @for (tweak of tweaks; track tweak.id) {
-        <button type="button" (click)="onTweak(tweak)">{{ tweak.label | translate }}</button>
-      }
-      <span class="hint message" role="status">{{
-        tweaker.message() || 'timbre.retouches.parDefaut' | message
-      }}</span>
-      <button type="button" [disabled]="!tweaker.canUndo()" (click)="onUndo()">
-        {{ 'timbre.ui.annuler' | translate }}
-      </button>
+    <div class="tools">
+      <div class="group" role="group" [attr.aria-label]="'timbre.comparer.groupe' | translate">
+        <span class="compare-label">{{ 'timbre.comparer.titre' | translate }}</span>
+        <div class="segments">
+          <button
+            type="button"
+            [title]="compareHint() | translate"
+            [attr.aria-pressed]="comparison.playing() === 'original'"
+            (click)="comparison.toggle('original')"
+          >
+            {{
+              (store.original() ? 'timbre.comparer.original' : 'timbre.comparer.depart') | translate
+            }}
+          </button>
+          <button
+            type="button"
+            [title]="compareHint() | translate"
+            [attr.aria-pressed]="comparison.playing() === 'version'"
+            (click)="comparison.toggle('version')"
+          >
+            {{ 'timbre.comparer.maVersion' | translate }}
+          </button>
+          <button
+            type="button"
+            [title]="'timbre.comparer.lUnPuisLAutre' | translate"
+            (click)="comparison.toggle('both')"
+          >
+            {{
+              (comparison.mode() === 'both' ? 'timbre.ui.arreter' : 'timbre.comparer.alterner')
+                | translate
+            }}
+          </button>
+        </div>
+      </div>
+      <div class="group" role="group" [attr.aria-label]="'timbre.retouches.groupe' | translate">
+        <span>{{ 'timbre.retouches.titre' | translate }}</span>
+        <div class="tweaks">
+          @for (tweak of tweaks; track tweak.id) {
+            <button
+              type="button"
+              [title]="'timbre.retouches.parDefaut' | translate"
+              (click)="onTweak(tweak)"
+            >
+              {{ tweak.label | translate }}
+            </button>
+          }
+        </div>
+        <div class="tweaks">
+          <button
+            type="button"
+            class="icon"
+            [title]="'timbre.ui.annuler' | translate"
+            [attr.aria-label]="'timbre.ui.annuler' | translate"
+            [disabled]="!tweaker.canUndo()"
+            (click)="onUndo()"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon"
+            [title]="'timbre.ui.reinitialiser' | translate"
+            [attr.aria-label]="'timbre.ui.reinitialiser' | translate"
+            [disabled]="!store.modified()"
+            (click)="store.reset()"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4v6h6M4.5 10a8 8 0 1 1-.5 4" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
   }
 
@@ -393,11 +416,17 @@
         (ratioChange)="store.setPartialRatio($event.index, $event.ratio)"
         (positionChange)="store.setPartialParam(shownParam(), $event.index, $event.position)"
       />
-      <p class="hint">
-        {{ shownParam().hint | translate }}
-        {{
-          (guided() || morph.active() ? 'timbre.ui.enBas' : 'timbre.ui.enBasModifiable') | translate
-        }}
+      <!-- L'explication d'une retouche prend la place de l'aide, jusqu'au changement suivant. -->
+      <p class="hint" role="status">
+        @if (!guided() && !morph.active() && tweaker.message(); as explanation) {
+          {{ explanation | message }}
+        } @else {
+          {{ shownParam().hint | translate }}
+          {{
+            (guided() || morph.active() ? 'timbre.ui.enBas' : 'timbre.ui.enBasModifiable')
+              | translate
+          }}
+        }
       </p>
     </section>
     @if (showWave()) {
@@ -495,25 +524,51 @@
   </main>
 
   <footer>
-    <div class="octave">
+    <div class="playing">
       <app-midi-status />
-      <span>{{
-        'timbre.ui.clavierOrdinateur' | translate: { octave: computerKeyboard.octave() }
-      }}</span>
-      <button
-        type="button"
-        [attr.aria-label]="'timbre.ui.octaveInferieure' | translate"
-        (click)="computerKeyboard.shiftOctave(-1)"
-      >
-        −
-      </button>
-      <button
-        type="button"
-        [attr.aria-label]="'timbre.ui.octaveSuperieure' | translate"
-        (click)="computerKeyboard.shiftOctave(1)"
-      >
-        +
-      </button>
+      <div class="group">
+        <button
+          type="button"
+          class="icon"
+          [title]="'timbre.ui.couper' | translate"
+          [attr.aria-label]="'timbre.ui.couper' | translate"
+          (click)="silence()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6" />
+          </svg>
+        </button>
+        <input
+          type="range"
+          class="volume"
+          min="0"
+          max="1"
+          step="0.01"
+          [title]="'timbre.ui.volume' | translate"
+          [attr.aria-label]="'timbre.ui.volume' | translate"
+          [value]="engine.volume()"
+          (input)="onVolume($event)"
+        />
+      </div>
+      <div class="octave">
+        <span>{{
+          'timbre.ui.clavierOrdinateur' | translate: { octave: computerKeyboard.octave() }
+        }}</span>
+        <button
+          type="button"
+          [attr.aria-label]="'timbre.ui.octaveInferieure' | translate"
+          (click)="computerKeyboard.shiftOctave(-1)"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          [attr.aria-label]="'timbre.ui.octaveSuperieure' | translate"
+          (click)="computerKeyboard.shiftOctave(1)"
+        >
+          +
+        </button>
+      </div>
     </div>
     <app-keyboard [activeNotes]="litNotes()" (noteOn)="play($event)" (noteOff)="release($event)" />
   </footer>

@@ -18,7 +18,10 @@ const SWEEP_TICK_MS = 30;
 
 export interface MorphTarget {
   readonly id: string;
-  /** Nom affiché : clé de traduction ou message. */
+  /**
+   * Nom affiché : `Message` à traduire, ou nom donné par l'utilisateur. Jamais une clé seule :
+   * placée dans une phrase (« … (modifié) »), elle s'afficherait telle quelle.
+   */
   readonly name: string | Message;
   readonly timbre: Timbre;
 }
@@ -42,13 +45,17 @@ export class MorphService {
   /** Timbres vers lesquels glisser : les timbres fournis, et l'importé. */
   readonly targets = computed<readonly MorphTarget[]>(() => {
     const imported = this.store.imported();
-    const presets = PRESETS.map(({ id, timbre }) => ({ id, name: `timbre.presets.${id}`, timbre }));
+    const presets = PRESETS.map(({ id, timbre }) => ({
+      id,
+      name: message(`timbre.presets.${id}`),
+      timbre,
+    }));
     const name = message('timbre.ui.importe', { name: imported?.name });
     return imported ? [...presets, { id: IMPORTED_ID, name, timbre: imported }] : presets;
   });
   private readonly _target = signal<MorphTarget>({
     id: PRESETS[0].id,
-    name: `timbre.presets.${PRESETS[0].id}`,
+    name: message(`timbre.presets.${PRESETS[0].id}`),
     timbre: PRESETS[0].timbre,
   });
   readonly target = this._target.asReadonly();
@@ -77,13 +84,16 @@ export class MorphService {
   open(): void {
     this.comparison.stop();
     this.player.stop();
-    const presetId = this.store.presetId();
-    const preset = this.targets().find((t) => t.id === presetId);
+    const opened = this.store.opened();
+    const presetId = opened?.id ?? this.store.presetId();
+    const preset = opened
+      ? { name: opened.timbre.name }
+      : this.targets().find((t) => t.id === presetId);
     const name = preset
       ? this.store.modified()
         ? message('timbre.morphing.modifie', { name: preset.name })
         : preset.name
-      : 'timbre.morphing.votreTimbre';
+      : message('timbre.morphing.votreTimbre');
     this.source.set({ id: presetId, name, timbre: this.store.timbre() });
     // Partir vers un autre timbre que le sien.
     if (this._target().id === presetId) {
