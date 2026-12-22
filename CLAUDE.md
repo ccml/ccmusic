@@ -30,7 +30,8 @@ section n'a pas été reprise : en cas de doute, lire leur `CLAUDE.md` /
 - Les **données des anciens sites ne sont pas reprises** : aucun export/import,
   aucune compatibilité avec leurs clés de stockage.
 - Site en **français, anglais et italien**, internationalisation sur **tout** le site.
-  Français par défaut ; choix de l'utilisateur retenu dans `localStorage`
+  **Anglais par défaut** depuis le 23 décembre 2026 (français auparavant), sans détection de la
+  langue du navigateur ; choix de l'utilisateur retenu dans `localStorage`
   (`ccmusic.lang`) ; la langue n'apparaît **pas dans l'URL**.
 - **Coque Bootstrap** commune, à ajuster à l'usage.
 - Dépôt propre, **sans l'historique** des anciens dépôts : le code est copié.

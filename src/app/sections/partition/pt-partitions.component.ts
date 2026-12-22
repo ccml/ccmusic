@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '../../core/i18n/language.service';
 import { Partition } from './partition.modele';
-
-const DATE = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
 
 /** Liste des partitions enregistrées dans le navigateur : enregistrement, ouverture, suppression. */
 @Component({
@@ -75,6 +74,10 @@ const DATE = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: '
   `
 })
 export class PtPartitionsComponent {
+  private readonly langue = inject(LanguageService);
+  private readonly formatDate = computed(
+    () => new Intl.DateTimeFormat(this.langue.current(), { dateStyle: 'medium', timeStyle: 'short' }));
+
   partitions = input.required<Partition[]>();
   disponible = input(true);
   /** Identifiant de la partition ouverte (ou null si le travail n'est pas encore enregistré). */
@@ -92,6 +95,6 @@ export class PtPartitionsComponent {
   protected aSupprimer = signal<string | null>(null);
 
   protected date(ms: number): string {
-    return DATE.format(ms);
+    return this.formatDate().format(ms);
   }
 }

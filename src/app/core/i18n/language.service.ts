@@ -2,10 +2,10 @@ import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 
-/** Langues de l'interface. Le français est la langue par défaut. */
+/** Langues de l'interface. L'anglais est la langue par défaut. */
 export const LANGUAGES = ['fr', 'en', 'it'] as const;
 export type Language = (typeof LANGUAGES)[number];
-export const DEFAULT_LANGUAGE: Language = 'fr';
+export const DEFAULT_LANGUAGE: Language = 'en';
 
 /** Choix de l'utilisateur, retenu d'une visite à l'autre. */
 export const LANGUAGE_KEY = 'ccmusic.lang';
@@ -13,7 +13,7 @@ export const LANGUAGE_KEY = 'ccmusic.lang';
 export const isLanguage = (value: unknown): value is Language =>
   typeof value === 'string' && (LANGUAGES as readonly string[]).includes(value);
 
-/** Langue enregistrée, sinon le français (pas de détection de la langue du navigateur). */
+/** Langue enregistrée, sinon l'anglais (pas de détection de la langue du navigateur). */
 export function storedLanguage(storage: Pick<Storage, 'getItem'> | undefined): Language {
   try {
     const value = storage?.getItem(LANGUAGE_KEY);

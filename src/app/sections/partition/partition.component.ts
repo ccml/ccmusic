@@ -1854,7 +1854,11 @@ export class PartitionComponent implements OnInit, OnDestroy {
   protected exporterMidi(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     const p = this.partition();
-    const url = URL.createObjectURL(new Blob([versMidi(p) as BlobPart], { type: 'audio/midi' }));
+    const midi = versMidi(p, {
+      droite: this.i18n.instant('partition.cleMain.droite'),
+      gauche: this.i18n.instant('partition.cleMain.gauche')
+    });
+    const url = URL.createObjectURL(new Blob([midi as BlobPart], { type: 'audio/midi' }));
     const a = document.createElement('a');
     a.href = url;
     a.download = nomFichierMidi(p.titre);

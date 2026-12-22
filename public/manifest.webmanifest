@@ -2,7 +2,7 @@
   "id": "./",
   "name": "CCMusic",
   "short_name": "CCMusic",
-  "description": "Théorie, timbre, synthétiseurs et partitions / Theory, timbre, synthesizers and scores / Teoria, timbro, sintetizzatori e spartiti.",
+  "description": "Theory, timbre, synthesizers and scores / Théorie, timbre, synthétiseurs et partitions / Teoria, timbro, sintetizzatori e spartiti.",
   "display": "standalone",
   "background_color": "#15140f",
   "theme_color": "#15140f",
@@ -76,5 +76,5 @@
       "purpose": "maskable"
     }
   ],
-  "lang": "fr"
+  "lang": "en"
 }

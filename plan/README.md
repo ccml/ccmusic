@@ -7,7 +7,7 @@ Décisions du 21 décembre 2026 intégrées (voir `../analyse/05-decisions.md`) 
 domaine `ccmusic.ccmlits.net` ; données des anciens sites **non reprises** ;
 **fr / en / it** sur tout le site ; coque Bootstrap ; dépôt neuf ; **pas de
 coexistence** avec les anciens sites ; **moteur additif complet** dans le synthé ;
-**playground abandonné** ; français par défaut, langue choisie retenue dans
+**playground abandonné** ; anglais par défaut (depuis le 23 décembre 2026, français auparavant), langue choisie retenue dans
 `localStorage`, **pas dans l'URL** ; **pas de site de test** ; **mise en ligne
 quand tout est fini**.
 

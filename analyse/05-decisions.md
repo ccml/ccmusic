@@ -14,7 +14,7 @@ et leurs conséquences sur l'architecture et le plan.
 | D7 | **Le module additif complet de TimbreExplorer est repris** comme passerelle timbre → synthé | Pas d'étape intermédiaire « forme d'onde `PeriodicWave` » : le synthé joue le timbre complet (enveloppes par partiel, inharmonicité, bruit) via `additive-processor.js`, dans le modulaire **et** dans l'analogique. |
 | D8 | **Le playground de MyPianoTool n'est pas repris** | Retirer `pages/playground/` (autonome : rien d'autre ne l'importe), sa route, ses liens (menu, accueil) et ses clés `playground.*` de `fr.json`. |
 | D9 | **La langue n'apparaît pas dans l'adresse** | Mêmes URL pour les trois langues ; pas de `/fr/…`, ni de `hreflang`. Seule la version française sera indexée par les moteurs de recherche (perte acceptée). |
-| D10 | **Français par défaut** ; l'utilisateur change de langue dans l'application, son choix est retenu dans le `localStorage` | Pas de détection de la langue du navigateur. Clé `ccmusic.lang`. |
+| D10 | **Anglais par défaut** (décision du 23 décembre 2026 ; français auparavant) ; l'utilisateur change de langue dans l'application, son choix est retenu dans le `localStorage` | Pas de détection de la langue du navigateur. Clé `ccmusic.lang`. |
 | D11 | **Pas de site de test** | La recette se fait en local, sur le build de production servi en statique (et l'image Docker lancée en local). |
 | D12 | **Mise en ligne quand tout est fini** (pas d'urgence) | La bascule (phase 8) n'a lieu qu'après la phase 7. Pas de mise en ligne intermédiaire. |
 | D13 | **L'utilisateur relit lui-même** les traductions anglaise et italienne | Traductions livrées par lots, avec la liste des clés à relire ; une clé n'est marquée « relue » qu'après son retour. |
@@ -25,7 +25,7 @@ et leurs conséquences sur l'architecture et le plan.
 
 **Mécanisme.** `@ngx-translate` (déjà utilisé par MyPianoTool, ≈ 1 100 lignes de
 `fr.json`) est étendu à tout le site : `fr.json`, `en.json`, `it.json` dans
-`public/i18n/`. Langue : **français par défaut** ; l'utilisateur la change avec
+`public/i18n/`. Langue : **anglais par défaut** ; l'utilisateur la change avec
 le sélecteur de la coque, et son choix est retenu dans le `localStorage`
 (`ccmusic.lang`) pour ses visites suivantes (D10). Pas de détection de la langue
 du navigateur.

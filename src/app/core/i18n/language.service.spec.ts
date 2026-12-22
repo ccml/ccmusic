@@ -6,26 +6,26 @@ const storage = (value: string | null) => ({
 });
 
 describe('langue retenue', () => {
-  it('est le français par défaut', () => {
-    expect(DEFAULT_LANGUAGE).toBe('fr');
-    expect(storedLanguage(storage(null))).toBe('fr');
-    expect(storedLanguage(undefined)).toBe('fr');
+  it("est l'anglais par défaut", () => {
+    expect(DEFAULT_LANGUAGE).toBe('en');
+    expect(storedLanguage(storage(null))).toBe('en');
+    expect(storedLanguage(undefined)).toBe('en');
   });
 
   it('reprend le choix enregistré', () => {
     expect(storedLanguage(storage('it'))).toBe('it');
-    expect(storedLanguage(storage('en'))).toBe('en');
+    expect(storedLanguage(storage('fr'))).toBe('fr');
   });
 
   it('ignore une valeur inconnue ou un stockage inaccessible', () => {
-    expect(storedLanguage(storage('de'))).toBe('fr');
+    expect(storedLanguage(storage('de'))).toBe('en');
     expect(
       storedLanguage({
         getItem: () => {
           throw new Error('bloqué');
         },
       }),
-    ).toBe('fr');
+    ).toBe('en');
   });
 
   it('reconnaît les trois langues', () => {

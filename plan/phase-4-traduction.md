@@ -70,5 +70,6 @@ vérifiée dans les trois langues.
   ne les servait pas (404).
 - **Pratique** : `hour-tracker` est un outil de suivi d'heures de travail, traduit
   tel quel (à rediscuter au point commun : a-t-il sa place dans CCMusic ?).
-- Export MIDI : les noms de pistes (« Main droite / gauche ») et le nom de fichier
-  par défaut restent en français (métadonnées du fichier, non affichées par le site).
+- Export MIDI : les noms de pistes (« Main droite / gauche ») suivent la langue du site
+  (23 décembre 2026, `partition.cleMain.*`) ; seul le nom de fichier d'une partition sans
+  titre reste `partition`.

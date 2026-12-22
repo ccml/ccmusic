@@ -21,7 +21,8 @@ const VELOCITE = 80;
 /** Un évènement d'une piste, daté en tics du fichier. */
 interface Ev { tic: number; ordre: number; octets: number[] }
 
-export function versMidi(p: Partition): Uint8Array {
+/** `nomsPistes` : le nom de chaque main, dans la langue du site ; les logiciels de musique l'affichent. */
+export function versMidi(p: Partition, nomsPistes: Readonly<Record<Main, string>>): Uint8Array {
   const notes = notesJouees(p);
   const conducteur: Ev[] = [
     meta(0, 0x03, texte(p.titre || 'Partition')),
@@ -36,7 +37,7 @@ export function versMidi(p: Partition): Uint8Array {
     const deLaMain = notes.filter(n => n.main === main);
     if (!deLaMain.length) return;
     const evs: Ev[] = [
-      meta(0, 0x03, texte(main === 'droite' ? 'Main droite' : 'Main gauche')),
+      meta(0, 0x03, texte(nomsPistes[main])),
       { tic: 0, ordre: 0, octets: [0xc0 | (2 * m), 0] },
       { tic: 0, ordre: 0, octets: [0xc0 | (2 * m + 1), 0] }
     ];
