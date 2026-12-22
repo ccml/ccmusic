@@ -62,7 +62,6 @@
     "degree": "Degré",
     "harmonisation": "Harmonisation",
     "tonalite": "Tonalité",
-    "accord": "Accord",
     "prononce": "Prononcé",
     "ecrit": "Ecrit",
     "notationEU": "Notation (latine)",
@@ -1954,7 +1953,6 @@
         "titre3": "Harmonisation",
         "texte3": "<p>L’harmonisation d’une gamme consiste à appliquer des accords aux différents degrés de la gamme.</p>"
       },
-      "p1": "Cette section contient quelques explications de base concernant les notes, les fonctions des notes, les gammes et les accords.",
       "notes": {
         "titrePage1": "Piano Solfège Notes",
         "titre1": "Le nom des notes",
@@ -2017,7 +2015,6 @@
       }
     },
     "gammes": {
-      "gamme": "Gamme",
       "allumees": "Les notes de la gamme sont allumées",
       "reperes": "Repères",
       "cercleMajeur": "Cercle des quintes (majeur)",

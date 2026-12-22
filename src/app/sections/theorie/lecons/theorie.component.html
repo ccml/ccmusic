@@ -1,11 +1,9 @@
-<div class="wrap theorie-head">
-    <div class="eyebrow wide">{{ 'menu.theorie' | translate }}</div>
-    <p class="intro">{{ 'theorie.lecons.p1' | translate }}</p>
-    <nav class="chips subnav" [attr.aria-label]="'theorie.lecons.nav.aria' | translate">
-        <a class="chip" routerLink="/theorie/lecons/notes" routerLinkActive="on">{{ 'theorie.lecons.nav.notes' | translate }}</a>
-        <a class="chip" routerLink="/theorie/lecons/fonctions" routerLinkActive="on">{{ 'theorie.lecons.nav.fonctions' | translate }}</a>
-        <a class="chip" routerLink="/theorie/lecons/gammes" routerLinkActive="on">{{ 'theorie.lecons.nav.gammes' | translate }}</a>
-        <a class="chip" routerLink="/theorie/lecons/accords" routerLinkActive="on">{{ 'theorie.lecons.nav.accords' | translate }}</a>
+<div class="onglets">
+    <nav class="wrap" [attr.aria-label]="'theorie.lecons.nav.aria' | translate">
+        <a #notes class="chip" routerLink="/theorie/lecons/notes" routerLinkActive="on" ariaCurrentWhenActive="page" (isActiveChange)="$event && montrer(notes)">{{ 'theorie.lecons.nav.notes' | translate }}</a>
+        <a #fonctions class="chip" routerLink="/theorie/lecons/fonctions" routerLinkActive="on" ariaCurrentWhenActive="page" (isActiveChange)="$event && montrer(fonctions)">{{ 'theorie.lecons.nav.fonctions' | translate }}</a>
+        <a #gammes class="chip" routerLink="/theorie/lecons/gammes" routerLinkActive="on" ariaCurrentWhenActive="page" (isActiveChange)="$event && montrer(gammes)">{{ 'theorie.lecons.nav.gammes' | translate }}</a>
+        <a #accords class="chip" routerLink="/theorie/lecons/accords" routerLinkActive="on" ariaCurrentWhenActive="page" (isActiveChange)="$event && montrer(accords)">{{ 'theorie.lecons.nav.accords' | translate }}</a>
     </nav>
 </div>
 <router-outlet></router-outlet>

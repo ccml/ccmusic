@@ -27,6 +27,12 @@ export class TheorieComponent implements OnInit, OnDestroy {
     });
   }
 
+  /** Sur écran étroit, les onglets défilent de côté : amène celui de la leçon ouverte au milieu. */
+  protected montrer(lien: HTMLElement): void {
+    const nav = lien.parentElement;
+    if (nav) nav.scrollLeft = lien.offsetLeft - (nav.clientWidth - lien.offsetWidth) / 2;
+  }
+
   ngOnDestroy(): void {
     this.sub?.unsubscribe();
   }

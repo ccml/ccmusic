@@ -42,6 +42,9 @@ section n'a pas été reprise : en cas de doute, lire leur `CLAUDE.md` /
 - Le **moteur additif complet** de TimbreExplorer est repris dans le synthé
   (modulaire et analogique), sans étape `PeriodicWave`.
 - Le **playground** de MyPianoTool **n'est pas repris**.
+- **Théorie** : barre « Accords · Gammes · Solfège » fixe en haut de chaque page
+  (`theorie-section.component`), onglets des leçons fixes juste dessous ; pas d'intitulé
+  répétant le nom de la page. Maquettes : canevas « Théorie CCMusic » (claude.ai).
 - **Menu en colonne à gauche** (logo, sections avec leurs pages, clavier MIDI, langue),
   repliable aux icônes (`ccmusic.menu.replie`) ; sous 900 px, barre de 56 px en haut et menu
   en tiroir. Maquettes : canevas « Menu CCMusic » (claude.ai). La section

@@ -6,20 +6,8 @@
         font-weight: 600;
         letter-spacing: -0.03em;
         line-height: 1.04;
-        margin-top: 20px;
         max-width: 18ch;
         text-wrap: pretty;
-    }
-}
-
-.liens-theorie a {
-    color: inherit;
-    text-decoration: none;
-    &:hover,
-    &:focus-visible {
-        color: var(--accentInk);
-        text-decoration: underline;
-        text-underline-offset: 3px;
     }
 }
 

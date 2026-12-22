@@ -1,7 +1,6 @@
 @if (gamme.notes?.length) {
     @let root = gamme.notes[0];
     <div class="wrap page-head">
-        <div class="eyebrow wide">{{ 'theorie.gammes.gamme' | translate }}</div>
         <h1 class="scale-title">
             {{ (root.noteNonAlteree) | noteName: 'upper' }}{{ glyph(root.alteration) }}
             — {{ cleGamme(gamme.type.nom) | translate }}

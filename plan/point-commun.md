@@ -48,7 +48,7 @@ Les niveaux ont été réglés sur des mesures de crête, pas à l'oreille :
 
 ## Traductions à relire
 
-`plan/relecture-traductions.csv` : toutes les clés (1 601), colonnes « en relu » /
+`plan/relecture-traductions.csv` : toutes les clés (1 607), colonnes « en relu » /
 « it relu » à cocher ; la colonne « depuis phase 4 » marque les **73 clés nouvelles** des
 phases 5 à 7 :
 

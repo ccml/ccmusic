@@ -62,7 +62,6 @@
     "degree": "Grado",
     "harmonisation": "Armonizzazione",
     "tonalite": "Tonalità",
-    "accord": "Accordo",
     "prononce": "Pronuncia",
     "ecrit": "Scrittura",
     "notationEU": "Notazione (latina)",
@@ -1954,7 +1953,6 @@
         "titre3": "Armonizzazione",
         "texte3": "<p>Armonizzare una scala significa costruire accordi sui diversi gradi della scala.</p>"
       },
-      "p1": "Questa sezione contiene alcune spiegazioni di base su note, funzioni delle note, scale e accordi.",
       "notes": {
         "titrePage1": "Teoria al pianoforte: le note",
         "titre1": "Il nome delle note",
@@ -2017,7 +2015,6 @@
       }
     },
     "gammes": {
-      "gamme": "Scala",
       "allumees": "Le note della scala sono illuminate",
       "reperes": "Riferimenti",
       "cercleMajeur": "Circolo delle quinte (maggiore)",

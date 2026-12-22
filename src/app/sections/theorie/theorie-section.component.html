@@ -1,0 +1,13 @@
+<div class="barre">
+  <nav class="wrap" [attr.aria-label]="'theorie.accueil.pagesAria' | translate">
+    @for (lien of liens; track lien.path; let premier = $first) {
+      @if (!premier) {
+        <span class="point" aria-hidden="true">·</span>
+      }
+      <a [routerLink]="lien.path" routerLinkActive="on" ariaCurrentWhenActive="page">{{
+        lien.cle | translate
+      }}</a>
+    }
+  </nav>
+</div>
+<router-outlet />

@@ -1,16 +1,23 @@
-.theorie-head {
-    padding-top: clamp(36px, 5vw, 56px);
+:host {
+    display: block;
 }
 
-.intro {
-    font-size: clamp(17px, 1.8vw, 21px);
-    line-height: 1.6;
-    color: var(--ink);
-    margin-top: 18px;
-    max-width: 62ch;
-    text-wrap: pretty;
-}
+/* Onglets des leçons : fixes sous la barre de la section (theorie-section). */
+.onglets {
+    position: sticky;
+    top: calc(var(--entete-h, 0px) + var(--barre-theorie-h, 0px));
+    z-index: 11;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
 
-.subnav {
-    margin-top: 26px;
+    /* Une seule ligne : sur écran étroit, elle défile de côté. */
+    nav {
+        display: flex;
+        gap: 6px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
 }

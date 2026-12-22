@@ -33,13 +33,6 @@ export class AccueilComponent implements OnInit {
     }
   ];
 
-  /** Surtitre : un lien par page de la théorie. */
-  protected readonly liens = [
-    { path: '/theorie/accords', cle: 'theorie.accueil.liens.accords' },
-    { path: '/theorie/gammes', cle: 'theorie.accueil.liens.gammes' },
-    { path: '/theorie/lecons', cle: 'theorie.accueil.liens.solfege' },
-  ];
-
   public clavierPiano: ToucheClavier[] = [];
 
   ngOnInit(): void {

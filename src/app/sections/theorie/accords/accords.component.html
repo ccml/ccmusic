@@ -2,7 +2,6 @@
     @let root = accord.notes[0];
     @let typeKey = 'typeAccords.' + accord.type.nom;
     <div class="wrap page-head">
-        <div class="eyebrow wide">{{ 'labels.accord' | translate }}</div>
         <h1 class="chord-title">
             {{ (root.noteNonAlteree) | noteName: 'upper' }}{{ glyph(root.alteration) }}
             {{ (typeKey + '.nom') | translate }}

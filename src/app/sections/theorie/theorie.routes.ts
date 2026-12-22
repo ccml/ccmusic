@@ -7,6 +7,8 @@ export const THEORIE_ROUTES: Routes = [
   {
     path: '',
     providers: [providePrechargementPiano()],
+    loadComponent: () =>
+      import('./theorie-section.component').then((m) => m.TheorieSectionComponent),
     children: [
       {
         path: '',

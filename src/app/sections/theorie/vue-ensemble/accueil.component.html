@@ -1,12 +1,4 @@
 <div class="wrap hero">
-    <div class="eyebrow wide liens-theorie">
-        @for (lien of liens; track lien.path; let dernier = $last) {
-            <a [routerLink]="lien.path">{{ lien.cle | translate }}</a>
-            @if (!dernier) {
-                <span aria-hidden="true"> · </span>
-            }
-        }
-    </div>
     <h1>{{ 'theorie.accueil.titre' | translate }}</h1>
     <p class="lead-text">
         {{ 'theorie.accueil.intro' | translate }}
