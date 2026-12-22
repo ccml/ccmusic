@@ -1060,29 +1060,29 @@
   },
   "seo": {
     "accueil": {
-      "titre": "CCMusic",
+      "titre": "Solfège, synthés et partitions en ligne",
       "description": "CCMusic : solfège, gammes et accords, explorateur de timbre, synthétiseurs analogique et modulaire, éditeur de partitions."
     },
     "theorie": {
-      "titre": "Théorie",
+      "titre": "Solfège, gammes et accords au piano",
       "description": "Solfège, gammes et accords expliqués sur un clavier de piano."
     },
     "timbre": {
-      "titre": "Timbre",
+      "titre": "Explorateur de timbre : synthèse additive en ligne",
       "description": "Explorer et modifier le timbre d'un son par synthèse additive."
     },
     "synthe": {
-      "titre": "Synthé",
-      "description": "Synthétiseurs analogique et modulaire, looper, jouables en MIDI.",
       "analogique": {
-        "titre": "Synthé analogique"
+        "titre": "Synthétiseur analogique en ligne",
+        "description": "Jouer d’un synthétiseur analogique dans le navigateur : oscillateurs, filtre, enveloppes, LFO, presets et looper, en MIDI aussi."
       },
       "modulaire": {
-        "titre": "Synthé modulaire"
+        "titre": "Synthétiseur modulaire en ligne",
+        "description": "Construire ses sons sur un synthétiseur modulaire dans le navigateur : relier les modules par des câbles, jouer en MIDI, enregistrer des boucles."
       }
     },
     "partition": {
-      "titre": "Partition",
+      "titre": "Éditeur de partitions pour piano en ligne",
       "description": "Éditeur de partitions pour piano : écrire, importer, scanner, imprimer, écouter."
     },
     "sons": {
@@ -1097,11 +1097,11 @@
       "titre": "Page introuvable"
     },
     "accords": {
-      "titre": "Explorer les accords",
+      "titre": "Explorer les accords au piano",
       "description": "Explorer différents accords et les afficher sur un clavier de piano."
     },
     "gammes": {
-      "titre": "Explorer les gammes",
+      "titre": "Explorer les gammes et les modes au piano",
       "description": "Explorer gammes et modes, le cercle des quintes et l'harmonisation, sur un clavier de piano."
     },
     "lecons": {

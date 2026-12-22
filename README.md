@@ -59,7 +59,7 @@ lui, tout le reste du site fonctionne.
 |---|---|
 | `npm start` | Serveur de développement, rechargement à chaud |
 | `npm test` | Tests unitaires (Vitest, via `ng test`) |
-| `npm run build` | Build de production dans `dist/ccmusic/browser` |
+| `npm run build` | Build de production dans `dist/ccmusic/browser`, puis un HTML par page et `sitemap.xml` (`scripts/pages-seo.mjs`) |
 | `npm run piano:echantillons` (et `guitare`, `clavecin`, `accordeon`, `piano-droit`, `piano-fm`) | Télécharge et prépare une banque d'échantillons |
 | `npm run timbre:presets` | Régénère les timbres d'exemple à partir des enregistrements de `samples/` |
 

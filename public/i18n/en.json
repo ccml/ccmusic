@@ -1060,29 +1060,29 @@
   },
   "seo": {
     "accueil": {
-      "titre": "CCMusic",
+      "titre": "Music theory, synths and scores online",
       "description": "CCMusic: music theory, scales and chords, timbre explorer, analog and modular synthesizers, score editor."
     },
     "theorie": {
-      "titre": "Theory",
+      "titre": "Music theory on the piano",
       "description": "Music theory, scales and chords explained on a piano keyboard."
     },
     "timbre": {
-      "titre": "Timbre",
+      "titre": "Timbre explorer: additive synthesis online",
       "description": "Explore and edit the timbre of a sound with additive synthesis."
     },
     "synthe": {
-      "titre": "Synth",
-      "description": "Analog and modular synthesizers and a looper, playable over MIDI.",
       "analogique": {
-        "titre": "Analog synth"
+        "titre": "Online analog synthesizer",
+        "description": "Play an analog synthesizer in your browser: oscillators, filter, envelopes, LFO, presets and a looper, with MIDI support."
       },
       "modulaire": {
-        "titre": "Modular synth"
+        "titre": "Online modular synthesizer",
+        "description": "Build your own sounds on a modular synthesizer in your browser: connect the modules with cables, play over MIDI and record loops."
       }
     },
     "partition": {
-      "titre": "Score",
+      "titre": "Online piano score editor",
       "description": "Piano score editor: write, import, scan, print, listen."
     },
     "sons": {
@@ -1097,28 +1097,28 @@
       "titre": "Page not found"
     },
     "accords": {
-      "titre": "Explore chords",
+      "titre": "Piano chord explorer",
       "description": "Explore chords and show them on a piano keyboard."
     },
     "gammes": {
-      "titre": "Explore scales",
+      "titre": "Piano scale and mode explorer",
       "description": "Explore scales and modes, the circle of fifths and harmonization, on a piano keyboard."
     },
     "lecons": {
       "notes": {
-        "titre": "Theory: notes",
+        "titre": "Music theory: notes",
         "description": "Note names, accidentals, tones and semitones."
       },
       "fonctions": {
-        "titre": "Theory: note functions",
+        "titre": "Music theory: note functions",
         "description": "Tonic, dominant, leading tone: the function of each note in a scale."
       },
       "gammes": {
-        "titre": "Theory: scales",
+        "titre": "Music theory: scales",
         "description": "How major and minor scales and modes are built."
       },
       "accords": {
-        "titre": "Theory: chords",
+        "titre": "Music theory: chords",
         "description": "What chords are made of: thirds, fifths, sevenths."
       }
     },

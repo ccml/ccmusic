@@ -1,5 +1,6 @@
+<h1 class="visually-hidden-h1">{{ 'seo.partition.titre' | translate }}</h1>
 <div class="wrap page-head pt-head">
-    <h1>
+    <h2 class="titre-page">
         <span>{{ partition().titre }}</span>
         <button type="button" class="titre-btn" [attr.aria-expanded]="tonaliteOuverte()"
                 [attr.aria-label]="'partition.changerTonalite' | translate"
@@ -10,7 +11,7 @@
                       stroke-linecap="round" stroke-linejoin="round" />
             </svg>
         </button>
-    </h1>
+    </h2>
 
     <div class="meta">
         @if (partition().auteur) { <span class="accent-ink">{{ partition().auteur }}</span> }

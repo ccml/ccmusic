@@ -1,24 +1,28 @@
 import { DestroyRef, Injectable, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-
-const APP_NAME = 'CCMusic';
+import { pageTitle, pageUrl } from './pages';
 
 /**
  * Titre et description de chaque page, traduits. Une route déclare des **clés** :
  * `title: 'seo.accords.titre'` et `data: { description: 'seo.accords.description' }`.
- * Le titre et la description suivent les changements de langue.
+ * Le titre et la description suivent les changements de langue. L'adresse canonique et les
+ * balises de partage (Open Graph) suivent la page ; le HTML servi au départ les porte déjà
+ * (`scripts/pages-seo.mjs`).
  */
 @Injectable({ providedIn: 'root' })
 export class TranslatedTitleStrategy extends TitleStrategy {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
+  private readonly document = inject(DOCUMENT);
   private readonly translate = inject(TranslateService);
   private titleKey: string | undefined;
   private descriptionKey: string | undefined;
-  /** Page cachée (`data: { cachee: true }`) : hors des moteurs de recherche. */
+  /** Page cachée (`data: { cachee: true }`) ou introuvable : hors des moteurs de recherche. */
   private hidden = false;
+  private path = '/';
 
   constructor() {
     super();
@@ -30,25 +34,44 @@ export class TranslatedTitleStrategy extends TitleStrategy {
     this.titleKey = this.buildTitle(snapshot);
     this.descriptionKey = deepestData(snapshot.root, 'description');
     this.hidden = hiddenRoute(snapshot.root);
+    this.path = snapshot.url.split(/[?#]/)[0];
     this.apply();
   }
 
   private apply(): void {
     const page = this.titleKey ? String(this.translate.instant(this.titleKey)) : '';
-    this.title.setTitle(page && page !== APP_NAME ? `${page} · ${APP_NAME}` : APP_NAME);
-    const description = this.descriptionKey ?? 'seo.accueil.description';
-    this.meta.updateTag({
-      name: 'description',
-      content: String(this.translate.instant(description)),
-    });
+    const title = pageTitle(page);
+    const description = String(
+      this.translate.instant(this.descriptionKey ?? 'seo.accueil.description'),
+    );
+    this.title.setTitle(title);
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:title', content: title });
+    this.meta.updateTag({ property: 'og:description', content: description });
+    this.meta.updateTag({ property: 'og:url', content: pageUrl(this.path) });
+    this.setCanonical(this.hidden ? null : pageUrl(this.path));
     if (this.hidden) this.meta.updateTag({ name: 'robots', content: 'noindex, nofollow' });
     else this.meta.removeTag('name="robots"');
+  }
+
+  private setCanonical(href: string | null): void {
+    let link = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!href) {
+      link?.remove();
+      return;
+    }
+    if (!link) {
+      link = this.document.createElement('link');
+      link.rel = 'canonical';
+      this.document.head.append(link);
+    }
+    link.href = href;
   }
 }
 
 function hiddenRoute(route: ActivatedRouteSnapshot): boolean {
   for (let r: ActivatedRouteSnapshot | null = route; r; r = r.firstChild) {
-    if (r.data['cachee'] === true) return true;
+    if (r.data['cachee'] === true || r.data['introuvable'] === true) return true;
   }
   return false;
 }

@@ -56,6 +56,8 @@ partitions (titres d'œuvres : non traduits).
 **SEO.** La langue n'est pas dans l'adresse (D9) : les robots, qui n'ont pas de
 préférence enregistrée, voient le français. Seule la version française est
 indexée ; `<title>` et meta restent traduits pour l'utilisateur (onglet, favoris).
+*Mise à jour du 23 décembre 2026* : l'anglais étant devenu la langue par défaut, c'est la version
+**anglaise** qui est indexée.
 
 ## D7 en détail : le timbre complet dans le synthé
 

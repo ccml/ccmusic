@@ -1,10 +1,11 @@
+<h1 class="visually-hidden-h1">{{ 'seo.gammes.titre' | translate }}</h1>
 @if (gamme.notes?.length) {
     @let root = gamme.notes[0];
     <div class="wrap page-head">
-        <h1 class="scale-title">
+        <h2 class="titre-page scale-title">
             {{ (root.noteNonAlteree) | noteName: 'upper' }}{{ glyph(root.alteration) }}
             — {{ cleGamme(gamme.type.nom) | translate }}
-        </h1>
+        </h2>
         <div class="meta">
             <span class="accent-ink">{{ gamme.type.formule?.join(' · ') }}</span>
             <span class="muted">

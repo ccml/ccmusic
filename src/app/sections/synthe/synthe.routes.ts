@@ -16,13 +16,13 @@ export const SYNTHE_ROUTES: Routes = [
   {
     path: 'analogique',
     title: 'seo.synthe.analogique.titre',
-    data: { description: 'seo.synthe.description', ecran: 'analog' },
+    data: { description: 'seo.synthe.analogique.description', ecran: 'analog' },
     loadComponent: () => import('./synthe.component').then((m) => m.SyntheComponent),
   },
   {
     path: 'modulaire',
     title: 'seo.synthe.modulaire.titre',
-    data: { description: 'seo.synthe.description', ecran: 'modular' },
+    data: { description: 'seo.synthe.modulaire.description', ecran: 'modular' },
     loadComponent: () => import('./synthe.component').then((m) => m.SyntheComponent),
   },
 ];

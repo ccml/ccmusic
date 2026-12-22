@@ -79,6 +79,10 @@ Celle des trois projets, sans changement de framework :
   (`core/pwa/offline-samples.service.ts`, à `appinstalled` et à chaque lancement installé).
 - **Stockage** : IndexedDB `ccmusic` (bibliothèque de sons, partitions),
   `localStorage` pour les petites préférences, clés préfixées `ccmusic.`.
+- **SEO** : `core/seo/pages.ts` liste les pages (un test la compare aux routes : une page ajoutée s'y
+  ajoute). Après `ng build`, `scripts/pages-seo.mjs` (`postbuild`) écrit un HTML par page (titre,
+  description, adresse canonique, en anglais), `404.html` et `sitemap.xml`. Ne jamais modifier
+  `index.html` après le build (empreinte dans `ngsw.json`). Nginx répond 404 aux adresses inconnues.
 - **Déploiement** : image Docker Nginx non privilégié (port 8080) derrière
   nginx-proxy-manager sur `apps-network` ; backend OMR
   (`../site_music/mypianotool-backend`) joint via `/omr`.

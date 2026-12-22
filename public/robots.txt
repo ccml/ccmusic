@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /omr
+
+Sitemap: https://ccmusic.ccmlits.net/sitemap.xml

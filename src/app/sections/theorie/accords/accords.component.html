@@ -1,11 +1,12 @@
+<h1 class="visually-hidden-h1">{{ 'seo.accords.titre' | translate }}</h1>
 @if (selectedAccord; as accord) {
     @let root = accord.notes[0];
     @let typeKey = 'typeAccords.' + accord.type.nom;
     <div class="wrap page-head">
-        <h1 class="chord-title">
+        <h2 class="titre-page chord-title">
             {{ (root.noteNonAlteree) | noteName: 'upper' }}{{ glyph(root.alteration) }}
             {{ (typeKey + '.nom') | translate }}
-        </h1>
+        </h2>
         <div class="meta">
             <span class="accent-ink">{{ root.noteNonAlteree }}{{ root.alteration }}{{ (typeKey + '.suffixeCourt') | translate }}</span>
             <span class="muted">{{ accord.type.formule.join(' · ') }}</span>

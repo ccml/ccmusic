@@ -1060,29 +1060,29 @@
   },
   "seo": {
     "accueil": {
-      "titre": "CCMusic",
+      "titre": "Teoria musicale, synth e spartiti online",
       "description": "CCMusic: teoria musicale, scale e accordi, esploratore di timbri, sintetizzatori analogico e modulare, editor di spartiti."
     },
     "theorie": {
-      "titre": "Teoria",
+      "titre": "Teoria musicale al pianoforte",
       "description": "Teoria musicale, scale e accordi spiegati su una tastiera di pianoforte."
     },
     "timbre": {
-      "titre": "Timbro",
+      "titre": "Esploratore di timbri: sintesi additiva online",
       "description": "Esplorare e modificare il timbro di un suono con la sintesi additiva."
     },
     "synthe": {
-      "titre": "Synth",
-      "description": "Sintetizzatori analogico e modulare e looper, suonabili via MIDI.",
       "analogique": {
-        "titre": "Synth analogico"
+        "titre": "Sintetizzatore analogico online",
+        "description": "Suonare un sintetizzatore analogico nel browser: oscillatori, filtro, inviluppi, LFO, preset e looper, anche via MIDI."
       },
       "modulaire": {
-        "titre": "Synth modulare"
+        "titre": "Sintetizzatore modulare online",
+        "description": "Creare i propri suoni su un sintetizzatore modulare nel browser: collegare i moduli con i cavi, suonare via MIDI e registrare loop."
       }
     },
     "partition": {
-      "titre": "Spartito",
+      "titre": "Editor di spartiti per pianoforte online",
       "description": "Editor di spartiti per pianoforte: scrivere, importare, scansionare, stampare, ascoltare."
     },
     "sons": {
@@ -1097,28 +1097,28 @@
       "titre": "Pagina non trovata"
     },
     "accords": {
-      "titre": "Esplorare gli accordi",
+      "titre": "Esplorare gli accordi al pianoforte",
       "description": "Esplorare diversi accordi e mostrarli su una tastiera di pianoforte."
     },
     "gammes": {
-      "titre": "Esplorare le scale",
+      "titre": "Esplorare scale e modi al pianoforte",
       "description": "Esplorare scale e modi, il circolo delle quinte e l'armonizzazione, su una tastiera di pianoforte."
     },
     "lecons": {
       "notes": {
-        "titre": "Teoria: le note",
+        "titre": "Teoria musicale: le note",
         "description": "I nomi delle note, le alterazioni, toni e semitoni."
       },
       "fonctions": {
-        "titre": "Teoria: le funzioni delle note",
+        "titre": "Teoria musicale: le funzioni delle note",
         "description": "Tonica, dominante, sensibile: la funzione di ogni nota in una scala."
       },
       "gammes": {
-        "titre": "Teoria: le scale",
+        "titre": "Teoria musicale: le scale",
         "description": "Come si costruiscono le scale maggiori, minori e i modi."
       },
       "accords": {
-        "titre": "Teoria: gli accordi",
+        "titre": "Teoria musicale: gli accordi",
         "description": "Di cosa sono fatti gli accordi: terze, quinte, settime."
       }
     },

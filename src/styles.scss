@@ -122,7 +122,8 @@ a:hover {
 .page-head {
   padding-top: clamp(40px, 6vw, 60px);
   text-align: center;
-  h1 {
+  h1,
+  .titre-page {
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.05;

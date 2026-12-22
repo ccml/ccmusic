@@ -52,4 +52,8 @@ servent plus l'ancienne application, même aux visiteurs qui l'avaient installé
 
 ## Écarts
 
-_(à remplir)_
+- 23 décembre 2026 : site en ligne. Contrôle SEO : toutes les pages se déclaraient copies de
+  l'accueil (`canonical` en dur), sans `robots.txt`, `sitemap.xml` ni réponse 404. Corrigé dans le
+  code (un HTML par page à la construction) ; **à redéployer**, puis soumettre le sitemap.
+- Constaté le même jour : les anciens domaines ne redirigent pas encore (`mypianotool` sans DNS,
+  `ccsynth` et `timbre-explorer` en échec HTTPS).

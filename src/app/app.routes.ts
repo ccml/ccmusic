@@ -48,6 +48,7 @@ export const routes: Routes = [
   {
     path: '**',
     title: 'seo.introuvable.titre',
+    data: { introuvable: true },
     loadComponent: () =>
       import('./sections/no-page/no-page.component').then((m) => m.NoPageComponent),
   },

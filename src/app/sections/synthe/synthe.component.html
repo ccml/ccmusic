@@ -1,4 +1,10 @@
 <main class="shell">
+  <h1 class="visually-hidden-h1">
+    {{
+      (workspace.screen() === 'modular' ? 'seo.synthe.modulaire.titre' : 'seo.synthe.analogique.titre')
+        | translate
+    }}
+  </h1>
   @if (workspace.screen() === 'modular') {
     @defer (on immediate) {
       <app-modular-screen class="modular" />
