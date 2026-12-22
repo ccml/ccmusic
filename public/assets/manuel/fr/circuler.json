@@ -1,0 +1,174 @@
+{
+  "intro": "Un son fabriqué dans une page peut servir dans les autres. Un timbre devient la matière d’un synthé, un patch devient l’instrument d’une partition. Le point de rencontre s’appelle Mes sons.",
+  "sections": [
+    {
+      "id": "trajet",
+      "title": "Qui peut envoyer quoi à qui",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "sound-flow",
+          "caption": "Les sons vont dans le sens des flèches."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Un timbre peut aller droit dans le synthé analogique, ou passer par {menu.sons}.",
+            "Un patch, analogique ou modulaire, passe par {menu.sons}.",
+            "La partition joue tout ce qui se trouve dans {menu.sons}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timbre-synthe",
+      "title": "Du Timbre au Synthé",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Dans la page [Timbre|/timbre], fabriquez un son.",
+            "Cliquez sur {timbre.synthe.ouvrir}.",
+            "Allumez les synthés et jouez : vous entendez votre timbre, à travers le filtre."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Les trois VCO sont coupés pour laisser entendre le timbre seul. Remontez leur LEVEL pour les mélanger. Le timbre occupe la section TIMBRE du [synthé analogique|/manuel/analogique]."
+        },
+        {
+          "type": "text",
+          "text": "Dans le [rack modulaire|/manuel/modulaire], ajoutez un module ADDITIF et choisissez le timbre dans son afficheur. Il doit d’abord être enregistré dans Mes sons."
+        }
+      ]
+    },
+    {
+      "id": "analogique-modulaire",
+      "title": "De l’analogique au modulaire",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Le module ANALOG IN amène le son du synthé analogique dans le rack. Pour l’essayer, choisissez le preset {synthe.presetsModulaires.fx.nom} dans le modulaire, revenez à l’analogique et jouez : le son passe par un écho et une réverbération."
+        },
+        {
+          "type": "note",
+          "text": "Cette liaison ne vaut que dans le synthé. Un patch du rack fait avec ANALOG IN reste muet dans la partition : le synthé analogique n’y joue pas à côté de lui."
+        }
+      ]
+    },
+    {
+      "id": "vers-partition",
+      "title": "D’un son à la Partition",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Dans le Timbre ou le Synthé, cliquez sur {synthe.bibliotheque.enregistrer} et donnez un nom au son.",
+            "Ouvrez la [Partition|/partition].",
+            "Sous {partition.clavier.titre}, choisissez votre son dans {partition.son.mesSons}",
+            "Si vous le voulez, choisissez-en un autre pour la main gauche."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "La partition retient ce choix. Si vous retouchez ensuite le son et cliquez sur {synthe.bibliotheque.mettreAJour}, la partition jouera la nouvelle version."
+        },
+        {
+          "type": "note",
+          "text": "Les sons à longue attaque, comme les nappes, conviennent mal aux morceaux rapides : la note finit avant d’avoir commencé."
+        }
+      ]
+    },
+    {
+      "id": "mes-sons",
+      "title": "Ranger ses sons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "La page [Mes sons|/sons] les réunit tous."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{sons.ecouter}",
+              "text": "Joue le son, pour le reconnaître."
+            },
+            {
+              "name": "{sons.renommer}",
+              "text": "Change son nom. Les partitions qui l’utilisent le retrouvent."
+            },
+            {
+              "name": "{sons.supprimer}",
+              "text": "L’efface pour de bon. Les partitions qui l’utilisaient jouent alors avec l’instrument de la page."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autre-appareil",
+      "title": "Passer un son à un autre appareil",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Dans [Mes sons|/sons], cliquez sur {sons.exporter} à côté du son, ou sur {sons.exporterTout}.",
+            "Envoyez le fichier à l’autre appareil, par courriel ou par une clé.",
+            "Sur l’autre appareil, ouvrez Mes sons, cliquez sur {sons.importer} et choisissez le fichier."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Si le son s’y trouve déjà, la version la plus récente est gardée."
+        },
+        {
+          "type": "note",
+          "text": "Une partition partagée n’emporte pas ses sons. Exportez-les aussi : une fois importés, la partition les retrouve toute seule."
+        }
+      ]
+    },
+    {
+      "id": "copies",
+      "title": "Copie ou lien",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Une question revient souvent : si je modifie un timbre, qu’est-ce qui change ailleurs ?"
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Dans la partition",
+              "text": "Le son est lié. Une mise à jour s’entend aussitôt."
+            },
+            {
+              "name": "Dans un patch de synthé",
+              "text": "Le timbre est copié. Le patch ne bouge pas tant que vous ne choisissez pas le timbre à nouveau."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Si quelque chose ne va pas",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Mon son n’est pas dans la liste",
+              "text": "Il n’est pas encore enregistré, ou il l’est dans un autre navigateur."
+            },
+            {
+              "name": "L’import est refusé",
+              "text": "Le fichier doit être un export de sons de CCMusic (.ccmusic.json). S’il vient d’une version plus récente, rechargez la page pour mettre le site à jour."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

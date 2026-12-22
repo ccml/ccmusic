@@ -1,0 +1,197 @@
+{
+  "intro": "Il looper registra ciò che suoni, lo ripete in loop e ti lascia suonarci sopra. Strato dopo strato, costruisci un brano da solo. Si trova nella barra del synth.",
+  "sections": [
+    {
+      "id": "premiere-boucle",
+      "title": "Primo loop in un minuto",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Clicca {synthe.allumer} e scegli un suono.",
+            "Clicca {synthe.looper.rec} e suona qualche nota.",
+            "Clicca di nuovo {synthe.looper.rec}: il loop si chiude e suona subito.",
+            "Clicca + {synthe.looper.couche}, poi {synthe.looper.rec}, e suonaci sopra.",
+            "Un ultimo clic su {synthe.looper.rec} termina lo strato."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commandes",
+      "title": "I comandi",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "● {synthe.looper.rec}",
+              "text": "Comincia una ripresa, poi la termina. Per un primo loop, uno strato preparato o un nuovo loop."
+            },
+            {
+              "name": "+ {synthe.looper.couche}",
+              "text": "Prepara uno strato sopra il loop. Non si registra niente prima di {synthe.looper.rec}. Un secondo clic annulla."
+            },
+            {
+              "name": "▶ e ■",
+              "text": "Suona o ferma il loop, senza cancellare niente."
+            },
+            {
+              "name": "↶",
+              "text": "Toglie l’ultimo strato. Se resta solo il loop di base, viene cancellato."
+            },
+            {
+              "name": "✕",
+              "text": "Cancella il loop e tutti i suoi strati."
+            },
+            {
+              "name": "⋯",
+              "text": "Apre le impostazioni: tempo, ingresso audio, volume, pad MIDI."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Su un loop esistente, {synthe.looper.rec} da solo cancella tutto e ricomincia. Per aggiungere senza perdere, clicca sempre prima + {synthe.looper.couche}."
+        },
+        {
+          "type": "text",
+          "text": "Il numero dopo × è quello degli strati. Un loop dura al massimo 60 secondi."
+        }
+      ]
+    },
+    {
+      "id": "en-mesure",
+      "title": "Andare a tempo",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "La cosa più difficile è fermare la ripresa al momento giusto. Il looper ti aiuta: arrotonda la prima ripresa al tempo scelto. Gli strati successivi hanno la stessa lunghezza."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.looper.tempo}",
+              "text": "In battiti al minuto. {synthe.looper.seq} riprende quello del sequencer del rack modulare."
+            },
+            {
+              "name": "{synthe.looper.calerSur}",
+              "text": "L’unità dell’arrotondamento: il movimento, una, due o quattro battute. {synthe.looper.grilles.free} non arrotonda niente."
+            },
+            {
+              "name": "{synthe.looper.mesure} (4/4, 3/4…)",
+              "text": "Il numero di movimenti per battuta, da 2 a 7."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Se ti fermi troppo presto, la ripresa continua fino alla fine della battuta. Se è troppo tardi, l’eccedenza viene tagliata."
+        },
+        {
+          "type": "note",
+          "text": "Il looper non ha un metronomo. Per tenere il tempo, fai suonare il [sequencer del rack|/manuel/modulaire], e riprendi il suo tempo con {synthe.looper.seq}. Il loop registra entrambi i synth: ci sarà dentro anche ciò che suona il sequencer."
+        }
+      ]
+    },
+    {
+      "id": "couches",
+      "title": "Lavorare a strati",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Cambia suono tra uno strato e l’altro: ciò che è registrato non si muove più.",
+            "Passa dall’analogico al modulare quando vuoi, il loop continua.",
+            "Comincia dal ritmo o dal basso, poi gli accordi, poi la melodia.",
+            "Uno strato mal riuscito? ↶ lo toglie, e il precedente torna intatto."
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.looper.volume}",
+              "text": "Il volume del solo loop. Abbassalo per sentirti meglio mentre suoni."
+            },
+            {
+              "name": "{synthe.looper.feedback}",
+              "text": "Ciò che resta degli strati precedenti quando ne aggiungi uno. A 100%, si conserva tutto. Al di sotto, sfumano a poco a poco, e il loop si evolve."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entree-audio",
+      "title": "Registrare una voce o uno strumento",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Apri ⋯ e clicca {synthe.looper.activerEntree}.",
+            "Accetta la richiesta di accesso al microfono.",
+            "Scegli l’ingresso se ne hai più di uno, poi regola {synthe.looper.gainEntree}. La scritta IN avverte quando il suono satura.",
+            "Registra come al solito."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Senza cuffie, il microfono riprende anche il loop che esce dagli altoparlanti. E se {synthe.looper.ecouterEntree} è spuntato, può partire un fischio violento. Metti le cuffie."
+        },
+        {
+          "type": "text",
+          "text": "Se la tua voce arriva in ritardo sul loop, aumenta {synthe.looper.latence}. Se arriva in anticipo, diminuiscila."
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "title": "Comandare il looper con dei pad MIDI",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In ⋯, sotto {synthe.looper.pads}, clicca {synthe.midi.learn} accanto a un comando, poi colpisci il pad che vuoi. Va bene anche un tasto o un pedale. Così tieni le mani sullo strumento."
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "title": "Ciò che il looper non conserva",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Il loop vive nella memoria della pagina. Ricaricarla o chiuderla lo cancella, e il looper non ha un’esportazione. Il tempo, i volumi e i pad, invece, vengono ricordati."
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Se qualcosa non va",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.looper.rec} è grigio",
+              "text": "I synth non sono accesi: clicca {synthe.allumer}."
+            },
+            {
+              "name": "Il loop è troppo lungo o troppo corto",
+              "text": "Controlla il tempo e {synthe.looper.calerSur}, o scegli {synthe.looper.grilles.free}."
+            },
+            {
+              "name": "Un silenzio all’inizio del loop",
+              "text": "La ripresa comincia subito al clic. Suona la prima nota nel momento in cui clicchi, o usa un pad."
+            },
+            {
+              "name": "Il microfono viene rifiutato",
+              "text": "Controlla l’autorizzazione nelle impostazioni del sito, poi in quelle del computer."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -260,7 +260,8 @@
     "ouvrir": "Open the menu",
     "fermer": "Close the menu",
     "replier": "Collapse",
-    "deplier": "Expand the menu"
+    "deplier": "Expand the menu",
+    "manuel": "Manual"
   },
   "audio": {
     "plaque": "Listen (block chord)",
@@ -993,6 +994,11 @@
         "titre": "Mechanics — key signature, triplets, two voices",
         "auteur": "Engraving example"
       }
+    },
+    "quitter": {
+      "titre": "Unsaved score",
+      "texte": "“{{titre}}” has changes that are not saved. What would you like to do with them?",
+      "abandonner": "Don’t save"
     }
   },
   "midi": {
@@ -1114,6 +1120,36 @@
       "accords": {
         "titre": "Theory: chords",
         "description": "What chords are made of: thirds, fifths, sevenths."
+      }
+    },
+    "manuel": {
+      "demarrer": {
+        "titre": "Manual: Getting started",
+        "description": "First steps with CCMusic: sound, computer keyboard, MIDI keyboard, language, offline use and backups."
+      },
+      "timbre": {
+        "titre": "Manual: Timbre",
+        "description": "How to use the timbre explorer: partials, envelope, noise, import, morphing and challenge."
+      },
+      "analogique": {
+        "titre": "Manual: Analog synth",
+        "description": "How to use the analog synth: oscillators, filter, envelopes, LFO, presets, MIDI and recipes."
+      },
+      "modulaire": {
+        "titre": "Manual: Modular synth",
+        "description": "How to use the modular synth: patching, signals, three step-by-step patches and a sheet for each module."
+      },
+      "looper": {
+        "titre": "Manual: Looper",
+        "description": "How to use the looper: first loop, layers, tempo, audio input and MIDI pads."
+      },
+      "partition": {
+        "titre": "Manual: Score",
+        "description": "How to use the score page: listen, practise, write, open, scan, save and print."
+      },
+      "circuler": {
+        "titre": "Manual: Moving sounds around",
+        "description": "Use a timbre in the synth, a patch in the score, and move your sounds to another device."
       }
     }
   },
@@ -2115,5 +2151,30 @@
       "fini": "Instruments available offline.",
       "echec": "Instruments: download incomplete, will retry next time the app opens."
     }
+  },
+  "manuel": {
+    "titre": "Manual",
+    "chapitres": {
+      "demarrer": "Getting started",
+      "timbre": "Timbre",
+      "analogique": "Analog synth",
+      "modulaire": "Modular synth",
+      "looper": "Looper",
+      "partition": "Score",
+      "circuler": "Moving sounds around"
+    },
+    "chapitresAria": "Manual chapters",
+    "sommaire": "In this chapter",
+    "ouvrir": "Instructions",
+    "fermer": "Close the instructions",
+    "pageEntiere": "Open the page",
+    "imprimer": "Print",
+    "pasTraduit": "This chapter has not been translated yet: it is shown in French.",
+    "erreur": "The manual could not be loaded. Check your connection.",
+    "reessayer": "Try again",
+    "plage": "{{min}} to {{max}}",
+    "depart": "starts at {{valeur}}",
+    "entrees": "Inputs",
+    "sorties": "Outputs"
   }
 }

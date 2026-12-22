@@ -48,7 +48,8 @@ import { KeyboardComponent } from '../../core/ui/keyboard/keyboard.component';
 import { SpectrogramViewComponent } from './editor/spectrogram-view.component';
 import { WaveformViewComponent } from './editor/waveform-view.component';
 import { ChallengeComponent } from './learn/challenge.component';
-import { TermComponent } from './learn/term.component';
+import { ManualButtonComponent } from '../../core/manual/manual-button.component';
+import { TermComponent } from '../../core/glossary/term.component';
 import { TourComponent } from './learn/tour.component';
 
 const VELOCITY = 0.8;
@@ -66,6 +67,7 @@ const GLIDE_MS = 600;
     PartialBarsComponent,
     PartialCountComponent,
     KeyboardComponent,
+    ManualButtonComponent,
     MessagePipe,
     SpectrogramViewComponent,
     TermComponent,

@@ -9,6 +9,7 @@ import { MessagePipe } from '../../core/i18n/message.pipe';
 import { Sound, exportSounds } from '../../core/library/sound';
 import { SoundInstruments } from '../../core/library/sound-instruments.service';
 import { SoundLibrary } from '../../core/library/sound-library.service';
+import { ManualButtonComponent } from '../../core/manual/manual-button.component';
 
 /** Source des notes jouées depuis cette page. */
 const SOURCE = 'sons';
@@ -19,7 +20,7 @@ const ECOUTE = [60, 64, 67, 72];
 @Component({
   selector: 'app-sons',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslatePipe, MessagePipe],
+  imports: [ManualButtonComponent, TranslatePipe, MessagePipe],
   templateUrl: './sons.component.html',
 })
 export class SonsComponent {

@@ -1,0 +1,174 @@
+{
+  "intro": "A sound made on one page can be used on the others. A timbre becomes the raw material of a synth, a patch becomes the instrument of a score. The meeting point is called My sounds.",
+  "sections": [
+    {
+      "id": "trajet",
+      "title": "Who can send what to whom",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "sound-flow",
+          "caption": "Sounds travel in the direction of the arrows."
+        },
+        {
+          "type": "list",
+          "items": [
+            "A timbre can go straight to the analog synth, or go through {menu.sons}.",
+            "A patch, analog or modular, goes through {menu.sons}.",
+            "The score plays anything found in {menu.sons}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timbre-synthe",
+      "title": "From Timbre to the Synth",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "On the [Timbre|/timbre] page, make a sound.",
+            "Click {timbre.synthe.ouvrir}.",
+            "Power on the synths and play: you hear your timbre, through the filter."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The three VCOs are off so that you hear the timbre alone. Raise their LEVEL to mix them in. The timbre is in the TIMBRE section of the [analog synth|/manuel/analogique]."
+        },
+        {
+          "type": "text",
+          "text": "In the [modular rack|/manuel/modulaire], add an ADDITIVE module and choose the timbre in its display. It must first be saved in My sounds."
+        }
+      ]
+    },
+    {
+      "id": "analogique-modulaire",
+      "title": "From analog to modular",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The ANALOG IN module brings the sound of the analog synth into the rack. To try it, choose the {synthe.presetsModulaires.fx.nom} preset in the modular synth, go back to the analog synth and play: the sound goes through an echo and a reverb."
+        },
+        {
+          "type": "note",
+          "text": "This link only works within the synth. A rack patch made with ANALOG IN stays silent in the score: the analog synth does not play alongside it there."
+        }
+      ]
+    },
+    {
+      "id": "vers-partition",
+      "title": "From a sound to the Score",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "In Timbre or the Synth, click {synthe.bibliotheque.enregistrer} and give the sound a name.",
+            "Open the [Score|/partition].",
+            "Under {partition.clavier.titre}, choose your sound in {partition.son.mesSons}",
+            "If you like, choose another one for the left hand."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The score remembers this choice. If you later retouch the sound and click {synthe.bibliotheque.mettreAJour}, the score will play the new version."
+        },
+        {
+          "type": "note",
+          "text": "Sounds with a long attack, such as pads, do not suit fast pieces: the note ends before it has really begun."
+        }
+      ]
+    },
+    {
+      "id": "mes-sons",
+      "title": "Organise your sounds",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [My sounds|/sons] page brings them all together."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{sons.ecouter}",
+              "text": "Plays the sound, so you can recognise it."
+            },
+            {
+              "name": "{sons.renommer}",
+              "text": "Changes its name. Scores that use it still find it."
+            },
+            {
+              "name": "{sons.supprimer}",
+              "text": "Deletes it for good. Scores that used it then play with the instrument chosen on the page."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autre-appareil",
+      "title": "Move a sound to another device",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "In [My sounds|/sons], click {sons.exporter} next to the sound, or {sons.exporterTout}.",
+            "Send the file to the other device, by email or on a USB stick.",
+            "On the other device, open My sounds, click {sons.importer} and choose the file."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "If the sound is already there, the most recent version is kept."
+        },
+        {
+          "type": "note",
+          "text": "A shared score does not carry its sounds with it. Export them too: once they are imported, the score finds them by itself."
+        }
+      ]
+    },
+    {
+      "id": "copies",
+      "title": "Copy or link",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One question comes up often: if I change a timbre, what changes elsewhere?"
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "In the score",
+              "text": "The sound is linked. An update is heard at once."
+            },
+            {
+              "name": "In a synth patch",
+              "text": "The timbre is copied. The patch does not change until you choose the timbre again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "If something goes wrong",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "My sound is not in the list",
+              "text": "It has not been saved yet, or it was saved in another browser."
+            },
+            {
+              "name": "The import is refused",
+              "text": "The file must be a CCMusic sound export (.ccmusic.json). If it comes from a more recent version, reload the page to update the site."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

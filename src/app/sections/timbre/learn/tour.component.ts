@@ -10,9 +10,9 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectTranslate } from '../../../core/i18n/translate';
 import { HELD } from '../core/audio/note-player.service';
-import { parseRichText } from '../core/lessons/rich-text';
+import { parseRichText } from '../../../core/glossary/rich-text';
 import { TourService } from '../core/lessons/tour.service';
-import { RichTextComponent } from './rich-text.component';
+import { RichTextComponent } from '../../../core/glossary/rich-text.component';
 
 /** Panneau du parcours « Découvrir » : consigne, sons à écouter, explication. */
 @Component({

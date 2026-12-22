@@ -36,6 +36,10 @@ export const routes: Routes = [
     loadChildren: () => import('./sections/sons/sons.routes').then((m) => m.SONS_ROUTES),
   },
   {
+    path: 'manuel',
+    loadChildren: () => import('./sections/manuel/manuel.routes').then((m) => m.MANUEL_ROUTES),
+  },
+  {
     // Page cachée : même adresse que dans MyPianoTool.
     path: 'hour-tracker',
     loadChildren: () =>

@@ -1,0 +1,189 @@
+{
+  "intro": "CCMusic brings together what you need to understand music, make sounds, play them and write scores. Everything happens in the browser, with no account. This chapter covers what applies to the whole site.",
+  "sections": [
+    {
+      "id": "ou-aller",
+      "title": "Where to go for what",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{menu.theorie}",
+              "text": "Notes, scales and chords, on a keyboard you can listen to."
+            },
+            {
+              "name": "{menu.timbre}",
+              "text": "See what a sound is made of, and make one yourself. [Read the Timbre chapter|/manuel/timbre]."
+            },
+            {
+              "name": "{menu.synthe}",
+              "text": "Two synthesizers and a looper. The [analog one|/manuel/analogique] is ready to play; the [modular one|/manuel/modulaire] is yours to patch. The [looper|/manuel/looper] records both of them in a loop."
+            },
+            {
+              "name": "{menu.partition}",
+              "text": "Write, open, listen to and print a score. [Read the Score chapter|/manuel/partition]."
+            },
+            {
+              "name": "{menu.sons}",
+              "text": "The sounds you have saved. [See how they move from one page to another|/manuel/circuler]."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "On every instrument, the “?” button opens its instructions beside it. The Esc key closes them."
+        }
+      ]
+    },
+    {
+      "id": "premier-son",
+      "title": "Hear a first sound",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A browser makes no sound until you have done something on the page: one click is enough."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open the [Timbre|/timbre] page.",
+            "Click a key on the keyboard at the bottom of the page.",
+            "You hear a note: everything is ready."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "In the synth, you first need to click {synthe.allumer}."
+        }
+      ]
+    },
+    {
+      "id": "clavier-ordinateur",
+      "title": "Play with the computer keyboard",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "It plays in Timbre and in the Synth. What counts is where the keys are, not the letter printed on them: the layout is the same on QWERTY and AZERTY keyboards."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Bottom row of letters",
+              "text": "The white keys of one octave, from C to B. On a QWERTY keyboard: Z X C V B N M."
+            },
+            {
+              "name": "Top row of letters",
+              "text": "The next octave, starting from Q on a QWERTY keyboard."
+            },
+            {
+              "name": "The rows just above",
+              "text": "The black keys, placed as on a piano."
+            },
+            {
+              "name": "Left and right arrows",
+              "text": "One octave down, one octave up."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Some computer keyboards cannot send three or four keys at once. If a note is missing from a chord, try other keys, or a MIDI keyboard."
+        }
+      ]
+    },
+    {
+      "id": "clavier-midi",
+      "title": "Connect a MIDI keyboard",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Plug the keyboard into the computer and switch it on.",
+            "Click {midi.activer} in the menu.",
+            "Accept the browser’s request.",
+            "Play: the note sounds and lights up on the screen."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "You need Chrome, Edge or Firefox: Safari does not support MIDI keyboards. If you refused the request by mistake, allow MIDI in the site settings, to the left of the address, then click again."
+        }
+      ]
+    },
+    {
+      "id": "langue",
+      "title": "Change the language and collapse the menu",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The site is available in French, English and Italian. The choice is in the menu, and it is remembered from one visit to the next.",
+            "Note names follow the language: C, D, E in English, do, re, mi in French and Italian. Only the keys of the keyboards show the international letters everywhere.",
+            "{menu.replier} reduces the menu to its icons and leaves more room for the instrument."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hors-ligne",
+      "title": "Install the site and play offline",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You can install CCMusic as an app, from the browser menu or the install icon near the address. On iPhone and iPad, tap Share, then “Add to Home Screen”."
+        },
+        {
+          "type": "text",
+          "text": "Once installed, it downloads the sampled instruments, about 23 MB. A message tells you when they are available offline. In an ordinary tab, each instrument is downloaded only when you choose it."
+        },
+        {
+          "type": "note",
+          "text": "Two features always need the Internet: scanning a photo of a score, and sharing a score with a four-digit code."
+        }
+      ]
+    },
+    {
+      "id": "sauvegarde",
+      "title": "Where your work is kept",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your sounds and scores are saved in this browser, on this device. Nothing is sent anywhere else, except when you scan or share a score."
+        },
+        {
+          "type": "note",
+          "text": "Clearing the site’s data also deletes your sounds and scores. Keep a copy of what matters: {sons.exporterTout} in [My sounds|/sons], and saving to a file in the [Score|/partition] page."
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "If something goes wrong",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "No sound",
+              "text": "Check the volume of the device, the volume on the page and the audio output you have chosen. On a phone, also check silent mode. Then click once on the page."
+            },
+            {
+              "name": "The sound comes late",
+              "text": "Bluetooth headphones add a delay that the site cannot remove. Use wired headphones instead."
+            },
+            {
+              "name": "The sound crackles",
+              "text": "Close the other tabs, and play fewer notes at once."
+            },
+            {
+              "name": "A new version is announced",
+              "text": "Save your work, then click {maj.recharger}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

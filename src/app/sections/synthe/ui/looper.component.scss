@@ -199,6 +199,12 @@ button:disabled {
   gap: 6px;
 }
 
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 h3 {
   margin: 4px 0 0;
   padding-top: 8px;
@@ -348,4 +354,22 @@ h3 {
     min-width: 36px;
   }
 
+}
+
+/* Téléphone : les réglages s'ouvrent sous la barre, sur toute sa largeur. */
+@media (max-width: 600px) {
+  .looper {
+    flex-wrap: wrap;
+  }
+
+  .options {
+    position: static;
+  }
+
+  .popover {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: none;
+  }
 }

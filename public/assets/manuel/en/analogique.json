@@ -1,0 +1,276 @@
+{
+  "intro": "An analog synthesizer starts from a rich sound and takes some of it away. Three oscillators produce the raw material, a filter carves it, and envelopes bring it to life. This one plays up to 16 notes at once.",
+  "sections": [
+    {
+      "id": "premier-son",
+      "title": "First sound in a minute",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Click {synthe.allumer}.",
+            "Choose {synthe.presets.bass} from the {synthe.barre.preset} list.",
+            "Play a note on the keyboard at the bottom or with the computer keys.",
+            "Hold the note and turn CUTOFF, in the VCF section: the sound opens up or darkens.",
+            "Try another preset and do it again. This one gesture teaches you a lot."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trajet",
+      "title": "The path of the sound",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "analog-path",
+          "caption": "In orange, the sound. In turquoise, what makes it move; the LFO goes to one destination at a time, chosen with DEST. AMP has no section of its own: it is the amplifier controlled by AMP ENV."
+        },
+        {
+          "type": "text",
+          "text": "Read the panel from left to right. The VCOs and the TIMBRE source are mixed, the VCF filters the mix, and AMP ENV makes the note begin and end. FILTER ENV moves the filter during the note. The LFO adds a regular movement wherever you send it: pitch, filter or volume."
+        }
+      ]
+    },
+    {
+      "id": "gestes",
+      "title": "Turn the knobs",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Drag up or down on a knob. Hold Shift for finer control.",
+            "The mouse wheel works too.",
+            "Double-click to go back to the default value.",
+            "Click a selector, such as WAVE or OCTAVE, to move to the next option.",
+            "With the keyboard: Tab moves from one knob to the next, the up and down arrows turn it."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The display in the OUTPUT section shows the exact value of the last control you touched."
+        }
+      ]
+    },
+    {
+      "id": "oscillateurs",
+      "title": "The sources: VCO and TIMBRE",
+      "blocks": [
+        {
+          "type": "settings",
+          "of": "vco",
+          "text": "Three identical oscillators. One is enough for a simple sound; two or three, slightly detuned, give it thickness.",
+          "settings": {
+            "wave": "The [waveform|onde], and so the richness of the sound. SIN is pure, almost a flute. TRI is gentle. SAW is the richest: strings, brass. SQR is hollow, a little like a clarinet.",
+            "octave": "Shifts the oscillator by whole octaves. One octave below the other two adds body.",
+            "detune": "Detunes slightly, in hundredths of a semitone. Between 5 and 10, two oscillators beat gently and the sound widens.",
+            "level": "How much of this oscillator goes into the mix. At 0, it is off."
+          }
+        },
+        {
+          "type": "settings",
+          "of": "timbre",
+          "text": "A fourth source: a [timbre|timbre] made on the [Timbre|/timbre] page. Choose it in the section’s display, from those in My sounds.",
+          "settings": {
+            "level": "How much of the timbre goes into the mix. At 0, the source is off. If you raise it while a note is sounding, play the note again to hear it.",
+            "octave": "Shifts the timbre by whole octaves.",
+            "env": "OWN: the timbre keeps its own [envelope|enveloppe], even if AMP ENV says otherwise. AMP: it is multiplied by AMP ENV, as for the VCOs."
+          }
+        }
+      ]
+    },
+    {
+      "id": "filtre",
+      "title": "The filter",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "filter",
+          "caption": "What the filter lets through, from the lows on the left to the highs on the right."
+        },
+        {
+          "type": "settings",
+          "of": "vcf",
+          "text": "A low-pass filter: it lets the lows through and holds back the highs above CUTOFF. It is the most expressive control on the synth.",
+          "settings": {
+            "cutoff": "The boundary between what passes and what is held back. Low, the sound is dull; high, it is bright.",
+            "resonance": "Boosts the frequencies around the boundary. A little adds character; a lot makes the filter whistle. Raise it gently, especially on headphones.",
+            "envAmount": "How far FILTER ENV opens the filter above CUTOFF. At 0, the envelope does nothing; at 1, it opens it up to five octaves higher."
+          }
+        },
+        {
+          "type": "note",
+          "text": "If CUTOFF is already at the top, the envelope has no room left to open the filter. Lower CUTOFF before raising ENV AMT."
+        }
+      ]
+    },
+    {
+      "id": "enveloppes",
+      "title": "The envelopes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An [envelope|enveloppe] describes a movement in four stages: rise, fall, hold, die away. There are two, with the same controls: one opens the filter, the other sets the volume."
+        },
+        {
+          "type": "figure",
+          "id": "envelope",
+          "caption": "The dotted line marks the moment the key is released."
+        },
+        {
+          "type": "settings",
+          "of": "aenv",
+          "text": "The volume of the note.",
+          "settings": {
+            "attack": "The rise time. Very short for percussion, a second or more for a pad.",
+            "decay": "The time to fall to SUSTAIN.",
+            "sustain": "The volume held while the key is down. At 0, the note dies on its own, like a plucked string.",
+            "release": "The time to die away once the key is released."
+          }
+        },
+        {
+          "type": "settings",
+          "of": "fenv",
+          "text": "The opening of the filter. It only has an effect if ENV AMT is not at 0.",
+          "settings": {
+            "attack": "The time the filter takes to open. A little slow, it gives the entry of a brass instrument.",
+            "decay": "The time it takes to close down to SUSTAIN. Short, it snaps: that is the sound of many synth basses.",
+            "sustain": "The opening kept while the key is held.",
+            "release": "The time to return to CUTOFF after the key is released. If it is longer than that of AMP ENV, you will not hear the end of it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lfo-volume",
+      "title": "Movement and volume",
+      "blocks": [
+        {
+          "type": "settings",
+          "of": "lfo",
+          "text": "An oscillator too slow to be heard: it makes another control move.",
+          "settings": {
+            "wave": "The shape of the movement. SIN and TRI go back and forth, SQR jumps between two values, SAW rises then drops all at once, RMP does the opposite.",
+            "rate": "The speed. Around 5 Hz, a vibrato; below 0.5 Hz, a slow sweep.",
+            "depth": "The amount. At 0, the LFO cannot be heard. The modulation wheel of a MIDI keyboard adds to it.",
+            "dest": "What moves. VCO: the pitch (vibrato). VCF: the filter (wah-wah). VCA: the volume (tremolo)."
+          }
+        },
+        {
+          "type": "settings",
+          "of": "out",
+          "settings": {
+            "volume": "The volume of the analog synth. The light beside it comes on when a MIDI message arrives."
+          }
+        }
+      ]
+    },
+    {
+      "id": "presets",
+      "title": "Presets and saving",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A preset is a starting point. As soon as you turn a knob, the word {synthe.barre.modifie} appears next to its name. {synthe.barre.initPatch} puts every knob back to its starting value."
+        },
+        {
+          "type": "text",
+          "text": "To keep your settings, click {synthe.bibliotheque.enregistrer} next to {synthe.bibliotheque.mesSons} and give them a name. The timbre in the TIMBRE source is kept with them. You will find the result in [My sounds|/sons], and the score can play it."
+        },
+        {
+          "type": "note",
+          "text": "Choosing a preset or {synthe.barre.initPatch} replaces your settings without asking, and reloading the page resets them. First save what you want to keep."
+        }
+      ]
+    },
+    {
+      "id": "midi",
+      "title": "Play with a MIDI keyboard",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.midi.connecter}",
+              "text": "Asks the browser for access to the keyboards. {synthe.allumer} already does this."
+            },
+            {
+              "name": "Choose who plays what",
+              "text": "Click the number of MIDI inputs. Each keyboard can play the screen shown, the analog synth, the modular synth, both, or be ignored."
+            },
+            {
+              "name": "Wheels and pedal",
+              "text": "The pitch wheel, the modulation wheel and the sustain pedal work without any setup."
+            },
+            {
+              "name": "MIDI Learn",
+              "text": "Links a knob on your keyboard to a knob on the screen. Click MIDI Learn, then the knob on the screen, then turn the knob on your keyboard. Esc finishes. The link is kept for next time."
+            },
+            {
+              "name": "{synthe.midi.dissocier}, {synthe.midi.defaut}, {synthe.midi.toutEffacer}",
+              "text": "In order: remove the link of the selected knob, go back to the original links, remove them all."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "{synthe.barre.panic} cuts every note on both synths, if one of them gets stuck."
+        }
+      ]
+    },
+    {
+      "id": "recettes",
+      "title": "Three recipes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Start from {synthe.barre.initPatch} each time."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "A bass that snaps",
+              "text": "VCO 1 on SAW, octave −1. Turn off VCO 2 and 3. CUTOFF around 200 Hz, ENV AMT around 0.6. FILTER ENV: ATTACK at its minimum, DECAY around 200 ms, SUSTAIN at 0. Play low notes."
+            },
+            {
+              "name": "A pad",
+              "text": "VCO 1 and 2 on SAW, DETUNE at −7 and +7. AMP ENV: ATTACK around 1 s, RELEASE around 2 s. CUTOFF around 900 Hz. LFO to VCF, RATE around 0.2 Hz, DEPTH around 0.2. Play chords."
+            },
+            {
+              "name": "A synth flute",
+              "text": "VCO 1 on TRI, the other two off. CUTOFF around 2 kHz, ENV AMT at 0. AMP ENV: ATTACK around 80 ms, SUSTAIN at 0.9. LFO to VCO, RATE around 5 Hz, DEPTH very low, around 0.05."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "If something goes wrong",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "No sound",
+              "text": "Check that the synths are powered on, that at least one VCO has some LEVEL, that CUTOFF is not at the very bottom and that VOLUME is not at 0."
+            },
+            {
+              "name": "Still no sound, although the settings are right",
+              "text": "Look at the [modular rack|/synthe/modulaire]: if its ANALOG IN module is patched, the analog sound goes through there and no longer comes out directly."
+            },
+            {
+              "name": "The LFO does nothing",
+              "text": "DEPTH is probably at 0: that is its starting value."
+            },
+            {
+              "name": "The MIDI keyboard plays the other synth",
+              "text": "Check its destination by clicking the number of MIDI inputs."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

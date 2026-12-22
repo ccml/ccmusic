@@ -125,6 +125,10 @@
     <button type="button" class="danger" (click)="panic()" [title]="'synthe.barre.panicAide' | translate">{{ 'synthe.barre.panic' | translate }}</button>
   </div>
 
+  <div class="group">
+    <app-manual-button [chapter]="workspace.screen() === 'modular' ? 'modulaire' : 'analogique'" />
+  </div>
+
   <div class="group extra version" [title]="'synthe.barre.version' | translate">v{{ version }}</div>
 
   <div class="group toggle">

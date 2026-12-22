@@ -1,0 +1,363 @@
+{
+  "intro": "Perché un flauto e un violino che suonano la stessa nota hanno un suono diverso? Per via del loro [timbro|timbre]. Questa pagina lo mostra sotto forma di barre: le ascolti, le sposti e crei i tuoi suoni.",
+  "sections": [
+    {
+      "id": "premier-son",
+      "title": "Primo suono in un minuto",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Scegli uno strumento nell’elenco in alto a sinistra, per esempio {timbre.presets.orgue}.",
+            "Suona una nota sulla tastiera in basso, con il mouse, con il dito o con i tasti del computer.",
+            "Tieni la nota e abbassa una barra: il suono cambia subito.",
+            "Clicca {timbre.comparer.alterner} per sentire il suono di partenza, poi il tuo.",
+            "Il risultato ti piace? Clicca {timbre.bibliotheque.enregistrer} per conservarlo."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Stai cominciando? {timbre.ui.decouvrir} spiega il timbro attraverso l’ascolto, in sette brevi tappe. All’uscita ritrovi il tuo suono, così come l’hai lasciato."
+        }
+      ]
+    },
+    {
+      "id": "reperes",
+      "title": "Orientarsi nella pagina",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "timbre-page",
+          "caption": "La pagina Timbro su uno schermo grande. Su uno schermo stretto, i pannelli si impilano.",
+          "legend": [
+            "Il suono: scegliere, importare, salvare, inviare al synth.",
+            "Imparare ed esplorare: {timbre.ui.decouvrir}, {timbre.ui.defi}, {timbre.lexique.morphing.titre}.",
+            "Confrontare il suono di partenza e il tuo.",
+            "Ritoccare il suono con una parola: {timbre.retouches.bright.nom}, {timbre.retouches.soft.nom}…",
+            "I parziali, una barra ciascuno.",
+            "La forma d’onda o lo spettrogramma.",
+            "L’inviluppo o il rumore.",
+            "La tastiera, con il volume e l’ottava appena sopra."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jouer",
+      "title": "Suonare delle note",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Mouse o dito",
+              "text": "Clicca o tocca la tastiera in basso. Scivola da un tasto all’altro per concatenare le note."
+            },
+            {
+              "name": "Tastiera del computer",
+              "text": "La fila di lettere in basso suona un’ottava, quella in alto l’ottava successiva. I tasti neri sono sulla fila appena sopra ciascuna. Le frecce sinistra e destra cambiano ottava."
+            },
+            {
+              "name": "Tastiera MIDI",
+              "text": "Collegala, clicca {timbre.midi.connecter}, poi accetta la richiesta del browser. Serve Chrome, Edge o Firefox."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "L’altoparlante barrato, accanto al volume, ferma tutte le note in corso."
+        }
+      ]
+    },
+    {
+      "id": "partiels",
+      "title": "Regolare i parziali",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Un suono è una somma di suoni semplici, i [parziali|partiel]. Ogni barra ne rappresenta uno: a sinistra i più gravi, a destra i più acuti. Il numero sotto la barra è la sua frequenza, in multipli di quella della nota."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Trascina una barra per regolarla, o passa su diverse barre con un solo gesto per disegnare una curva.",
+            "In fondo, il parziale è muto.",
+            "Clicca il numero sotto una barra per cambiarne la frequenza, da 0,1 a 64 volte la nota. Invio conferma, Esc annulla.",
+            "I pulsanti − e + cambiano il numero di parziali, da 1 a 32. Un parziale aggiunto è muto: alza la sua barra per sentirlo.",
+            "Con la tastiera: frecce su e giù per regolare la barra scelta, sinistra e destra per passare a quella vicina."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "I pulsanti sopra le barre scelgono che cosa regolano:"
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.reglages.level.nom}",
+              "text": "L’intensità di ogni parziale. È la regolazione che cambia di più il colore del suono: comincia da qui."
+            },
+            {
+              "name": "{timbre.reglages.attack.nom}, {timbre.reglages.decay.nom}, {timbre.reglages.release.nom}",
+              "text": "La velocità del parziale rispetto all’inviluppo del suono. A metà (× 1), lo segue. Più in alto è più lento; più in basso, più rapido."
+            },
+            {
+              "name": "{timbre.reglages.sustain.nom}",
+              "text": "La parte del sostegno che questo parziale conserva finché la nota è tenuta."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Su molti strumenti percossi o pizzicati, gli acuti si spengono prima dei gravi. Per imitarlo, scegli {timbre.reglages.decay.nom} e abbassa le barre di destra."
+        }
+      ]
+    },
+    {
+      "id": "enveloppe",
+      "title": "Regolare l’inviluppo",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "L’[inviluppo|enveloppe] descrive la vita della nota, da quando la premi a quando si spegne."
+        },
+        {
+          "type": "figure",
+          "id": "envelope",
+          "caption": "L’intensità del suono nel tempo. La linea tratteggiata segna il momento in cui il tasto viene rilasciato."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.parametres.attack}",
+              "text": "Il tempo che il suono impiega a comparire. Breve, colpisce; lungo, sale a poco a poco, come un archetto che si posa."
+            },
+            {
+              "name": "{timbre.parametres.decay}",
+              "text": "Il tempo che impiega poi a scendere fino al sostegno."
+            },
+            {
+              "name": "{timbre.parametres.sustain}",
+              "text": "L’intensità mantenuta finché il tasto è premuto. A 0%, la nota si spegne anche se la tieni, come al pianoforte."
+            },
+            {
+              "name": "{timbre.parametres.release}",
+              "text": "Il tempo che impiega a spegnersi dopo il rilascio del tasto."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Sulla curva della pagina, la linea continua è l’inviluppo del suono; quella tratteggiata mostra quello del parziale scelto."
+        }
+      ]
+    },
+    {
+      "id": "bruit",
+      "title": "Aggiungere rumore",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Il [rumore|bruit] non ha altezza, ma spesso è proprio lui a rendere vivo un suono. Clicca {timbre.lexique.bruit.titre}, accanto a {timbre.lexique.enveloppe.titre}."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.bruit.choc}",
+              "text": "Un rumore breve all’inizio della nota: martelletto, plettro, colpo di lingua. Regolane il livello, la durata e il colore."
+            },
+            {
+              "name": "{timbre.bruit.souffle}",
+              "text": "Un rumore continuo, che segue l’inviluppo: l’aria di un flauto, lo sfregamento di un archetto."
+            },
+            {
+              "name": "{timbre.parametres.attackColor}",
+              "text": "Grave e sordo a sinistra, acuto e sibilante a destra. Resta lo stesso qualunque sia la nota suonata."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retouches",
+      "title": "Ritoccare con una parola, confrontare, tornare indietro",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "I pulsanti {timbre.retouches.titre} cambiano più regolazioni alla volta. Ogni clic va un po’ più in là, e una frase sotto le barre spiega che cosa si è mosso: è un buon modo per imparare."
+        },
+        {
+          "type": "text",
+          "text": "Per giudicare il tuo lavoro, {timbre.comparer.depart} suona il suono di partenza e {timbre.comparer.maVersion} il tuo, alla stessa altezza e allo stesso volume. Dopo un’importazione, il primo pulsante si chiama {timbre.comparer.original} e riproduce la registrazione."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Freccia {timbre.ui.annuler}",
+              "text": "Disfa l’ultimo ritocco, o una miscela tenuta. Attenzione: appena muovi una barra o un cursore, i ritocchi precedenti non si possono più annullare."
+            },
+            {
+              "name": "Freccia {timbre.ui.reinitialiser}",
+              "text": "Cancella tutte le tue modifiche e torna al suono di partenza."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vues",
+      "title": "Vedere il suono",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.lexique.onde.titre}",
+              "text": "Il disegno della vibrazione. Una curva liscia corrisponde a un suono morbido, una curva piena di punte a un suono ricco di acuti."
+            },
+            {
+              "name": "{timbre.lexique.spectrogramme.titre}",
+              "text": "I parziali nel tempo. Suona una nota: ognuno traccia una linea, più chiara quando è forte. Si vede bene che gli acuti si spengono per primi. Il pannello dell’inviluppo si comprime per lasciargli spazio; un clic su {timbre.lexique.enveloppe.titre} lo riapre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "importer",
+      "title": "Partire da un suono vero",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dai alla pagina una nota registrata: ne ricava i parziali, l’inviluppo e il rumore, e puoi modificare tutto. L’analisi si fa sul tuo dispositivo; il suono non viene inviato da nessuna parte."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.ui.importer}",
+              "text": "Un file audio di 30 MB al massimo, con una sola nota, senza accompagnamento."
+            },
+            {
+              "name": "{timbre.ui.micro}",
+              "text": "Registra fino a 15 secondi. Suona una sola nota, lasciala spegnere, poi clicca {timbre.ui.arreter}."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Per un buon risultato: un luogo tranquillo, una nota tenuta, e il microfono abbastanza lontano perché il suono non saturi. Una nuova importazione sostituisce la precedente: salva prima quella che vuoi conservare."
+        }
+      ]
+    },
+    {
+      "id": "morphing",
+      "title": "Passare da un suono a un altro",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Il [morphing|morphing] mescola il tuo suono con un altro, nella dose che vuoi."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Clicca {timbre.lexique.morphing.titre} e scegli il suono d’arrivo.",
+            "Sposta il cursore, o clicca {timbre.morphing.glisser} per sentire una nota passare dall’uno all’altro.",
+            "Togli la spunta a ciò che non deve cambiare. Per esempio, lascia solo {timbre.morphing.aspects.envelopes} per dare al tuo suono l’andamento dell’altro, senza il suo colore.",
+            "Clicca {timbre.morphing.garder} per adottare la miscela, o {timbre.ui.fermer} per ritrovare il tuo suono intatto."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Allenarsi con la sfida",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "{timbre.ui.defi} nasconde un suono misterioso: regola le barre per riprodurlo a orecchio. Ci sono quattro livelli, da tre parziali fino a un vero strumento. Il punteggio va da 0 a 100, e ogni indizio costa 5 punti. Conta solo il dosaggio dei parziali, non il volume."
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "title": "Conservare un suono e usarlo altrove",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "{timbre.bibliotheque.enregistrer} mette il suono in [I miei suoni|/sons]. Se c’è già, scegli tra {timbre.bibliotheque.mettreAJour} e {timbre.bibliotheque.copie}.",
+            "{timbre.synthe.ouvrir} lo invia al [synth analogico|/synthe/analogique], dove puoi filtrarlo e modularlo.",
+            "Nello [spartito|/partition], un suono di I miei suoni può suonare il tuo brano."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Il suono in corso viene conservato da una visita all’altra, ma ce n’è uno solo: sceglierne un altro nell’elenco cancella le tue modifiche. Salva prima di cambiare. I tuoi suoni restano in questo browser, su questo dispositivo; la pagina I miei suoni permette di esportarli in un file."
+        }
+      ]
+    },
+    {
+      "id": "recettes",
+      "title": "Tre ricette da provare",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sono punti di partenza: ritoccali a orecchio."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Un organo a modo tuo",
+              "text": "Parti da {timbre.presets.son-pur} e passa a 8 parziali. Tieni una nota e alza le barre 2, 3, 4, 6 e 8, ognuna un po’ più bassa della precedente. Abbassa gli acuti per un suono più rotondo."
+            },
+            {
+              "name": "Una campana immaginaria",
+              "text": "Parti da {timbre.presets.son-pur} e passa a 5 parziali. Dai loro le frequenze 1; 2,4; 2,8; 4,1 e 5,4, poi alza le barre. Nell’inviluppo: attacco al minimo, sostegno a 0%, decadimento e rilascio di qualche secondo."
+            },
+            {
+              "name": "Un pianoforte che soffia",
+              "text": "Parti da {timbre.presets.piano}. Alza il sostegno verso il 60%, allunga l’attacco, poi clicca due o tre volte {timbre.retouches.breathy.nom}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Se qualcosa non va",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Nessun suono",
+              "text": "Controlla il volume sopra la tastiera e quello del dispositivo. Guarda anche le barre di {timbre.reglages.level.nom}: se sono tutte in fondo, non c’è niente da sentire. Poi suona di nuovo una nota: il browser aspetta un tuo gesto prima di produrre suono."
+            },
+            {
+              "name": "Le lettere della tastiera non suonano",
+              "text": "Un campo di testo o un elenco è ancora attivo. Clicca altrove nella pagina, poi riprova."
+            },
+            {
+              "name": "L’importazione non trova nessuna nota",
+              "text": "Probabilmente il file contiene un accordo, più note o troppo rumore. Riprova con una sola nota, ben chiara."
+            },
+            {
+              "name": "Una barra non cambia niente",
+              "text": "Forse il parziale è muto: alza prima il suo {timbre.reglages.level.nom}."
+            },
+            {
+              "name": "La tastiera MIDI non viene riconosciuta",
+              "text": "L’accesso potrebbe essere stato rifiutato: autorizzalo nelle impostazioni del sito, nel tuo browser, poi clicca {timbre.midi.reessayer}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

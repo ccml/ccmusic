@@ -1,0 +1,406 @@
+{
+  "intro": "This page reads, writes and plays scores on two staves. You can open a file, photograph a page, or write note by note, then listen to it all with the sound of your choice.",
+  "sections": [
+    {
+      "id": "premier-morceau",
+      "title": "First piece in a minute",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Click {partition.doc.ouvrir}, then {partition.ouvrir.exemples}.",
+            "Choose {partition.catalogue.au-clair-de-la-lune.titre}.",
+            "Click {partition.transport.lecture}: the notes light up on the staff and on the keyboard.",
+            "Slow down with {partition.reglages.vitesse}, at the bottom of the page.",
+            "Click a note to hear it and read its role."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reperes",
+      "title": "Find your way around the page",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "partition-page",
+          "caption": "The Score page, from top to bottom.",
+          "legend": [
+            "The title and the key. Click the key to change it.",
+            "Playback: play, loop, metronome, tempo, hands.",
+            "The document: new score, open, save, share.",
+            "The selected measure: repeats, aids, {partition.btnEditer}, {partition.doc.editerTexte}, zoom.",
+            "The staff. Click a measure to select it.",
+            "{partition.clavier.titre}: the keyboard, the instrument and the volume of each hand.",
+            "{partition.panneau.titre}: its name, its role in the chord, its fingering.",
+            "The settings: staves shown, speed, aids."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecouter",
+      "title": "Listen",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.transport.lecture}",
+              "text": "Starts from the selected measure. Another click pauses, and one more resumes from the same place. ↺ goes back to the start."
+            },
+            {
+              "name": "Loop",
+              "text": "Starts over endlessly, from the measure where playback began."
+            },
+            {
+              "name": "{partition.transport.metronome}",
+              "text": "Adds a click on each beat, higher on the first."
+            },
+            {
+              "name": "{partition.transport.tempo}",
+              "text": "Changes the written tempo, the one kept with the score."
+            },
+            {
+              "name": "{partition.reglages.vitesse}",
+              "text": "Slows down only what you hear, to 50 or 75%, without touching the score."
+            },
+            {
+              "name": "{partition.transport.mains}",
+              "text": "Plays both hands or just one."
+            },
+            {
+              "name": "Full screen",
+              "text": "The ⛶ button gives all the space to the music. It is not available on every device."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aides",
+      "title": "Get help reading",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.aides.doigtes}",
+              "text": "Shows the finger numbers, when they are written in."
+            },
+            {
+              "name": "{partition.aides.noms}",
+              "text": "Writes the name of each note, in your language."
+            },
+            {
+              "name": "{partition.aides.degres}",
+              "text": "Writes the place of the note in the key."
+            },
+            {
+              "name": "{partition.aides.suivi}",
+              "text": "Follows the measure being played on the screen."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "When a note is selected, {partition.panneau.titre} also shows the chord sounding at that moment, and the role of each note. This is also where you write in a fingering, from 1 to 5."
+        }
+      ]
+    },
+    {
+      "id": "entrainement",
+      "title": "Practise with a MIDI keyboard",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The score can wait for you: it only moves on when you play the right note."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Connect your [MIDI keyboard|/manuel/demarrer].",
+            "In {partition.transport.mains}, choose the hand to work on. The other will be played for you.",
+            "Click {partition.aides.attendreMidi}, at the bottom of the page.",
+            "Click a measure to start from, then {partition.transport.entrainer}."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The keys to play light up on the on-screen keyboard. A chord can be played all at once or note by note. At the end, the page counts your wrong notes. With the loop on, the exercise starts again at once."
+        }
+      ]
+    },
+    {
+      "id": "son",
+      "title": "Choose the sound",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Under {partition.clavier.titre}, choose an instrument. {partition.son.guitare} replaces the keyboard with a fretboard and shows where to put your fingers."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.son.mesSons}",
+              "text": "Plays the score with one of your sounds: a timbre or a synth patch. The list appears as soon as you have saved one."
+            },
+            {
+              "name": "L.H.",
+              "text": "Gives the left hand a different sound, a bass for example."
+            },
+            {
+              "name": "The two volumes",
+              "text": "Set the balance between the hands. A double-click goes back to 100%."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Your choice of one of your own sounds and the volumes are saved with the score. The sampled instrument, on the other hand, is a preference of this browser."
+        }
+      ]
+    },
+    {
+      "id": "ecrire",
+      "title": "Write notes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Click {partition.stock.nouvelle}, then {partition.btnEditer}: the selected measure opens in large view."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Choose a note value, for example the {partition.figures.noire}.",
+            "Click the staff, at the pitch and moment you want.",
+            "Carry on. Rests place themselves around the notes.",
+            "Move from one measure to the next with the left and right arrows.",
+            "The + button adds a measure at the end and opens it."
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "A chord",
+              "text": "Place a note in the same spot as another: they sound together."
+            },
+            {
+              "name": "An accidental",
+              "text": "Choose ♯, ♭ or ♮ before placing the note, or after selecting it."
+            },
+            {
+              "name": "A dotted note, a triplet",
+              "text": "Click ♩. or 3 before placing the notes. Click again to go back to plain notes."
+            },
+            {
+              "name": "A tie",
+              "text": "Select a note, then the arc: it extends into the next one, even across the bar line."
+            },
+            {
+              "name": "{partition.aimant.titre}",
+              "text": "Sets how precise the click is: to the beat, or to a half, a quarter or an eighth of a beat."
+            },
+            {
+              "name": "Voice 1 and voice 2",
+              "text": "Two melodies with different rhythms on the same staff."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corriger",
+      "title": "Correct",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Drag a note up or down to change its pitch.",
+            "With the ➤ arrow, click a note to select it without placing another.",
+            "The eraser deletes each note you click. Click the eraser again to go back to writing.",
+            "A deleted note leaves a rest of the same length: the measure stays correct.",
+            "↶ and ↷ undo and redo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tonalite",
+      "title": "Key, time signature, clefs and repeats",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Click the key, next to the title. First choose where the change applies: {partition.porteeMorceau}, or from the selected measure onwards. Then set the key, the time signature and the clef of each hand."
+        },
+        {
+          "type": "text",
+          "text": "For a repeat, select a measure and use the buttons above the staff: |: opens the repeat, :| closes it, 1. and 2. mark the first and second endings."
+        }
+      ]
+    },
+    {
+      "id": "texte",
+      "title": "Write as text",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "{partition.doc.editerTexte} shows the whole score as text. It is the fastest way to enter a long passage, copy measures or delete them."
+        },
+        {
+          "type": "code",
+          "text": "titre: My piece\ntonalite: C\nchiffrage: 4/4\ntempo: 90\n\nMesure 1\nMD: C4:4 D4:4 E4:2\nMG: C3+G3:1"
+        },
+        {
+          "type": "text",
+          "text": "The keywords are French in every language: titre is the title, tonalite the key, chiffrage the time signature, Mesure a measure. A note is written with its letter, its octave and its length: C4:4 is a middle C lasting a quarter note. MD is the right hand, MG the left hand, and + joins the notes of a chord. The {partition.texte.ongletAide} tab explains all the rest."
+        },
+        {
+          "type": "text",
+          "text": "Errors are listed with their line. {partition.texte.appliquer} stays off as long as there are any."
+        }
+      ]
+    },
+    {
+      "id": "ouvrir",
+      "title": "Open a file",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "MusicXML (.musicxml, .mxl)",
+              "text": "The exchange format of notation programs such as MuseScore. It opens directly. If it contains several instruments, choose one part, or two for the two hands."
+            },
+            {
+              "name": "MIDI (.mid)",
+              "text": "It does not say how the notes are written, only when they sound. Listen to it, choose the tracks and how the rhythm is rounded, then click {partition.ouvrir.commePartition}."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "What the page cannot notate is reported above the staff: dynamics, ornaments, slurs, extra voices."
+        },
+        {
+          "type": "note",
+          "text": "Opening a score replaces the one on the page. Save yours first if it is marked {partition.doc.modifiee}."
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "title": "Photograph a score",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Click {partition.doc.ouvrir}, then {partition.ouvrir.photo}.",
+            "Choose a photo or a PDF. The page must be flat, well lit and framed straight.",
+            "Wait: allow one to several minutes per page.",
+            "Click {partition.scan.remplacer}, then correct it."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Measures that do not add up are listed above the staff: click their number to go to them. A measure that adds up can still contain a wrong note, so listen to the result."
+        },
+        {
+          "type": "note",
+          "text": "The image is sent to CCMusic’s recognition service. Along with sharing, it is the only thing that leaves your device."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "title": "Save, print, share",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.doc.enregistrer}",
+              "text": "Keeps the score in this browser. You will find it under {partition.doc.ouvrir}, in {partition.ouvrir.mesPartitions}."
+            },
+            {
+              "name": "The small arrow beside it",
+              "text": "Changes the name, makes a copy, or saves to a file: MusicXML for another notation program, MIDI for a music program, PDF for paper."
+            },
+            {
+              "name": "{partition.impr.pdf}",
+              "text": "Sets the paper size and the aids to print, then opens the browser’s print window. Choose your printer there, or save as PDF."
+            },
+            {
+              "name": "{partition.doc.partager}",
+              "text": "Sends the score to another device with a four-digit code, to be entered on the other side. Without the Internet, a QR code takes over if both devices are on the same Wi-Fi."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "If you replace a score that is not saved, or leave the page, the site first asks you what to do with it."
+        }
+      ]
+    },
+    {
+      "id": "raccourcis",
+      "title": "Keyboard shortcuts",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Ctrl + S, Cmd + S on a Mac",
+              "text": "Save in this browser."
+            },
+            {
+              "name": "Ctrl + Z, Cmd + Z on a Mac",
+              "text": "Undo. With Shift, redo."
+            },
+            {
+              "name": "Left and right arrows",
+              "text": "Previous or next measure, in the writing window."
+            },
+            {
+              "name": "Up and down arrows",
+              "text": "Move the selected note up or down one step."
+            },
+            {
+              "name": "Delete or Backspace",
+              "text": "Delete the selected note."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "If something goes wrong",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "My score has disappeared",
+              "text": "It is in the browser where you saved it, not in another. A private window keeps nothing."
+            },
+            {
+              "name": "The score I received does not play with the right sound",
+              "text": "It remembers which sound to use, but it does not carry that sound with it. [Export the sound too|/manuel/circuler]."
+            },
+            {
+              "name": "A message says the sound is unavailable",
+              "text": "The download failed, and the site’s own sound takes over. Check your connection, then reload the page."
+            },
+            {
+              "name": "I cannot delete a measure",
+              "text": "Use {partition.doc.editerTexte}: delete its lines, then click {partition.texte.appliquer}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { LooperPadsService } from '../core/looper/looper-pads.service';
 import { BEATS_PER_BAR, LOOP_GRIDS, MAX_BPM, MIN_BPM, isLoopGrid } from '../core/looper/looper-tempo';
 import { LooperService } from '../core/looper/looper.service';
 import { ModularPatchStore } from '../core/modular/modular-patch.store';
+import { ManualButtonComponent } from '../../../core/manual/manual-button.component';
 
 /**
  * Barre du looper global : REC lance / termine un enregistrement, + COUCHE
@@ -19,7 +20,7 @@ import { ModularPatchStore } from '../core/modular/modular-patch.store';
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './looper.component.html',
   styleUrl: './looper.component.scss',
-  imports: [TranslatePipe],
+  imports: [ManualButtonComponent, TranslatePipe],
   host: { '(window:keydown.escape)': 'pads.cancelLearn()' },
 })
 export class LooperComponent {

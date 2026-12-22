@@ -1,0 +1,276 @@
+{
+  "intro": "Un sintetizzatore analogico parte da un suono ricco e ne toglie una parte. Tre oscillatori producono la materia, un filtro la scolpisce, gli inviluppi le danno vita. Questo suona fino a 16 note alla volta.",
+  "sections": [
+    {
+      "id": "premier-son",
+      "title": "Primo suono in un minuto",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Clicca {synthe.allumer}.",
+            "Scegli {synthe.presets.bass} nell’elenco {synthe.barre.preset}.",
+            "Suona una nota sulla tastiera in basso o con i tasti del computer.",
+            "Tieni la nota e gira CUTOFF, nella sezione VCF: il suono si apre o si scurisce.",
+            "Prova un altro preset e ricomincia. Questo solo gesto insegna molto."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trajet",
+      "title": "Il percorso del suono",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "analog-path",
+          "caption": "In arancione, il suono. In turchese, ciò che lo fa muovere; l’LFO va verso una sola destinazione alla volta, scelta con DEST. AMP non ha una sezione propria: è l’amplificatore regolato da AMP ENV."
+        },
+        {
+          "type": "text",
+          "text": "Leggi il pannello da sinistra a destra. I VCO e la sorgente TIMBRE si mescolano, il VCF filtra la miscela, e AMP ENV fa nascere e morire la nota. FILTER ENV fa muovere il filtro durante la nota. L’LFO aggiunge un movimento regolare dove lo invii: altezza, filtro o volume."
+        }
+      ]
+    },
+    {
+      "id": "gestes",
+      "title": "Girare le manopole",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Trascina una manopola verso l’alto o verso il basso. Con il tasto Maiusc, la regolazione è più fine.",
+            "Funziona anche la rotellina del mouse.",
+            "Fai doppio clic per tornare al valore predefinito.",
+            "Clicca un selettore, come WAVE o OCTAVE, per passare all’opzione successiva.",
+            "Con la tastiera: Tab passa da una manopola all’altra, le frecce su e giù la girano."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Il display della sezione OUTPUT mostra il valore esatto dell’ultima regolazione toccata."
+        }
+      ]
+    },
+    {
+      "id": "oscillateurs",
+      "title": "Le sorgenti: VCO e TIMBRE",
+      "blocks": [
+        {
+          "type": "settings",
+          "of": "vco",
+          "text": "Tre oscillatori identici. Uno solo basta per un suono semplice; due o tre, leggermente scordati, danno spessore.",
+          "settings": {
+            "wave": "La [forma d’onda|onde], e quindi la ricchezza del suono. SIN è pura, quasi un flauto. TRI è morbida. SAW è la più ricca: archi, ottoni. SQR è cava, un po’ come un clarinetto.",
+            "octave": "Sposta l’oscillatore di ottave intere. Un’ottava più in basso sotto gli altri due dà corpo.",
+            "detune": "Scorda leggermente, in centesimi di semitono. Tra 5 e 10, due oscillatori battono dolcemente e il suono si allarga.",
+            "level": "La parte di questo oscillatore nella miscela. A 0 è spento."
+          }
+        },
+        {
+          "type": "settings",
+          "of": "timbre",
+          "text": "Una quarta sorgente: un [timbro|timbre] creato nella pagina [Timbro|/timbre]. Sceglilo nel display della sezione, tra quelli di I miei suoni.",
+          "settings": {
+            "level": "La parte del timbro nella miscela. A 0, la sorgente è spenta. Se la alzi mentre una nota suona, suona di nuovo la nota per sentirla.",
+            "octave": "Sposta il timbro di ottave intere.",
+            "env": "OWN: il timbro mantiene il proprio [inviluppo|enveloppe], anche se AMP ENV dice altro. AMP: viene moltiplicato per AMP ENV, come per i VCO."
+          }
+        }
+      ]
+    },
+    {
+      "id": "filtre",
+      "title": "Il filtro",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "filter",
+          "caption": "Ciò che il filtro lascia passare, dai gravi a sinistra agli acuti a destra."
+        },
+        {
+          "type": "settings",
+          "of": "vcf",
+          "text": "Un filtro passa-basso: lascia passare i gravi e trattiene gli acuti oltre CUTOFF. È la regolazione più espressiva del synth.",
+          "settings": {
+            "cutoff": "Il limite tra ciò che passa e ciò che è trattenuto. Basso, il suono è sordo; alto, è brillante.",
+            "resonance": "Rinforza le frequenze intorno al limite. Un po’ dà carattere; molto fa fischiare il filtro. Alzala con cautela, soprattutto in cuffia.",
+            "envAmount": "Di quanto FILTER ENV apre il filtro sopra CUTOFF. A 0, l’inviluppo non fa niente; a 1, lo apre fino a cinque ottave più in alto."
+          }
+        },
+        {
+          "type": "note",
+          "text": "Se CUTOFF è già al massimo, l’inviluppo non ha più spazio per aprire il filtro. Abbassa CUTOFF prima di alzare ENV AMT."
+        }
+      ]
+    },
+    {
+      "id": "enveloppes",
+      "title": "Gli inviluppi",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Un [inviluppo|enveloppe] descrive un movimento in quattro fasi: salire, ridiscendere, tenere, spegnersi. Ce ne sono due, con le stesse regolazioni: uno apre il filtro, l’altro regola il volume."
+        },
+        {
+          "type": "figure",
+          "id": "envelope",
+          "caption": "La linea tratteggiata segna il momento in cui il tasto viene rilasciato."
+        },
+        {
+          "type": "settings",
+          "of": "aenv",
+          "text": "Il volume della nota.",
+          "settings": {
+            "attack": "Il tempo di salita. Brevissimo per una percussione, un secondo o più per un tappeto.",
+            "decay": "Il tempo per ridiscendere fino a SUSTAIN.",
+            "sustain": "Il volume tenuto finché il tasto è premuto. A 0, la nota muore da sola, come una corda pizzicata.",
+            "release": "Il tempo di spegnimento una volta rilasciato il tasto."
+          }
+        },
+        {
+          "type": "settings",
+          "of": "fenv",
+          "text": "L’apertura del filtro. Agisce solo se ENV AMT non è a 0.",
+          "settings": {
+            "attack": "Il tempo che il filtro impiega ad aprirsi. Un po’ lento, dà l’entrata di un ottone.",
+            "decay": "Il tempo che impiega a richiudersi fino a SUSTAIN. Breve, schiocca: è il suono di molti bassi synth.",
+            "sustain": "L’apertura mantenuta finché il tasto è tenuto.",
+            "release": "Il tempo di ritorno a CUTOFF dopo il rilascio del tasto. Se è più lungo di quello di AMP ENV, non ne sentirai la fine."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lfo-volume",
+      "title": "Il movimento e il volume",
+      "blocks": [
+        {
+          "type": "settings",
+          "of": "lfo",
+          "text": "Un oscillatore troppo lento per essere sentito: fa muovere un’altra regolazione.",
+          "settings": {
+            "wave": "La forma del movimento. SIN e TRI vanno e vengono, SQR salta tra due valori, SAW sale poi ricade di colpo, RMP fa il contrario.",
+            "rate": "La velocità. Intorno a 5 Hz, un vibrato; sotto 0,5 Hz, una lenta spazzata.",
+            "depth": "L’ampiezza. A 0, l’LFO non si sente. La rotella di modulazione di una tastiera MIDI vi si aggiunge.",
+            "dest": "Che cosa si muove. VCO: l’altezza (vibrato). VCF: il filtro (wah-wah). VCA: il volume (tremolo)."
+          }
+        },
+        {
+          "type": "settings",
+          "of": "out",
+          "settings": {
+            "volume": "Il volume del synth analogico. La spia accanto si accende quando arriva un messaggio MIDI."
+          }
+        }
+      ]
+    },
+    {
+      "id": "presets",
+      "title": "Preset e salvataggio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Un preset è un punto di partenza. Appena giri una manopola, accanto al suo nome compare la scritta {synthe.barre.modifie}. {synthe.barre.initPatch} riporta tutte le manopole al valore iniziale."
+        },
+        {
+          "type": "text",
+          "text": "Per conservare le tue regolazioni, clicca {synthe.bibliotheque.enregistrer} accanto a {synthe.bibliotheque.mesSons} e dai loro un nome. Il timbro della sorgente TIMBRE viene conservato insieme. Ritrovi tutto in [I miei suoni|/sons], e lo spartito può suonarlo."
+        },
+        {
+          "type": "note",
+          "text": "Scegliere un preset o {synthe.barre.initPatch} sostituisce le tue regolazioni senza chiedere, e ricaricare la pagina le azzera. Salva prima ciò che vuoi conservare."
+        }
+      ]
+    },
+    {
+      "id": "midi",
+      "title": "Suonare con una tastiera MIDI",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.midi.connecter}",
+              "text": "Chiede al browser l’accesso alle tastiere. {synthe.allumer} lo fa già."
+            },
+            {
+              "name": "Scegliere chi suona che cosa",
+              "text": "Clicca il numero di ingressi MIDI. Ogni tastiera può suonare la schermata visibile, l’analogico, il modulare, entrambi, o essere ignorata."
+            },
+            {
+              "name": "Rotelle e pedale",
+              "text": "La rotella dell’altezza, la rotella di modulazione e il pedale di risonanza funzionano senza regolazioni."
+            },
+            {
+              "name": "MIDI Learn",
+              "text": "Collega una manopola della tua tastiera a una manopola dello schermo. Clicca MIDI Learn, poi la manopola dello schermo, poi gira quella della tua tastiera. Esc termina. Il collegamento viene conservato per la prossima volta."
+            },
+            {
+              "name": "{synthe.midi.dissocier}, {synthe.midi.defaut}, {synthe.midi.toutEffacer}",
+              "text": "Nell’ordine: togliere il collegamento della manopola scelta, tornare ai collegamenti originali, toglierli tutti."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "{synthe.barre.panic} interrompe tutte le note dei due synth, se una di esse resta bloccata."
+        }
+      ]
+    },
+    {
+      "id": "recettes",
+      "title": "Tre ricette",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Parti ogni volta da {synthe.barre.initPatch}."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Un basso che schiocca",
+              "text": "VCO 1 su SAW, ottava −1. Spegni i VCO 2 e 3. CUTOFF verso 200 Hz, ENV AMT verso 0,6. FILTER ENV: ATTACK al minimo, DECAY verso 200 ms, SUSTAIN a 0. Suona note gravi."
+            },
+            {
+              "name": "Un tappeto",
+              "text": "VCO 1 e 2 su SAW, DETUNE a −7 e +7. AMP ENV: ATTACK verso 1 s, RELEASE verso 2 s. CUTOFF verso 900 Hz. LFO su VCF, RATE verso 0,2 Hz, DEPTH verso 0,2. Suona degli accordi."
+            },
+            {
+              "name": "Un flauto synth",
+              "text": "VCO 1 su TRI, gli altri due spenti. CUTOFF verso 2 kHz, ENV AMT a 0. AMP ENV: ATTACK verso 80 ms, SUSTAIN a 0,9. LFO su VCO, RATE verso 5 Hz, DEPTH molto basso, verso 0,05."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Se qualcosa non va",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Nessun suono",
+              "text": "Controlla che i synth siano accesi, che almeno un VCO abbia un po’ di LEVEL, che CUTOFF non sia al minimo e che VOLUME non sia a 0."
+            },
+            {
+              "name": "Ancora nessun suono, con le regolazioni giuste",
+              "text": "Guarda il [rack modulare|/synthe/modulaire]: se il suo modulo ANALOG IN è collegato, il suono dell’analogico passa da lì e non esce più direttamente."
+            },
+            {
+              "name": "L’LFO non fa niente",
+              "text": "Probabilmente DEPTH è a 0: è il suo valore iniziale."
+            },
+            {
+              "name": "La tastiera MIDI suona l’altro synth",
+              "text": "Controlla la sua destinazione cliccando il numero di ingressi MIDI."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

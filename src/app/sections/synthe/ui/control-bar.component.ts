@@ -23,6 +23,7 @@ import { SynthPatchStore } from '../core/synth/synth-patch.store';
 import { PRESETS } from '../core/synth/synth-presets';
 import { LooperComponent } from './looper.component';
 import { version } from '../../../../../package.json';
+import { ManualButtonComponent } from '../../../core/manual/manual-button.component';
 
 const COLLAPSED_KEY = 'ccmusic.synthe.toolbar.collapsed';
 
@@ -40,7 +41,7 @@ function loadCollapsed(): boolean {
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './control-bar.component.html',
   styleUrl: './control-bar.component.scss',
-  imports: [LooperComponent, TranslatePipe, MessagePipe],
+  imports: [LooperComponent, ManualButtonComponent, TranslatePipe, MessagePipe],
   host: { '(window:keydown.escape)': 'mapping.setLearning(false)' },
 })
 export class ControlBarComponent {

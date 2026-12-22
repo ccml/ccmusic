@@ -239,3 +239,30 @@ button:disabled {
   font-variant-numeric: tabular-nums;
   color: #7c7e88;
 }
+
+/* Téléphone : les groupes passent à la ligne plutôt que de déborder de l'écran. */
+@media (max-width: 600px) {
+  .group {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-right: 0;
+    border-right: none;
+  }
+
+  select {
+    max-width: 100%;
+  }
+
+  /* Le menu se cale sur la barre, pas sur son bouton. */
+  .routing {
+    position: static;
+  }
+
+  .popover {
+    left: 8px;
+    right: 8px;
+    min-width: 0;
+  }
+}

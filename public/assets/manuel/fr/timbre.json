@@ -1,0 +1,363 @@
+{
+  "intro": "Pourquoi une flûte et un violon qui jouent la même note sonnent-ils différemment ? À cause de leur [timbre|timbre]. Cette page le montre sous forme de barres : vous les écoutez, vous les déplacez, et vous fabriquez vos propres sons.",
+  "sections": [
+    {
+      "id": "premier-son",
+      "title": "Premier son en une minute",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Choisissez un instrument dans la liste en haut à gauche, par exemple {timbre.presets.orgue}.",
+            "Jouez une note sur le clavier du bas, à la souris, au doigt ou avec les touches de l’ordinateur.",
+            "Tenez la note et descendez une barre : le son change aussitôt.",
+            "Cliquez sur {timbre.comparer.alterner} pour entendre le son de départ, puis le vôtre.",
+            "Le résultat vous plaît ? Cliquez sur {timbre.bibliotheque.enregistrer} pour le garder."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Vous débutez ? {timbre.ui.decouvrir} explique le timbre par l’écoute, en sept étapes courtes. Votre son vous attend à la sortie, tel que vous l’avez laissé."
+        }
+      ]
+    },
+    {
+      "id": "reperes",
+      "title": "Se repérer dans la page",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "timbre-page",
+          "caption": "La page Timbre sur un grand écran. Sur un écran étroit, les panneaux s’empilent.",
+          "legend": [
+            "Le son : choisir, importer, enregistrer, envoyer au synthé.",
+            "Apprendre et explorer : {timbre.ui.decouvrir}, {timbre.ui.defi}, {timbre.lexique.morphing.titre}.",
+            "Comparer le son de départ et le vôtre.",
+            "Retoucher le son d’un mot : {timbre.retouches.bright.nom}, {timbre.retouches.soft.nom}…",
+            "Les partiels, une barre chacun.",
+            "La forme d’onde ou le spectrogramme.",
+            "L’enveloppe ou le bruit.",
+            "Le clavier, avec le volume et l’octave juste au-dessus."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jouer",
+      "title": "Jouer des notes",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Souris ou doigt",
+              "text": "Cliquez ou touchez le clavier du bas. Glissez d’une touche à l’autre pour enchaîner les notes."
+            },
+            {
+              "name": "Clavier d’ordinateur",
+              "text": "La rangée de lettres du bas joue une octave, celle du haut l’octave suivante. Les touches noires sont sur la rangée juste au-dessus de chacune. Les flèches gauche et droite changent d’octave."
+            },
+            {
+              "name": "Clavier MIDI",
+              "text": "Branchez-le, cliquez sur {timbre.midi.connecter}, puis acceptez la demande du navigateur. Il faut Chrome, Edge ou Firefox."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Le haut-parleur barré, à côté du volume, arrête toutes les notes en cours."
+        }
+      ]
+    },
+    {
+      "id": "partiels",
+      "title": "Régler les partiels",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Un son est une addition de sons simples, les [partiels|partiel]. Chaque barre en est un : à gauche les plus graves, à droite les plus aigus. Le nombre sous la barre est sa fréquence, en multiple de celle de la note."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Tirez une barre pour la régler, ou balayez-en plusieurs d’un seul geste pour dessiner une courbe.",
+            "Tout en bas, le partiel est muet.",
+            "Cliquez sur le nombre sous une barre pour changer sa fréquence, de 0,1 à 64 fois la note. Entrée valide, Échap annule.",
+            "Les boutons − et + changent le nombre de partiels, de 1 à 32. Un partiel ajouté est muet : montez sa barre pour l’entendre.",
+            "Au clavier : flèches haut et bas pour régler la barre choisie, gauche et droite pour passer à sa voisine."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Les boutons au-dessus des barres choisissent ce qu’elles règlent :"
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.reglages.level.nom}",
+              "text": "La force de chaque partiel. C’est le réglage qui change le plus la couleur du son : commencez par lui."
+            },
+            {
+              "name": "{timbre.reglages.attack.nom}, {timbre.reglages.decay.nom}, {timbre.reglages.release.nom}",
+              "text": "La vitesse du partiel par rapport à l’enveloppe du son. Au milieu (× 1), il la suit. Plus haut, il est plus lent ; plus bas, plus rapide."
+            },
+            {
+              "name": "{timbre.reglages.sustain.nom}",
+              "text": "La part du maintien que garde ce partiel tant que la note est tenue."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Sur beaucoup d’instruments frappés ou pincés, les aigus s’éteignent avant les graves. Pour l’imiter, choisissez {timbre.reglages.decay.nom} et baissez les barres de droite."
+        }
+      ]
+    },
+    {
+      "id": "enveloppe",
+      "title": "Régler l’enveloppe",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "L’[enveloppe|enveloppe] décrit la vie de la note, du moment où vous l’enfoncez à celui où elle s’éteint."
+        },
+        {
+          "type": "figure",
+          "id": "envelope",
+          "caption": "La force du son au fil du temps. Le trait pointillé marque le moment où la touche est relâchée."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.parametres.attack}",
+              "text": "Le temps que met le son à apparaître. Court, il frappe ; long, il monte peu à peu, comme un archet qui se pose."
+            },
+            {
+              "name": "{timbre.parametres.decay}",
+              "text": "Le temps qu’il met ensuite à descendre jusqu’au maintien."
+            },
+            {
+              "name": "{timbre.parametres.sustain}",
+              "text": "La force gardée tant que la touche est enfoncée. À 0 %, la note s’éteint même si vous la tenez, comme au piano."
+            },
+            {
+              "name": "{timbre.parametres.release}",
+              "text": "Le temps qu’il met à s’éteindre après la touche relâchée."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Sur la courbe de la page, le trait plein est l’enveloppe du son ; les pointillés montrent celle du partiel choisi."
+        }
+      ]
+    },
+    {
+      "id": "bruit",
+      "title": "Ajouter du bruit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Le [bruit|bruit] n’a pas de hauteur, mais c’est souvent lui qui rend un son vivant. Cliquez sur {timbre.lexique.bruit.titre}, à côté de {timbre.lexique.enveloppe.titre}."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.bruit.choc}",
+              "text": "Un bruit bref au début de la note : marteau, médiator, coup de langue. Réglez son niveau, sa durée et sa couleur."
+            },
+            {
+              "name": "{timbre.bruit.souffle}",
+              "text": "Un bruit continu, qui suit l’enveloppe : l’air d’une flûte, le frottement d’un archet."
+            },
+            {
+              "name": "{timbre.parametres.attackColor}",
+              "text": "Grave et sourd à gauche, aigu et sifflant à droite. Elle reste la même quelle que soit la note jouée."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retouches",
+      "title": "Retoucher d’un mot, comparer, revenir en arrière",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Les boutons {timbre.retouches.titre} changent plusieurs réglages à la fois. Chaque clic va un peu plus loin, et une phrase sous les barres explique ce qui a bougé : c’est une bonne façon d’apprendre."
+        },
+        {
+          "type": "text",
+          "text": "Pour juger votre travail, {timbre.comparer.depart} joue le son de départ et {timbre.comparer.maVersion} le vôtre, à la même hauteur et au même volume. Après un import, le premier bouton s’appelle {timbre.comparer.original} et joue l’enregistrement."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Flèche {timbre.ui.annuler}",
+              "text": "Défait la dernière retouche, ou un mélange gardé. Attention : dès que vous bougez une barre ou un curseur, les retouches précédentes ne peuvent plus être annulées."
+            },
+            {
+              "name": "Flèche {timbre.ui.reinitialiser}",
+              "text": "Efface toutes vos modifications et revient au son de départ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vues",
+      "title": "Voir le son",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.lexique.onde.titre}",
+              "text": "Le dessin de la vibration. Une courbe lisse va avec un son doux, une courbe pleine de pointes avec un son riche en aigus."
+            },
+            {
+              "name": "{timbre.lexique.spectrogramme.titre}",
+              "text": "Les partiels au fil du temps. Jouez une note : chacun trace un trait, plus clair quand il est fort. On y voit bien les aigus s’éteindre les premiers. Le panneau de l’enveloppe se replie pour lui laisser la place ; un clic sur {timbre.lexique.enveloppe.titre} le rouvre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "importer",
+      "title": "Partir d’un vrai son",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Donnez une note enregistrée à la page : elle en tire les partiels, l’enveloppe et le bruit, et vous pouvez tout modifier. L’analyse se fait sur votre appareil ; le son n’est envoyé nulle part."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.ui.importer}",
+              "text": "Un fichier audio de 30 Mo au plus, avec une seule note, sans accompagnement."
+            },
+            {
+              "name": "{timbre.ui.micro}",
+              "text": "Enregistre jusqu’à 15 secondes. Jouez une seule note, laissez-la s’éteindre, puis cliquez sur {timbre.ui.arreter}."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Pour un bon résultat : un endroit calme, une note tenue, et le micro assez loin pour que le son ne sature pas. Un nouvel import remplace le précédent : enregistrez d’abord celui que vous voulez garder."
+        }
+      ]
+    },
+    {
+      "id": "morphing",
+      "title": "Passer d’un son à un autre",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Le [morphing|morphing] mélange votre son avec un autre, à la dose que vous voulez."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Cliquez sur {timbre.lexique.morphing.titre} et choisissez le son d’arrivée.",
+            "Déplacez le curseur, ou cliquez sur {timbre.morphing.glisser} pour entendre une note passer de l’un à l’autre.",
+            "Décochez ce qui ne doit pas changer. Par exemple, gardez seulement {timbre.morphing.aspects.envelopes} pour donner à votre son l’allure de l’autre, sans sa couleur.",
+            "Cliquez sur {timbre.morphing.garder} pour adopter le mélange, ou sur {timbre.ui.fermer} pour retrouver votre son intact."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "S’entraîner avec le défi",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "{timbre.ui.defi} cache un son mystère : réglez les barres pour le reproduire à l’oreille. Il y a quatre niveaux, de trois partiels jusqu’à un véritable instrument. Le score va de 0 à 100, et chaque indice coûte 5 points. Seul le dosage des partiels compte, pas le volume."
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "title": "Garder un son et s’en servir ailleurs",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "{timbre.bibliotheque.enregistrer} range le son dans [Mes sons|/sons]. S’il y est déjà, vous choisissez entre {timbre.bibliotheque.mettreAJour} et {timbre.bibliotheque.copie}.",
+            "{timbre.synthe.ouvrir} l’envoie au [synthé analogique|/synthe/analogique], où vous pouvez le filtrer et le moduler.",
+            "Dans la [partition|/partition], un son de Mes sons peut jouer votre morceau."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le son en cours est conservé d’une visite à l’autre, mais il n’y en a qu’un : en choisir un autre dans la liste efface vos modifications. Enregistrez avant de changer. Vos sons restent dans ce navigateur, sur cet appareil ; la page Mes sons permet de les exporter dans un fichier."
+        }
+      ]
+    },
+    {
+      "id": "recettes",
+      "title": "Trois recettes à essayer",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ce sont des points de départ : ajustez-les à l’oreille."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Un orgue à votre goût",
+              "text": "Partez de {timbre.presets.son-pur} et passez à 8 partiels. Tenez une note et montez les barres 2, 3, 4, 6 et 8, chacune un peu plus bas que la précédente. Baissez les aigus pour un son plus rond."
+            },
+            {
+              "name": "Une cloche imaginaire",
+              "text": "Partez de {timbre.presets.son-pur} et passez à 5 partiels. Donnez-leur les fréquences 1 ; 2,4 ; 2,8 ; 4,1 et 5,4, puis montez les barres. Dans l’enveloppe : attaque au minimum, maintien à 0 %, déclin et relâchement de quelques secondes."
+            },
+            {
+              "name": "Un piano qui souffle",
+              "text": "Partez de {timbre.presets.piano}. Montez le maintien vers 60 %, allongez l’attaque, puis cliquez deux ou trois fois sur {timbre.retouches.breathy.nom}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Si quelque chose ne va pas",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Aucun son",
+              "text": "Vérifiez le volume au-dessus du clavier et celui de l’appareil. Regardez aussi les barres de {timbre.reglages.level.nom} : si elles sont toutes en bas, il n’y a rien à entendre. Puis rejouez une note : le navigateur attend un geste de votre part avant de produire du son."
+            },
+            {
+              "name": "Les lettres du clavier ne jouent pas",
+              "text": "Un champ de saisie ou une liste a gardé la main. Cliquez ailleurs dans la page, puis réessayez."
+            },
+            {
+              "name": "L’import ne trouve pas de note",
+              "text": "Le fichier contient sans doute un accord, plusieurs notes ou trop de bruit. Recommencez avec une seule note, bien nette."
+            },
+            {
+              "name": "Une barre ne change rien",
+              "text": "Le partiel est peut-être muet : remontez d’abord son {timbre.reglages.level.nom}."
+            },
+            {
+              "name": "Le clavier MIDI n’est pas reconnu",
+              "text": "L’accès a pu être refusé : autorisez-le dans les réglages du site, dans votre navigateur, puis cliquez sur {timbre.midi.reessayer}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

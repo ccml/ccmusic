@@ -1,15 +1,21 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { parseRichText } from '../core/lessons/rich-text';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { parseRichText } from './rich-text';
 import { TermComponent } from './term.component';
 
-/** Texte dont certains mots renvoient au lexique. */
+/** Texte enrichi : mots du lexique, liens vers une page, noms des commandes à l'écran. */
 @Component({
   selector: 'app-rich-text',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TermComponent],
+  imports: [RouterLink, TermComponent, TranslatePipe],
   template: `@for (segment of segments(); track $index) {
     @if (segment.term; as term) {
       <app-term [term]="term" [text]="segment.text" />
+    } @else if (segment.link; as link) {
+      <a [routerLink]="link">{{ segment.text }}</a>
+    } @else if (segment.label; as label) {
+      <strong>{{ label | translate }}</strong>
     } @else {
       <ng-container>{{ segment.text }}</ng-container>
     }

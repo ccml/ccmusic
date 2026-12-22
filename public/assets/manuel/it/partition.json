@@ -1,0 +1,406 @@
+{
+  "intro": "Questa pagina legge, scrive e suona spartiti a due pentagrammi. Puoi aprire un file, fotografare una pagina o scrivere nota per nota, poi ascoltare tutto con il suono che preferisci.",
+  "sections": [
+    {
+      "id": "premier-morceau",
+      "title": "Primo brano in un minuto",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Clicca {partition.doc.ouvrir}, poi {partition.ouvrir.exemples}.",
+            "Scegli {partition.catalogue.au-clair-de-la-lune.titre}.",
+            "Clicca {partition.transport.lecture}: le note si illuminano sul pentagramma e sulla tastiera.",
+            "Rallenta con {partition.reglages.vitesse}, in fondo alla pagina.",
+            "Clicca una nota per sentirla e leggerne il ruolo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reperes",
+      "title": "Orientarsi nella pagina",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "partition-page",
+          "caption": "La pagina Spartito, dall’alto in basso.",
+          "legend": [
+            "Il titolo e la tonalità. Clicca la tonalità per cambiarla.",
+            "La riproduzione: suonare, ciclo, metronomo, tempo, mani.",
+            "Il documento: nuovo spartito, aprire, salvare, condividere.",
+            "La battuta scelta: ritornelli, aiuti, {partition.btnEditer}, {partition.doc.editerTexte}, zoom.",
+            "Il pentagramma. Clicca una battuta per sceglierla.",
+            "{partition.clavier.titre}: la tastiera, lo strumento e il volume di ogni mano.",
+            "{partition.panneau.titre}: il suo nome, il suo ruolo nell’accordo, la sua diteggiatura.",
+            "Le impostazioni: pentagrammi mostrati, velocità, aiuti."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecouter",
+      "title": "Ascoltare",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.transport.lecture}",
+              "text": "Parte dalla battuta scelta. Un nuovo clic mette in pausa, un altro riprende dallo stesso punto. ↺ torna all’inizio."
+            },
+            {
+              "name": "Ciclo",
+              "text": "Ricomincia senza fine, dalla battuta da cui è partita la riproduzione."
+            },
+            {
+              "name": "{partition.transport.metronome}",
+              "text": "Aggiunge un clic a ogni movimento, più acuto sul primo."
+            },
+            {
+              "name": "{partition.transport.tempo}",
+              "text": "Cambia il tempo scritto, quello conservato con lo spartito."
+            },
+            {
+              "name": "{partition.reglages.vitesse}",
+              "text": "Rallenta solo l’ascolto, al 50 o al 75%, senza toccare lo spartito."
+            },
+            {
+              "name": "{partition.transport.mains}",
+              "text": "Suona entrambe le mani o una sola."
+            },
+            {
+              "name": "Schermo intero",
+              "text": "Il pulsante ⛶ lascia tutto lo spazio alla musica. Non esiste su tutti i dispositivi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aides",
+      "title": "Aiutarsi a leggere",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.aides.doigtes}",
+              "text": "Mostra il numero delle dita, quando è indicato."
+            },
+            {
+              "name": "{partition.aides.noms}",
+              "text": "Scrive il nome di ogni nota, nella tua lingua."
+            },
+            {
+              "name": "{partition.aides.degres}",
+              "text": "Scrive il posto della nota nella tonalità."
+            },
+            {
+              "name": "{partition.aides.suivi}",
+              "text": "Segue sullo schermo la battuta suonata."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Quando una nota è scelta, {partition.panneau.titre} mostra anche l’accordo che suona in quel momento e il ruolo di ogni nota. È anche lì che annoti una diteggiatura, da 1 a 5."
+        }
+      ]
+    },
+    {
+      "id": "entrainement",
+      "title": "Esercitarsi con una tastiera MIDI",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lo spartito può aspettarti: avanza solo quando suoni la nota giusta."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Collega la tua [tastiera MIDI|/manuel/demarrer].",
+            "In {partition.transport.mains}, scegli la mano da studiare. L’altra verrà suonata per te.",
+            "Clicca {partition.aides.attendreMidi}, in fondo alla pagina.",
+            "Clicca una battuta di partenza, poi {partition.transport.entrainer}."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "I tasti da suonare si illuminano sulla tastiera dello schermo. Un accordo si può suonare tutto insieme o nota per nota. Alla fine, la pagina conta le note sbagliate. Con il ciclo, l’esercizio ricomincia subito."
+        }
+      ]
+    },
+    {
+      "id": "son",
+      "title": "Scegliere il suono",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sotto {partition.clavier.titre}, scegli uno strumento. {partition.son.guitare} sostituisce la tastiera con un manico e mostra dove mettere le dita."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.son.mesSons}",
+              "text": "Suona lo spartito con uno dei tuoi suoni: timbro o patch del synth. L’elenco compare appena ne hai salvato uno."
+            },
+            {
+              "name": "M.S.",
+              "text": "Dà un altro suono alla mano sinistra, un basso per esempio."
+            },
+            {
+              "name": "I due volumi",
+              "text": "Regolano l’equilibrio tra le mani. Un doppio clic riporta a 100%."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "La scelta di uno dei tuoi suoni e i volumi vengono salvati con lo spartito. Lo strumento campionato, invece, è una preferenza di questo browser."
+        }
+      ]
+    },
+    {
+      "id": "ecrire",
+      "title": "Scrivere delle note",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Clicca {partition.stock.nouvelle}, poi {partition.btnEditer}: la battuta scelta si apre in grande."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Scegli una figura, per esempio la {partition.figures.noire}.",
+            "Clicca il pentagramma, all’altezza e nel momento che vuoi.",
+            "Continua. Le pause si dispongono da sole intorno alle note.",
+            "Passa da una battuta all’altra con le frecce sinistra e destra.",
+            "Il pulsante + aggiunge una battuta alla fine e la apre."
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Un accordo",
+              "text": "Metti una nota nello stesso punto di un’altra: suonano insieme."
+            },
+            {
+              "name": "Un’alterazione",
+              "text": "Scegli ♯, ♭ o ♮ prima di mettere la nota, o dopo averla scelta."
+            },
+            {
+              "name": "Una nota puntata, una terzina",
+              "text": "Clicca ♩. o 3 prima di mettere le note. Clicca di nuovo per tornare alle note semplici."
+            },
+            {
+              "name": "Una legatura di valore",
+              "text": "Scegli una nota, poi l’arco: si prolunga nella successiva, anche oltre la stanghetta."
+            },
+            {
+              "name": "{partition.aimant.titre}",
+              "text": "Fissa la precisione del clic: al movimento, alla metà, al quarto o all’ottavo di movimento."
+            },
+            {
+              "name": "Voce 1 e voce 2",
+              "text": "Due melodie con ritmi diversi sullo stesso pentagramma."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corriger",
+      "title": "Correggere",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Trascina una nota verso l’alto o il basso per cambiarne l’altezza.",
+            "Con la freccia ➤, clicca una nota per sceglierla senza metterne un’altra.",
+            "La gomma cancella ogni nota cliccata. Clicca di nuovo la gomma per riprendere a scrivere.",
+            "Una nota cancellata lascia una pausa della stessa durata: la battuta resta giusta.",
+            "↶ e ↷ annullano e ripristinano."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tonalite",
+      "title": "Tonalità, tempo, chiavi e ritornelli",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Clicca la tonalità, accanto al titolo. Scegli prima dove si applica il cambiamento: {partition.porteeMorceau}, o a partire dalla battuta scelta. Poi regola la tonalità, l’indicazione di tempo e la chiave di ogni mano."
+        },
+        {
+          "type": "text",
+          "text": "Per un ritornello, scegli una battuta e usa i pulsanti sopra il pentagramma: |: apre il ritornello, :| lo chiude, 1. e 2. segnano il primo e il secondo finale."
+        }
+      ]
+    },
+    {
+      "id": "texte",
+      "title": "Scrivere come testo",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "{partition.doc.editerTexte} mostra l’intero spartito sotto forma di testo. È il modo più rapido per inserire un passaggio lungo, copiare battute o eliminarne."
+        },
+        {
+          "type": "code",
+          "text": "titre: Il mio brano\ntonalite: C\nchiffrage: 4/4\ntempo: 90\n\nMesure 1\nMD: C4:4 D4:4 E4:2\nMG: C3+G3:1"
+        },
+        {
+          "type": "text",
+          "text": "Le parole chiave sono in francese in tutte le lingue: titre è il titolo, tonalite la tonalità, chiffrage l’indicazione di tempo, Mesure una battuta. Una nota si scrive con la sua lettera, la sua ottava e la sua durata: C4:4 è un do centrale che dura una semiminima. MD è la mano destra, MG la mano sinistra, e + riunisce le note di un accordo. La scheda {partition.texte.ongletAide} spiega tutto il resto."
+        },
+        {
+          "type": "text",
+          "text": "Gli errori sono elencati con la loro riga. {partition.texte.appliquer} resta disattivato finché ce ne sono."
+        }
+      ]
+    },
+    {
+      "id": "ouvrir",
+      "title": "Aprire un file",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "MusicXML (.musicxml, .mxl)",
+              "text": "Il formato di scambio dei programmi di notazione, come MuseScore. Si apre direttamente. Se contiene più strumenti, scegli una parte, o due per le due mani."
+            },
+            {
+              "name": "MIDI (.mid)",
+              "text": "Non dice come si scrivono le note, solo quando suonano. Ascoltalo, scegli le tracce e l’arrotondamento del ritmo, poi clicca {partition.ouvrir.commePartition}."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Ciò che la pagina non sa scrivere viene segnalato sopra il pentagramma: dinamiche, abbellimenti, legature di frase, voci in più."
+        },
+        {
+          "type": "note",
+          "text": "Aprire uno spartito sostituisce quello della pagina. Salva prima il tuo se porta la scritta {partition.doc.modifiee}."
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "title": "Fotografare uno spartito",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Clicca {partition.doc.ouvrir}, poi {partition.ouvrir.photo}.",
+            "Scegli una foto o un PDF. La pagina deve essere piana, ben illuminata e inquadrata dritta.",
+            "Attendi: calcola da uno a più minuti per pagina.",
+            "Clicca {partition.scan.remplacer}, poi correggi."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Le battute che non tornano sono elencate sopra il pentagramma: clicca il loro numero per raggiungerle. Una battuta che torna può comunque contenere una nota sbagliata, quindi ascolta il risultato."
+        },
+        {
+          "type": "note",
+          "text": "L’immagine viene inviata al servizio di riconoscimento di CCMusic. Insieme alla condivisione, è l’unica cosa che lascia il tuo dispositivo."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "title": "Salvare, stampare, condividere",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.doc.enregistrer}",
+              "text": "Conserva lo spartito in questo browser. Lo ritrovi sotto {partition.doc.ouvrir}, in {partition.ouvrir.mesPartitions}."
+            },
+            {
+              "name": "La piccola freccia accanto",
+              "text": "Cambia il nome, fa una copia, o salva in un file: MusicXML per un altro programma di notazione, MIDI per un programma musicale, PDF per la carta."
+            },
+            {
+              "name": "{partition.impr.pdf}",
+              "text": "Regola il formato e gli aiuti stampati, poi apre la finestra di stampa del browser. Scegli lì la tua stampante, o il salvataggio in PDF."
+            },
+            {
+              "name": "{partition.doc.partager}",
+              "text": "Invia lo spartito a un altro dispositivo con un codice di quattro cifre, da inserire dall’altra parte. Senza Internet, subentra un codice QR se i due dispositivi sono sullo stesso Wi-Fi."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Se sostituisci uno spartito non salvato, o se lasci la pagina, il sito ti chiede prima che cosa farne."
+        }
+      ]
+    },
+    {
+      "id": "raccourcis",
+      "title": "Scorciatoie da tastiera",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Ctrl + S, Cmd + S su Mac",
+              "text": "Salvare in questo browser."
+            },
+            {
+              "name": "Ctrl + Z, Cmd + Z su Mac",
+              "text": "Annullare. Con Maiusc, ripristinare."
+            },
+            {
+              "name": "Frecce sinistra e destra",
+              "text": "Battuta precedente o successiva, nella finestra di scrittura."
+            },
+            {
+              "name": "Frecce su e giù",
+              "text": "Alzare o abbassare di un grado la nota scelta."
+            },
+            {
+              "name": "Canc o Backspace",
+              "text": "Cancellare la nota scelta."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Se qualcosa non va",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Il mio spartito è sparito",
+              "text": "È nel browser in cui l’hai salvato, non in un altro. Una finestra privata non ne conserva niente."
+            },
+            {
+              "name": "Lo spartito ricevuto non suona con il suono giusto",
+              "text": "Ricorda quale suono scegliere, ma non porta con sé quel suono. [Esporta anche il suono|/manuel/circuler]."
+            },
+            {
+              "name": "Un messaggio dice che il suono non è disponibile",
+              "text": "Lo scaricamento non è riuscito, e subentra il suono del sito. Controlla la connessione, poi ricarica la pagina."
+            },
+            {
+              "name": "Non riesco a eliminare una battuta",
+              "text": "Usa {partition.doc.editerTexte}: cancella le sue righe, poi clicca {partition.texte.appliquer}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -53,6 +53,7 @@ import {
   VOLUME_MAX, volumeMain
 } from './partition.modele';
 import { numberFormat } from '../../core/i18n/number-format';
+import { ManualButtonComponent } from '../../core/manual/manual-button.component';
 
 type Outil = 'selection' | 'note' | 'silence' | 'gomme';
 /** Les quatre provenances du rail de la fenêtre « Ouvrir ». */
@@ -127,7 +128,7 @@ function signeAlteration(alt: Alt | undefined): string {
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe, MessagePipe, NgTemplateOutlet, PtPorteeComponent, PtPartitionsComponent, PtPartageComponent,
-    PtImpressionComponent, ClavierComponent, MancheComponent
+    PtImpressionComponent, ClavierComponent, MancheComponent, ManualButtonComponent
   ]
 })
 export class PartitionComponent implements OnInit, OnDestroy {
@@ -394,6 +395,7 @@ export class PartitionComponent implements OnInit, OnDestroy {
   private tplOuvrir = viewChild.required<TemplateRef<unknown>>('tplOuvrir');
   private tplChangerPartie = viewChild.required<TemplateRef<unknown>>('tplChangerPartie');
   private tplEnregistrer = viewChild.required<TemplateRef<unknown>>('tplEnregistrer');
+  private tplNonEnregistre = viewChild.required<TemplateRef<unknown>>('tplNonEnregistre');
   private tplImprimer = viewChild.required<TemplateRef<unknown>>('tplImprimer');
   private tplTexte = viewChild.required<TemplateRef<unknown>>('tplTexte');
   private tplPartage = viewChild.required<TemplateRef<unknown>>('tplPartage');
@@ -1576,16 +1578,46 @@ export class PartitionComponent implements OnInit, OnDestroy {
     this.dire('partition.messages.recue');
   }
 
-  protected async enregistrer(nom?: string): Promise<void> {
+  /** La question en cours, pour ne jamais la poser deux fois à la fois. */
+  private question: Promise<boolean> | null = null;
+
+  /**
+   * Le travail ouvert peut-il disparaître ? Oui s'il est à jour ; sinon on demande : enregistrer
+   * d'abord, l'abandonner, ou rester. Appelé avant tout remplacement et par la garde de la route.
+   */
+  peutRemplacer(): boolean | Promise<boolean> {
+    if (!this.modifiee()) return true;
+    this.question ??= this.demanderAvantDePerdre().finally(() => { this.question = null; });
+    return this.question;
+  }
+
+  private async demanderAvantDePerdre(): Promise<boolean> {
+    const choix = await this.modal.open(this.tplNonEnregistre()).result.catch(() => null);
+    if (choix === 'enregistrer') return this.enregistrer(this.partition().titre);
+    return choix === 'abandonner';
+  }
+
+  /** Fermer l'onglet ou recharger : seul le navigateur peut poser la question. */
+  @HostListener('window:beforeunload', ['$event'])
+  protected avantFermeture(ev: BeforeUnloadEvent): void {
+    if (this.modifiee()) ev.preventDefault();
+  }
+
+  /** Rend false si le navigateur a refusé le stockage : la partition reste alors « modifiée ». */
+  protected async enregistrer(nom?: string): Promise<boolean> {
     const p = copie(this.partition());
     if (nom) p.titre = nom.trim().slice(0, 120);
     p.id = this.enregistreId() ?? nouvelId();
     p.maj = Date.now();
-    await this.stock.enregistrer(p);
+    if (!(await this.stock.enregistrer(p))) {
+      this.dire('partition.stock.indisponible');
+      return false;
+    }
     this.enregistreId.set(p.id);
     this.partition.set(p);
     this.modifiee.set(false);
     this.dire('partition.messages.enregistree');
+    return true;
   }
 
   protected async enregistrerCopie(nom: string): Promise<void> {
@@ -1593,7 +1625,8 @@ export class PartitionComponent implements OnInit, OnDestroy {
     await this.enregistrer(nom);
   }
 
-  protected ouvrirPartition(p: Partition): void {
+  protected async ouvrirPartition(p: Partition): Promise<void> {
+    if (!(await this.peutRemplacer())) return;
     this.audio.stop();
     this.oublierPause();
     this.partition.set(copie(p));
@@ -1621,7 +1654,8 @@ export class PartitionComponent implements OnInit, OnDestroy {
     return texte && texte !== cle ? texte : defaut;
   }
 
-  protected ouvrirDuCatalogue(p: Partition): void {
+  protected async ouvrirDuCatalogue(p: Partition): Promise<void> {
+    if (!(await this.peutRemplacer())) return;
     this.ref?.close();
     this.audio.stop();
     this.oublierPause();
@@ -1638,7 +1672,8 @@ export class PartitionComponent implements OnInit, OnDestroy {
     this.modifiee.set(false);
   }
 
-  protected nouvelle(): void {
+  protected async nouvelle(): Promise<void> {
+    if (!(await this.peutRemplacer())) return;
     this.audio.stop();
     this.oublierPause();
     this.partition.set(nouvellePartition(this.i18n.instant('partition.messages.sansTitre'), 4));
@@ -2466,6 +2501,14 @@ export class PartitionComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown', ['$event'])
   protected touche(ev: KeyboardEvent): void {
+    // Avant le test des champs : partout dans la page, Ctrl + S ne doit pas ouvrir « Enregistrer la page ».
+    if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && !ev.altKey && ev.key.toLowerCase() === 's') {
+      ev.preventDefault();
+      // Une autre fenêtre que l'éditeur a son propre travail en cours : on n'enregistre pas derrière elle.
+      const libre = !this.modal.hasOpenModals() || this.mesureEditee() !== null;
+      if (libre && this.modifiee() && !ev.repeat) void this.enregistrer(this.partition().titre);
+      return;
+    }
     const cible = ev.target as HTMLElement | null;
     if (cible && (cible.tagName === 'INPUT' || cible.tagName === 'TEXTAREA' || cible.isContentEditable)) return;
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') {

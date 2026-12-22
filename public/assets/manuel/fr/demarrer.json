@@ -1,0 +1,189 @@
+{
+  "intro": "CCMusic réunit de quoi comprendre la musique, fabriquer des sons, les jouer et écrire des partitions. Tout se passe dans le navigateur, sans compte. Ce chapitre explique ce qui vaut pour tout le site.",
+  "sections": [
+    {
+      "id": "ou-aller",
+      "title": "Où aller pour faire quoi",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{menu.theorie}",
+              "text": "Les notes, les gammes et les accords, sur un clavier à écouter."
+            },
+            {
+              "name": "{menu.timbre}",
+              "text": "Voir de quoi un son est fait et en fabriquer un. [Lire le chapitre Timbre|/manuel/timbre]."
+            },
+            {
+              "name": "{menu.synthe}",
+              "text": "Deux synthétiseurs et un looper. L’[analogique|/manuel/analogique] est prêt à jouer ; le [modulaire|/manuel/modulaire] se câble soi-même. Le [looper|/manuel/looper] les enregistre tous les deux en boucle."
+            },
+            {
+              "name": "{menu.partition}",
+              "text": "Écrire, ouvrir, écouter et imprimer une partition. [Lire le chapitre Partition|/manuel/partition]."
+            },
+            {
+              "name": "{menu.sons}",
+              "text": "Les sons que vous avez enregistrés. [Voir comment ils circulent d’une page à l’autre|/manuel/circuler]."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Sur chaque instrument, le bouton « ? » ouvre son mode d’emploi à côté de lui. La touche Échap le referme."
+        }
+      ]
+    },
+    {
+      "id": "premier-son",
+      "title": "Entendre un premier son",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Un navigateur n’émet aucun son tant que vous n’avez rien fait dans la page : un clic suffit."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez la page [Timbre|/timbre].",
+            "Cliquez sur une touche du clavier, en bas de la page.",
+            "Vous entendez une note : tout est prêt."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Dans le synthé, il faut d’abord cliquer sur {synthe.allumer}."
+        }
+      ]
+    },
+    {
+      "id": "clavier-ordinateur",
+      "title": "Jouer avec le clavier de l’ordinateur",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Il joue dans le Timbre et dans le Synthé. C’est la place des touches qui compte, pas la lettre gravée : la disposition est la même en AZERTY et en QWERTY."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Rangée de lettres du bas",
+              "text": "Les touches blanches d’une octave, de do à si. En AZERTY : W X C V B N et la virgule."
+            },
+            {
+              "name": "Rangée de lettres du haut",
+              "text": "L’octave suivante, à partir du A en AZERTY."
+            },
+            {
+              "name": "Rangées juste au-dessus",
+              "text": "Les touches noires, placées comme sur un piano."
+            },
+            {
+              "name": "Flèches gauche et droite",
+              "text": "Une octave plus bas, une octave plus haut."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Certains claviers d’ordinateur ne transmettent pas trois ou quatre touches à la fois. Si une note manque dans un accord, essayez d’autres touches, ou un clavier MIDI."
+        }
+      ]
+    },
+    {
+      "id": "clavier-midi",
+      "title": "Brancher un clavier MIDI",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Branchez le clavier à l’ordinateur et allumez-le.",
+            "Cliquez sur {midi.activer} dans le menu.",
+            "Acceptez la demande du navigateur.",
+            "Jouez : la note sonne et s’allume à l’écran."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Il faut Chrome, Edge ou Firefox : Safari ne gère pas les claviers MIDI. Si vous avez refusé la demande par erreur, autorisez le MIDI dans les réglages du site, à gauche de l’adresse, puis cliquez à nouveau."
+        }
+      ]
+    },
+    {
+      "id": "langue",
+      "title": "Changer de langue et replier le menu",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Le site existe en français, en anglais et en italien. Le choix est dans le menu ; il est retenu d’une visite à l’autre.",
+            "Le nom des notes suit la langue. Seules les touches des claviers gardent partout les lettres internationales : C pour do, D pour ré, et ainsi de suite.",
+            "{menu.replier} réduit le menu à ses icônes et laisse plus de place à l’instrument."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hors-ligne",
+      "title": "Installer le site et jouer hors ligne",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Vous pouvez installer CCMusic comme une application, depuis le menu du navigateur ou l’icône d’installation près de l’adresse. Sur iPhone et iPad, passez par Partager, puis « Sur l’écran d’accueil »."
+        },
+        {
+          "type": "text",
+          "text": "Une fois installé, il télécharge les instruments échantillonnés, environ 23 Mo. Un message vous dit quand ils sont disponibles hors ligne. Dans un simple onglet, chaque instrument n’est téléchargé qu’au moment où vous le choisissez."
+        },
+        {
+          "type": "note",
+          "text": "Deux fonctions ont toujours besoin d’Internet : scanner la photo d’une partition, et partager une partition avec un code à quatre chiffres."
+        }
+      ]
+    },
+    {
+      "id": "sauvegarde",
+      "title": "Où est votre travail",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Vos sons et vos partitions sont enregistrés dans ce navigateur, sur cet appareil. Rien n’est envoyé ailleurs, sauf quand vous scannez ou partagez une partition."
+        },
+        {
+          "type": "note",
+          "text": "Effacer les données du site efface aussi vos sons et vos partitions. Gardez une copie de ce qui compte : {sons.exporterTout} dans [Mes sons|/sons], et l’enregistrement en fichier dans la [Partition|/partition]."
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Si quelque chose ne va pas",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Aucun son",
+              "text": "Vérifiez le volume de l’appareil, celui de la page et la sortie audio choisie. Sur un téléphone, vérifiez aussi le mode silencieux. Puis cliquez une fois dans la page."
+            },
+            {
+              "name": "Le son arrive en retard",
+              "text": "Un casque Bluetooth ajoute un retard que le site ne peut pas supprimer. Préférez un casque à fil."
+            },
+            {
+              "name": "Le son craque",
+              "text": "Fermez les autres onglets, et jouez moins de notes à la fois."
+            },
+            {
+              "name": "Une nouvelle version est annoncée",
+              "text": "Enregistrez votre travail, puis cliquez sur {maj.recharger}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

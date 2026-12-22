@@ -114,6 +114,13 @@
   <main class="contenu">
     <router-outlet />
   </main>
+
+  <!-- Manuel ouvert par le bouton « ? » d'un instrument. -->
+  @if (manuel.chapter(); as chapitre) {
+    @defer (on immediate) {
+      <app-manual-panel [chapter]="chapitre" />
+    }
+  }
 </div>
 
 @if (echantillons.status(); as s) {

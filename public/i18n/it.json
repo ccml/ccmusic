@@ -260,7 +260,8 @@
     "ouvrir": "Apri il menu",
     "fermer": "Chiudi il menu",
     "replier": "Comprimi",
-    "deplier": "Espandi il menu"
+    "deplier": "Espandi il menu",
+    "manuel": "Manuale"
   },
   "audio": {
     "plaque": "Ascolta (accordo plaqué)",
@@ -993,6 +994,11 @@
         "titre": "Meccanismi — armatura, terzine, due voci",
         "auteur": "Esempio di incisione"
       }
+    },
+    "quitter": {
+      "titre": "Spartito non salvato",
+      "texte": "«{{titre}}» contiene modifiche non salvate. Che cosa vuoi farne?",
+      "abandonner": "Non salvare"
     }
   },
   "midi": {
@@ -1114,6 +1120,36 @@
       "accords": {
         "titre": "Teoria: gli accordi",
         "description": "Di cosa sono fatti gli accordi: terze, quinte, settime."
+      }
+    },
+    "manuel": {
+      "demarrer": {
+        "titre": "Manuale: Per iniziare",
+        "description": "Primi passi con CCMusic: suono, tastiera del computer, tastiera MIDI, lingua, uso offline e salvataggio."
+      },
+      "timbre": {
+        "titre": "Manuale: Timbro",
+        "description": "Come usare l’esploratore di timbri: parziali, inviluppo, rumore, importazione, morphing e sfida."
+      },
+      "analogique": {
+        "titre": "Manuale: Synth analogico",
+        "description": "Come usare il synth analogico: oscillatori, filtro, inviluppi, LFO, preset, MIDI e ricette."
+      },
+      "modulaire": {
+        "titre": "Manuale: Synth modulare",
+        "description": "Come usare il synth modulare: cablaggio, segnali, tre montaggi passo passo e una scheda per ogni modulo."
+      },
+      "looper": {
+        "titre": "Manuale: Looper",
+        "description": "Come usare il looper: primo loop, strati, tempo, ingresso audio e pad MIDI."
+      },
+      "partition": {
+        "titre": "Manuale: Spartito",
+        "description": "Come usare lo spartito: ascoltare, esercitarsi, scrivere, aprire, scansionare, salvare e stampare."
+      },
+      "circuler": {
+        "titre": "Manuale: Far circolare un suono",
+        "description": "Usare un timbro nel synth, una patch nello spartito e passare i propri suoni a un altro dispositivo."
       }
     }
   },
@@ -2115,5 +2151,30 @@
       "fini": "Strumenti disponibili offline.",
       "echec": "Strumenti: download incompleto, nuovo tentativo alla prossima apertura."
     }
+  },
+  "manuel": {
+    "titre": "Manuale",
+    "chapitres": {
+      "demarrer": "Per iniziare",
+      "timbre": "Timbro",
+      "analogique": "Synth analogico",
+      "modulaire": "Synth modulare",
+      "looper": "Looper",
+      "partition": "Spartito",
+      "circuler": "Far circolare un suono"
+    },
+    "chapitresAria": "Capitoli del manuale",
+    "sommaire": "In questo capitolo",
+    "ouvrir": "Istruzioni",
+    "fermer": "Chiudi le istruzioni",
+    "pageEntiere": "Apri la pagina",
+    "imprimer": "Stampa",
+    "pasTraduit": "Questo capitolo non è ancora tradotto: viene mostrato in francese.",
+    "erreur": "Impossibile caricare il manuale. Controlla la connessione.",
+    "reessayer": "Riprova",
+    "plage": "da {{min}} a {{max}}",
+    "depart": "all’inizio {{valeur}}",
+    "entrees": "Ingressi",
+    "sorties": "Uscite"
   }
 }

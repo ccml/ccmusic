@@ -1,3 +1,6 @@
+import manuelEn from '../../../../public/assets/manuel/en/partition.json';
+import manuelFr from '../../../../public/assets/manuel/fr/partition.json';
+import manuelIt from '../../../../public/assets/manuel/it/partition.json';
 import { CATALOGUE } from './partition.catalogue';
 import {
   Partition, TICS_NOIRE, chiffrageEn, cleEn, notesJouees, passages, tonaliteEn, voixDe
@@ -359,5 +362,14 @@ Mesure 4
       .diagnostics.map(d => d.cle)).toContain('volta');
     expect(lireTexte(AVEC_REPRISES.replace('Mesure 1\n', 'reprise: ouvre\nMesure 1\n'))
       .diagnostics.map(d => d.cle)).toContain('repriseHorsMesure');
+  });
+});
+
+describe('exemple du manuel', () => {
+  it.each([manuelFr, manuelEn, manuelIt])('se lit sans erreur', manuel => {
+    const blocs = manuel.sections.flatMap(s => s.blocks as { type: string; text?: string }[]);
+    const exemples = blocs.filter(b => b.type === 'code');
+    expect(exemples.length).toBeGreaterThan(0);
+    for (const e of exemples) expect(lireTexte(e.text ?? '').diagnostics).toEqual([]);
   });
 });

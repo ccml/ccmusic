@@ -55,6 +55,11 @@ section n'a pas été reprise : en cas de doute, lire leur `CLAUDE.md` /
   **Pratique** est une page **cachée** : ni au menu ni à l'accueil, `noindex`
   (`data: { cachee: true }` sur la route), joignable par son adresse (`/hour-tracker`) seulement.
 
+- **Manuel utilisateur** (22 décembre 2026) : un seul contenu, deux accès — la page `/manuel/<chapitre>`
+  (dernière entrée du menu) et un bouton « ? » sur chaque instrument, qui ouvre le chapitre dans un
+  panneau à côté. Écrit en français, anglais et italien : une modification se reporte dans les
+  trois langues (un nouveau chapitre non traduit s'affiche en français avec un avertissement). Suivi : [`plan/manuel.md`](plan/manuel.md).
+
 ## Stack technique
 
 Celle des trois projets, sans changement de framework :
@@ -81,9 +86,9 @@ Celle des trois projets, sans changement de framework :
 
 ```
 src/app/
-  core/          audio, instruments, midi, input, library, i18n, pwa, ui — partagé
+  core/          audio, instruments, midi, input, library, i18n, pwa, ui, glossary, manual — partagé
   music/         TypeScript pur (solfège, noms de notes par langue, modèle du timbre)
-  sections/      theorie, timbre, synthe, partition, pratique
+  sections/      theorie, timbre, synthe, partition, sons, manuel, pratique
 public/worklets/ processeurs AudioWorklet
 public/i18n/     fr.json, en.json, it.json
 ```
@@ -119,6 +124,13 @@ Règles :
 - Exception voulue : les **touches du clavier** (`core/ui/clavier`) portent la notation
   internationale (C D E…) dans toutes les langues, pour que l'utilisateur s'y habitue ;
   le nom latin s'affiche en dessous dans les leçons (`showFr`).
+- **Textes du manuel** : hors des fichiers de traduction, dans
+  `public/assets/manuel/<langue>/<chapitre>.json` (même structure dans chaque langue, vérifiée par
+  `core/manual/manual.spec.ts`). Les commandes s'y citent par leur clé, `{timbre.ui.importer}`, jamais
+  en toutes lettres (sauf les noms gravés sur les façades des synthés : CUTOFF, V/OCT…) ; `[mots|terme]` renvoie au lexique (`core/glossary`), `[mots|/adresse]` à une page.
+  Une commande ajoutée, retirée ou changée : mettre à jour son chapitre. Chaque réglage et chaque module
+  des synthés doit y avoir son explication (blocs `settings` et `module`, vérifiés par le même test). Ne pas nommer un dossier de
+  `public/` comme une route (`public/manuel/` ferait répondre 403 à Nginx).
 - Nombres et unités via `Intl` (virgule décimale en fr et it).
 - `<title>` et meta de chaque page traduits.
 - L'utilisateur relit lui-même l'anglais et l'italien : une clé nouvelle va dans

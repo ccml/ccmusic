@@ -1,0 +1,406 @@
+{
+  "intro": "Cette page lit, écrit et joue des partitions à deux portées. Vous pouvez ouvrir un fichier, photographier une page, ou écrire note par note, puis tout écouter avec le son de votre choix.",
+  "sections": [
+    {
+      "id": "premier-morceau",
+      "title": "Premier morceau en une minute",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Cliquez sur {partition.doc.ouvrir}, puis sur {partition.ouvrir.exemples}.",
+            "Choisissez {partition.catalogue.au-clair-de-la-lune.titre}.",
+            "Cliquez sur {partition.transport.lecture} : les notes s’allument sur la portée et sur le clavier.",
+            "Ralentissez avec {partition.reglages.vitesse}, en bas de la page.",
+            "Cliquez sur une note pour l’entendre et lire son rôle."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reperes",
+      "title": "Se repérer dans la page",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "partition-page",
+          "caption": "La page Partition, de haut en bas.",
+          "legend": [
+            "Le titre et la tonalité. Cliquez sur la tonalité pour la changer.",
+            "La lecture : jouer, boucler, métronome, tempo, mains.",
+            "Le document : nouvelle partition, ouvrir, enregistrer, partager.",
+            "La mesure choisie : reprises, aides, {partition.btnEditer}, {partition.doc.editerTexte}, zoom.",
+            "La portée. Cliquez une mesure pour la choisir.",
+            "{partition.clavier.titre} : le clavier, l’instrument et le volume de chaque main.",
+            "{partition.panneau.titre} : son nom, son rôle dans l’accord, son doigté.",
+            "Les réglages : portées affichées, vitesse, aides."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecouter",
+      "title": "Écouter",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.transport.lecture}",
+              "text": "Part de la mesure choisie. Un nouveau clic met en pause, un autre reprend au même endroit. ↺ revient au début."
+            },
+            {
+              "name": "Boucle",
+              "text": "Recommence sans fin, à partir de la mesure où la lecture est partie."
+            },
+            {
+              "name": "{partition.transport.metronome}",
+              "text": "Ajoute un clic sur chaque temps, plus aigu sur le premier."
+            },
+            {
+              "name": "{partition.transport.tempo}",
+              "text": "Change le tempo écrit, celui qui est gardé avec la partition."
+            },
+            {
+              "name": "{partition.reglages.vitesse}",
+              "text": "Ralentit seulement l’écoute, à 50 ou 75 %, sans toucher à la partition."
+            },
+            {
+              "name": "{partition.transport.mains}",
+              "text": "Joue les deux mains ou une seule."
+            },
+            {
+              "name": "Plein écran",
+              "text": "Le bouton ⛶ laisse toute la place à la musique. Il n’existe pas sur tous les appareils."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aides",
+      "title": "S’aider à lire",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.aides.doigtes}",
+              "text": "Affiche le numéro des doigts, quand ils sont notés."
+            },
+            {
+              "name": "{partition.aides.noms}",
+              "text": "Écrit le nom de chaque note, dans votre langue."
+            },
+            {
+              "name": "{partition.aides.degres}",
+              "text": "Écrit la place de la note dans la tonalité."
+            },
+            {
+              "name": "{partition.aides.suivi}",
+              "text": "Suit la mesure jouée à l’écran."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Quand une note est choisie, {partition.panneau.titre} montre aussi l’accord qui sonne à ce moment, et le rôle de chaque note. C’est aussi là que vous notez un doigté, de 1 à 5."
+        }
+      ]
+    },
+    {
+      "id": "entrainement",
+      "title": "S’entraîner avec un clavier MIDI",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "La partition peut vous attendre : elle n’avance que lorsque vous jouez la bonne note."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Branchez votre [clavier MIDI|/manuel/demarrer].",
+            "Dans {partition.transport.mains}, choisissez la main à travailler. L’autre sera jouée pour vous.",
+            "Cliquez sur {partition.aides.attendreMidi}, en bas de la page.",
+            "Cliquez une mesure de départ, puis {partition.transport.entrainer}."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Les touches à jouer s’allument sur le clavier de l’écran. Un accord peut se jouer d’un coup ou note par note. À la fin, la page compte vos fausses notes. Avec la boucle, l’exercice recommence aussitôt."
+        }
+      ]
+    },
+    {
+      "id": "son",
+      "title": "Choisir le son",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sous {partition.clavier.titre}, choisissez un instrument. {partition.son.guitare} remplace le clavier par un manche et montre où poser les doigts."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.son.mesSons}",
+              "text": "Joue la partition avec un de vos sons : timbre ou patch de synthé. La liste apparaît dès que vous en avez enregistré un."
+            },
+            {
+              "name": "M.G.",
+              "text": "Donne un autre son à la main gauche, une basse par exemple."
+            },
+            {
+              "name": "Les deux volumes",
+              "text": "Règlent l’équilibre entre les mains. Un double-clic revient à 100 %."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Le choix d’un de vos sons et les volumes sont enregistrés avec la partition. L’instrument échantillonné, lui, est une préférence de ce navigateur."
+        }
+      ]
+    },
+    {
+      "id": "ecrire",
+      "title": "Écrire des notes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cliquez sur {partition.stock.nouvelle}, puis sur {partition.btnEditer} : la mesure choisie s’ouvre en grand."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Choisissez une figure, par exemple la {partition.figures.noire}.",
+            "Cliquez sur la portée, à la hauteur et au moment voulus.",
+            "Continuez. Les silences se placent tout seuls autour des notes.",
+            "Passez d’une mesure à l’autre avec les flèches gauche et droite.",
+            "Le bouton + ajoute une mesure à la fin et l’ouvre."
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Un accord",
+              "text": "Posez une note au même endroit qu’une autre : elles sonnent ensemble."
+            },
+            {
+              "name": "Une altération",
+              "text": "Choisissez ♯, ♭ ou ♮ avant de poser la note, ou après l’avoir choisie."
+            },
+            {
+              "name": "Une note pointée, un triolet",
+              "text": "Cliquez sur ♩. ou sur 3 avant de poser les notes. Cliquez à nouveau pour revenir aux notes simples."
+            },
+            {
+              "name": "Une liaison",
+              "text": "Choisissez une note, puis l’arc : elle se prolonge dans la suivante, même au-delà de la barre."
+            },
+            {
+              "name": "{partition.aimant.titre}",
+              "text": "Fixe la précision du clic : au temps, à la moitié, au quart ou au huitième de temps."
+            },
+            {
+              "name": "Voix 1 et voix 2",
+              "text": "Deux mélodies de rythmes différents sur la même portée."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corriger",
+      "title": "Corriger",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Glissez une note vers le haut ou le bas pour changer sa hauteur.",
+            "Avec la flèche ➤, cliquez une note pour la choisir sans en poser une autre.",
+            "La gomme efface chaque note cliquée. Cliquez à nouveau la gomme pour reprendre l’écriture.",
+            "Une note effacée laisse un silence de même durée : la mesure reste juste.",
+            "↶ et ↷ annulent et rétablissent."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tonalite",
+      "title": "Tonalité, chiffrage, clés et reprises",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cliquez sur la tonalité, à côté du titre. Choisissez d’abord où le changement s’applique : {partition.porteeMorceau}, ou à partir de la mesure choisie. Puis réglez la tonalité, le chiffrage et la clé de chaque main."
+        },
+        {
+          "type": "text",
+          "text": "Pour une reprise, choisissez une mesure et utilisez les boutons au-dessus de la portée : |: ouvre la reprise, :| la ferme, 1. et 2. marquent la première et la deuxième fin."
+        }
+      ]
+    },
+    {
+      "id": "texte",
+      "title": "Écrire en texte",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "{partition.doc.editerTexte} montre la partition entière sous forme de texte. C’est le plus rapide pour saisir un long passage, recopier des mesures ou en supprimer."
+        },
+        {
+          "type": "code",
+          "text": "titre: Mon morceau\ntonalite: C\nchiffrage: 4/4\ntempo: 90\n\nMesure 1\nMD: C4:4 D4:4 E4:2\nMG: C3+G3:1"
+        },
+        {
+          "type": "text",
+          "text": "Une note s’écrit avec sa lettre, son octave et sa durée : C4:4 est un do central qui dure une noire. MD est la main droite, MG la main gauche, et + réunit les notes d’un accord. L’onglet {partition.texte.ongletAide} explique tout le reste."
+        },
+        {
+          "type": "text",
+          "text": "Les erreurs sont listées avec leur ligne. {partition.texte.appliquer} reste éteint tant qu’il y en a."
+        }
+      ]
+    },
+    {
+      "id": "ouvrir",
+      "title": "Ouvrir un fichier",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "MusicXML (.musicxml, .mxl)",
+              "text": "Le format d’échange des logiciels de notation, comme MuseScore. Il s’ouvre directement. S’il contient plusieurs instruments, choisissez une partie, ou deux pour les deux mains."
+            },
+            {
+              "name": "MIDI (.mid)",
+              "text": "Il ne dit pas comment les notes s’écrivent, seulement quand elles sonnent. Écoutez-le, choisissez les pistes et l’arrondi du rythme, puis cliquez sur {partition.ouvrir.commePartition}."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Ce que la page ne sait pas noter est signalé au-dessus de la portée : nuances, ornements, liaisons de phrasé, voix en trop."
+        },
+        {
+          "type": "note",
+          "text": "Ouvrir une partition remplace celle de la page. Enregistrez d’abord la vôtre si elle porte la mention {partition.doc.modifiee}."
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "title": "Photographier une partition",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Cliquez sur {partition.doc.ouvrir}, puis sur {partition.ouvrir.photo}.",
+            "Choisissez une photo ou un PDF. La page doit être à plat, bien éclairée et cadrée droit.",
+            "Attendez : comptez une à plusieurs minutes par page.",
+            "Cliquez sur {partition.scan.remplacer}, puis corrigez."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Les mesures qui ne tombent pas juste sont listées au-dessus de la portée : cliquez sur leur numéro pour y aller. Une mesure juste peut tout de même contenir une fausse note, alors écoutez le résultat."
+        },
+        {
+          "type": "note",
+          "text": "L’image est envoyée au service de reconnaissance de CCMusic. C’est, avec le partage, la seule chose qui quitte votre appareil."
+        }
+      ]
+    },
+    {
+      "id": "enregistrer",
+      "title": "Enregistrer, imprimer, partager",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{partition.doc.enregistrer}",
+              "text": "Garde la partition dans ce navigateur. Elle se retrouve sous {partition.doc.ouvrir}, dans {partition.ouvrir.mesPartitions}."
+            },
+            {
+              "name": "La petite flèche à côté",
+              "text": "Change le nom, fait une copie, ou enregistre en fichier : MusicXML pour un autre logiciel de notation, MIDI pour un logiciel de musique, PDF pour le papier."
+            },
+            {
+              "name": "{partition.impr.pdf}",
+              "text": "Règle le format et les aides imprimées, puis ouvre la fenêtre d’impression du navigateur. Choisissez-y votre imprimante, ou l’enregistrement en PDF."
+            },
+            {
+              "name": "{partition.doc.partager}",
+              "text": "Envoie la partition à un autre appareil avec un code à quatre chiffres, à saisir de l’autre côté. Sans Internet, un QR code prend le relais si les deux appareils sont sur le même Wi-Fi."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Si vous remplacez une partition non enregistrée, ou si vous quittez la page, le site vous demande d’abord quoi en faire."
+        }
+      ]
+    },
+    {
+      "id": "raccourcis",
+      "title": "Raccourcis clavier",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Ctrl + S, Cmd + S sur Mac",
+              "text": "Enregistrer dans ce navigateur."
+            },
+            {
+              "name": "Ctrl + Z, Cmd + Z sur Mac",
+              "text": "Annuler. Avec Maj, rétablir."
+            },
+            {
+              "name": "Flèches gauche et droite",
+              "text": "Mesure précédente ou suivante, dans la fenêtre d’écriture."
+            },
+            {
+              "name": "Flèches haut et bas",
+              "text": "Monter ou descendre la note choisie d’un degré."
+            },
+            {
+              "name": "Suppr ou Retour arrière",
+              "text": "Effacer la note choisie."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Si quelque chose ne va pas",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Ma partition a disparu",
+              "text": "Elle est dans le navigateur où vous l’avez enregistrée, pas dans un autre. Une fenêtre privée n’en garde rien."
+            },
+            {
+              "name": "La partition reçue ne joue pas avec le bon son",
+              "text": "Elle retient quel son choisir, mais elle n’emporte pas ce son. [Exportez-le aussi|/manuel/circuler]."
+            },
+            {
+              "name": "Un message dit que le son est indisponible",
+              "text": "Le téléchargement a échoué, et le son du site prend le relais. Vérifiez la connexion, puis rechargez la page."
+            },
+            {
+              "name": "Je ne peux pas supprimer une mesure",
+              "text": "Passez par {partition.doc.editerTexte} : effacez ses lignes, puis cliquez sur {partition.texte.appliquer}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

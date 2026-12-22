@@ -260,7 +260,8 @@
     "ouvrir": "Ouvrir le menu",
     "fermer": "Fermer le menu",
     "replier": "Replier",
-    "deplier": "Déplier le menu"
+    "deplier": "Déplier le menu",
+    "manuel": "Manuel"
   },
   "audio": {
     "plaque": "Écouter (plaqué)",
@@ -993,6 +994,11 @@
         "titre": "Mécanismes — armure, triolets, deux voix",
         "auteur": "Exemple de gravure"
       }
+    },
+    "quitter": {
+      "titre": "Partition non enregistrée",
+      "texte": "« {{titre}} » a des changements qui ne sont pas enregistrés. Que voulez-vous en faire ?",
+      "abandonner": "Ne pas enregistrer"
     }
   },
   "midi": {
@@ -1114,6 +1120,36 @@
       "accords": {
         "titre": "Solfège : les accords",
         "description": "De quoi les accords sont faits : tierces, quintes, septièmes."
+      }
+    },
+    "manuel": {
+      "demarrer": {
+        "titre": "Manuel : Démarrer",
+        "description": "Premiers pas avec CCMusic : son, clavier d’ordinateur, clavier MIDI, langue, usage hors ligne et sauvegarde."
+      },
+      "timbre": {
+        "titre": "Manuel : Timbre",
+        "description": "Mode d’emploi de l’explorateur de timbre : partiels, enveloppe, bruit, import, morphing et défi."
+      },
+      "analogique": {
+        "titre": "Manuel : Synthé analogique",
+        "description": "Mode d’emploi du synthé analogique : oscillateurs, filtre, enveloppes, LFO, presets, MIDI et recettes."
+      },
+      "modulaire": {
+        "titre": "Manuel : Synthé modulaire",
+        "description": "Mode d’emploi du synthé modulaire : câblage, signaux, trois montages pas à pas et une fiche par module."
+      },
+      "looper": {
+        "titre": "Manuel : Looper",
+        "description": "Mode d’emploi du looper : première boucle, couches, tempo, entrée audio et pads MIDI."
+      },
+      "partition": {
+        "titre": "Manuel : Partition",
+        "description": "Mode d’emploi de la partition : écouter, s’entraîner, écrire, ouvrir, scanner, enregistrer et imprimer."
+      },
+      "circuler": {
+        "titre": "Manuel : Faire circuler un son",
+        "description": "Utiliser un timbre dans le synthé, un patch dans la partition, et passer ses sons à un autre appareil."
       }
     }
   },
@@ -2115,5 +2151,30 @@
       "fini": "Instruments disponibles hors ligne.",
       "echec": "Instruments : téléchargement incomplet, nouvel essai à la prochaine ouverture."
     }
+  },
+  "manuel": {
+    "titre": "Manuel",
+    "chapitres": {
+      "demarrer": "Démarrer",
+      "timbre": "Timbre",
+      "analogique": "Synthé analogique",
+      "modulaire": "Synthé modulaire",
+      "looper": "Looper",
+      "partition": "Partition",
+      "circuler": "Faire circuler un son"
+    },
+    "chapitresAria": "Chapitres du manuel",
+    "sommaire": "Dans ce chapitre",
+    "ouvrir": "Mode d’emploi",
+    "fermer": "Fermer le mode d’emploi",
+    "pageEntiere": "Ouvrir la page",
+    "imprimer": "Imprimer",
+    "pasTraduit": "Ce chapitre n’est pas encore traduit : il s’affiche en français.",
+    "erreur": "Le manuel n’a pas pu être chargé. Vérifiez la connexion.",
+    "reessayer": "Réessayer",
+    "plage": "{{min}} à {{max}}",
+    "depart": "au départ {{valeur}}",
+    "entrees": "Entrées",
+    "sorties": "Sorties"
   }
 }

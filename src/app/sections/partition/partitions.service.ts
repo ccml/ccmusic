@@ -24,9 +24,11 @@ export class PartitionsService {
     void this.rafraichir();
   }
 
-  async enregistrer(p: Partition): Promise<void> {
-    await this.transaction('readwrite', t => t.put({ ...p, maj: Date.now() }));
+  /** Rend false si le navigateur a refusé l'écriture : le travail n'est alors que dans la page. */
+  async enregistrer(p: Partition): Promise<boolean> {
+    const cle = await this.transaction('readwrite', t => t.put({ ...p, maj: Date.now() }));
     await this.rafraichir();
+    return cle !== null;
   }
 
   async supprimer(id: string): Promise<void> {

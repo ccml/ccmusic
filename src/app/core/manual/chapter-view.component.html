@@ -1,0 +1,94 @@
+@if (content.hasValue()) {
+  @let text = content.value();
+  <nav [attr.aria-label]="'manuel.sommaire' | translate">
+    <!-- Replié dans le panneau, où il repousserait le texte. -->
+    <details [open]="wide()">
+      <summary class="eyebrow">{{ 'manuel.sommaire' | translate }}</summary>
+      <ul [attr.lang]="textLanguage()">
+        @for (section of text.sections; track section.id) {
+          <li>
+            <a
+              [attr.href]="'/manuel/' + chapter() + '#' + section.id"
+              (click)="onLink($event, section.id)"
+              >{{ section.title }}</a
+            >
+          </li>
+        }
+      </ul>
+    </details>
+  </nav>
+  <article [attr.lang]="textLanguage()">
+    @if (!translated()) {
+      <p class="untranslated" [attr.lang]="language.current()">
+        {{ 'manuel.pasTraduit' | translate }}
+      </p>
+    }
+    <p class="intro"><app-rich-text [source]="text.intro" /></p>
+    @for (section of text.sections; track section.id) {
+      <section>
+        <h2 [id]="section.id" tabindex="-1">{{ section.title }}</h2>
+        @for (block of section.blocks; track $index) {
+          @switch (block.type) {
+            @case ('text') {
+              <p><app-rich-text [source]="block.text" /></p>
+            }
+            @case ('note') {
+              <p class="note"><app-rich-text [source]="block.text" /></p>
+            }
+            @case ('code') {
+              <pre>{{ block.text }}</pre>
+            }
+            @case ('settings') {
+              <app-manual-settings [block]="block" />
+            }
+            @case ('module') {
+              <app-manual-settings [block]="block" />
+            }
+            @case ('steps') {
+              <ol>
+                @for (item of block.items; track $index) {
+                  <li><app-rich-text [source]="item" /></li>
+                }
+              </ol>
+            }
+            @case ('list') {
+              <ul>
+                @for (item of block.items; track $index) {
+                  <li><app-rich-text [source]="item" /></li>
+                }
+              </ul>
+            }
+            @case ('terms') {
+              <dl>
+                @for (item of block.items; track $index) {
+                  <dt><app-rich-text [source]="item.name" /></dt>
+                  <dd><app-rich-text [source]="item.text" /></dd>
+                }
+              </dl>
+            }
+            @case ('figure') {
+              <figure>
+                <app-manual-figure [id]="block.id" [caption]="block.caption" />
+                <figcaption>{{ block.caption }}</figcaption>
+                @if (block.legend; as legend) {
+                  <ol>
+                    @for (item of legend; track $index) {
+                      <li><app-rich-text [source]="item" /></li>
+                    }
+                  </ol>
+                }
+              </figure>
+            }
+          }
+        }
+      </section>
+    }
+  </article>
+} @else if (content.error()) {
+  <p role="alert">{{ 'manuel.erreur' | translate }}</p>
+  <button type="button" class="btn btn-outline-primary btn-sm" (click)="content.reload()">
+    {{ 'manuel.reessayer' | translate }}
+  </button>
+} @else {
+  <p role="status" class="muted">{{ 'commun.chargement' | translate }}</p>
+}

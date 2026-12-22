@@ -1,0 +1,197 @@
+{
+  "intro": "Le looper enregistre ce que vous jouez, le répète en boucle, et vous laisse jouer par-dessus. Couche après couche, vous montez un morceau à vous seul. Il se trouve dans la barre du synthé.",
+  "sections": [
+    {
+      "id": "premiere-boucle",
+      "title": "Première boucle en une minute",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Cliquez sur {synthe.allumer} et choisissez un son.",
+            "Cliquez sur {synthe.looper.rec} et jouez quelques notes.",
+            "Cliquez à nouveau sur {synthe.looper.rec} : la boucle se ferme et joue aussitôt.",
+            "Cliquez sur + {synthe.looper.couche}, puis sur {synthe.looper.rec}, et jouez par-dessus.",
+            "Un dernier clic sur {synthe.looper.rec} termine la couche."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commandes",
+      "title": "Les commandes",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "● {synthe.looper.rec}",
+              "text": "Commence une prise, puis la termine. Pour une première boucle, une couche préparée ou une nouvelle boucle."
+            },
+            {
+              "name": "+ {synthe.looper.couche}",
+              "text": "Prépare une couche par-dessus la boucle. Rien ne s’enregistre avant {synthe.looper.rec}. Un second clic annule."
+            },
+            {
+              "name": "▶ et ■",
+              "text": "Joue ou arrête la boucle, sans rien effacer."
+            },
+            {
+              "name": "↶",
+              "text": "Retire la dernière couche. S’il ne reste que la boucle de base, elle est effacée."
+            },
+            {
+              "name": "✕",
+              "text": "Efface la boucle et toutes ses couches."
+            },
+            {
+              "name": "⋯",
+              "text": "Ouvre les réglages : tempo, entrée audio, volume, pads MIDI."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Sur une boucle existante, {synthe.looper.rec} seul efface tout et recommence. Pour ajouter sans perdre, cliquez toujours d’abord sur + {synthe.looper.couche}."
+        },
+        {
+          "type": "text",
+          "text": "Le nombre après × est celui des couches. Une boucle dure au plus 60 secondes."
+        }
+      ]
+    },
+    {
+      "id": "en-mesure",
+      "title": "Tomber en mesure",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Le plus difficile est d’arrêter la prise au bon moment. Le looper vous aide : il arrondit la première prise au tempo choisi. Les couches suivantes ont la même longueur."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.looper.tempo}",
+              "text": "En battements par minute. {synthe.looper.seq} reprend celui du séquenceur du rack modulaire."
+            },
+            {
+              "name": "{synthe.looper.calerSur}",
+              "text": "L’unité de l’arrondi : le temps, une, deux ou quatre mesures. {synthe.looper.grilles.free} n’arrondit rien."
+            },
+            {
+              "name": "{synthe.looper.mesure}",
+              "text": "Le nombre de temps par mesure, de 2 à 7."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Si vous arrêtez trop tôt, la prise continue jusqu’à la fin de la mesure. Trop tard, l’excédent est coupé."
+        },
+        {
+          "type": "note",
+          "text": "Le looper n’a pas de métronome. Pour garder le tempo, faites jouer le [séquenceur du rack|/manuel/modulaire], et reprenez son tempo avec {synthe.looper.seq}. La boucle enregistre les deux synthés : ce que joue le séquenceur sera dedans."
+        }
+      ]
+    },
+    {
+      "id": "couches",
+      "title": "Travailler par couches",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Changez de son entre deux couches : ce qui est enregistré ne bouge plus.",
+            "Passez de l’analogique au modulaire quand vous voulez, la boucle continue.",
+            "Commencez par le rythme ou la basse, puis les accords, puis la mélodie.",
+            "Une couche ratée ? ↶ la retire, et la précédente revient intacte."
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.looper.volume}",
+              "text": "Le volume de la boucle seule. Baissez-le pour mieux vous entendre jouer."
+            },
+            {
+              "name": "{synthe.looper.feedback}",
+              "text": "Ce qui reste des anciennes couches quand vous en ajoutez une. À 100 %, tout est gardé. En dessous, elles s’effacent peu à peu, et la boucle évolue."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entree-audio",
+      "title": "Enregistrer une voix ou un instrument",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez ⋯ et cliquez sur {synthe.looper.activerEntree}.",
+            "Acceptez la demande d’accès au micro.",
+            "Choisissez l’entrée si vous en avez plusieurs, puis réglez {synthe.looper.gainEntree}. La mention IN avertit quand le son sature.",
+            "Enregistrez comme d’habitude."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Sans casque, le micro reprend aussi la boucle qui sort des haut-parleurs. Et si {synthe.looper.ecouterEntree} est coché, un sifflement violent peut partir. Mettez un casque."
+        },
+        {
+          "type": "text",
+          "text": "Si votre voix arrive en retard sur la boucle, augmentez {synthe.looper.latence}. Si elle arrive en avance, diminuez-la."
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "title": "Commander le looper avec des pads MIDI",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dans ⋯, sous {synthe.looper.pads}, cliquez sur {synthe.midi.learn} en face d’une commande, puis frappez le pad voulu. Une touche ou une pédale convient aussi. Vous gardez ainsi les mains sur l’instrument."
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "title": "Ce que le looper ne garde pas",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "La boucle vit dans la mémoire de la page. La recharger ou la fermer l’efface, et le looper n’a pas d’export. Le tempo, les volumes et les pads, eux, sont retenus."
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Si quelque chose ne va pas",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.looper.rec} est grisé",
+              "text": "Les synthés ne sont pas allumés : cliquez sur {synthe.allumer}."
+            },
+            {
+              "name": "La boucle est trop longue ou trop courte",
+              "text": "Vérifiez le tempo et {synthe.looper.calerSur}, ou choisissez {synthe.looper.grilles.free}."
+            },
+            {
+              "name": "Un silence au début de la boucle",
+              "text": "La prise commence dès le clic. Jouez votre première note en même temps que vous cliquez, ou utilisez un pad."
+            },
+            {
+              "name": "Le micro est refusé",
+              "text": "Vérifiez l’autorisation dans les réglages du site, puis dans ceux de l’ordinateur."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

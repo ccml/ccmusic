@@ -1,0 +1,363 @@
+{
+  "intro": "Why do a flute and a violin sound different when they play the same note? Because of their [timbre|timbre]. This page shows it as bars: you listen to them, you move them, and you make sounds of your own.",
+  "sections": [
+    {
+      "id": "premier-son",
+      "title": "First sound in a minute",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Choose an instrument from the list at the top left, for example {timbre.presets.orgue}.",
+            "Play a note on the keyboard at the bottom, with the mouse, a finger or the computer keys.",
+            "Hold the note and lower a bar: the sound changes at once.",
+            "Click {timbre.comparer.alterner} to hear the starting sound, then yours.",
+            "Happy with the result? Click {timbre.bibliotheque.enregistrer} to keep it."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Just starting out? {timbre.ui.decouvrir} explains timbre through listening, in seven short steps. Your sound is waiting for you at the end, just as you left it."
+        }
+      ]
+    },
+    {
+      "id": "reperes",
+      "title": "Find your way around the page",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "timbre-page",
+          "caption": "The Timbre page on a large screen. On a narrow screen, the panels are stacked.",
+          "legend": [
+            "The sound: choose, import, save, send to the synth.",
+            "Learn and explore: {timbre.ui.decouvrir}, {timbre.ui.defi}, {timbre.lexique.morphing.titre}.",
+            "Compare the starting sound with yours.",
+            "Retouch the sound with a single word: {timbre.retouches.bright.nom}, {timbre.retouches.soft.nom}…",
+            "The partials, one bar each.",
+            "The waveform or the spectrogram.",
+            "The envelope or the noise.",
+            "The keyboard, with the volume and the octave just above it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jouer",
+      "title": "Play notes",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Mouse or finger",
+              "text": "Click or touch the keyboard at the bottom. Slide from one key to the next to play notes in a row."
+            },
+            {
+              "name": "Computer keyboard",
+              "text": "The bottom row of letters plays one octave, the top row the next octave. The black keys are on the row just above each. The left and right arrows change the octave."
+            },
+            {
+              "name": "MIDI keyboard",
+              "text": "Plug it in, click {timbre.midi.connecter}, then accept the browser’s request. You need Chrome, Edge or Firefox."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The crossed-out speaker, next to the volume, stops every note that is sounding."
+        }
+      ]
+    },
+    {
+      "id": "partiels",
+      "title": "Set the partials",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sound is a sum of simple sounds, its [partials|partiel]. Each bar is one of them: the lowest on the left, the highest on the right. The number under the bar is its frequency, as a multiple of the note’s."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Drag a bar to set it, or sweep across several in one gesture to draw a curve.",
+            "At the very bottom, the partial is silent.",
+            "Click the number under a bar to change its frequency, from 0.1 to 64 times the note. Enter confirms, Esc cancels.",
+            "The − and + buttons change the number of partials, from 1 to 32. A partial you add is silent: raise its bar to hear it.",
+            "With the keyboard: up and down arrows to set the selected bar, left and right to move to the one next to it."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The buttons above the bars choose what the bars control:"
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.reglages.level.nom}",
+              "text": "The strength of each partial. This is the setting that changes the colour of the sound the most: start with it."
+            },
+            {
+              "name": "{timbre.reglages.attack.nom}, {timbre.reglages.decay.nom}, {timbre.reglages.release.nom}",
+              "text": "The speed of the partial compared with the envelope of the sound. In the middle (× 1), it follows it. Higher, it is slower; lower, faster."
+            },
+            {
+              "name": "{timbre.reglages.sustain.nom}",
+              "text": "How much of the sustain this partial keeps while the note is held."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "On many struck or plucked instruments, the high partials die away before the low ones. To imitate this, choose {timbre.reglages.decay.nom} and lower the bars on the right."
+        }
+      ]
+    },
+    {
+      "id": "enveloppe",
+      "title": "Set the envelope",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [envelope|enveloppe] describes the life of the note, from the moment you press the key to the moment the sound dies away."
+        },
+        {
+          "type": "figure",
+          "id": "envelope",
+          "caption": "The strength of the sound over time. The dotted line marks the moment the key is released."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.parametres.attack}",
+              "text": "The time the sound takes to appear. Short, it strikes; long, it rises little by little, like a bow settling on the string."
+            },
+            {
+              "name": "{timbre.parametres.decay}",
+              "text": "The time it then takes to fall to the sustain level."
+            },
+            {
+              "name": "{timbre.parametres.sustain}",
+              "text": "The strength kept while the key is down. At 0%, the note dies away even if you hold it, as on a piano."
+            },
+            {
+              "name": "{timbre.parametres.release}",
+              "text": "The time it takes to die away after the key is released."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "On the curve shown on the page, the solid line is the envelope of the sound; the dotted line shows that of the selected partial."
+        }
+      ]
+    },
+    {
+      "id": "bruit",
+      "title": "Add noise",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[Noise|bruit] has no pitch, but it is often what brings a sound to life. Click {timbre.lexique.bruit.titre}, next to {timbre.lexique.enveloppe.titre}."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.bruit.choc}",
+              "text": "A brief noise at the start of the note: a hammer, a pick, a flick of the tongue. Set its level, its length and its colour."
+            },
+            {
+              "name": "{timbre.bruit.souffle}",
+              "text": "A continuous noise that follows the envelope: the air of a flute, the friction of a bow."
+            },
+            {
+              "name": "{timbre.parametres.attackColor}",
+              "text": "Low and dull on the left, high and hissing on the right. It stays the same whatever note is played."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retouches",
+      "title": "Retouch in a word, compare, go back",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The {timbre.retouches.titre} buttons change several settings at once. Each click goes a little further, and a sentence under the bars explains what has moved: it is a good way to learn."
+        },
+        {
+          "type": "text",
+          "text": "To judge your work, {timbre.comparer.depart} plays the starting sound and {timbre.comparer.maVersion} plays yours, at the same pitch and the same volume. After an import, the first button is called {timbre.comparer.original} and plays the recording."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.ui.annuler} arrow",
+              "text": "Undoes the last retouch, or a blend you kept. Be careful: as soon as you move a bar or a slider, earlier retouches can no longer be undone."
+            },
+            {
+              "name": "{timbre.ui.reinitialiser} arrow",
+              "text": "Clears all your changes and goes back to the starting sound."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vues",
+      "title": "See the sound",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.lexique.onde.titre}",
+              "text": "The drawing of the vibration. A smooth curve goes with a gentle sound, a curve full of spikes with a sound rich in high frequencies."
+            },
+            {
+              "name": "{timbre.lexique.spectrogramme.titre}",
+              "text": "The partials over time. Play a note: each one draws a line, brighter when it is strong. You can clearly see the high ones die away first. The envelope panel folds away to make room; a click on {timbre.lexique.enveloppe.titre} opens it again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "importer",
+      "title": "Start from a real sound",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Give the page a recorded note: it works out the partials, the envelope and the noise, and you can change everything. The analysis is done on your device; the sound is not sent anywhere."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{timbre.ui.importer}",
+              "text": "An audio file of up to 30 MB, with a single note and no accompaniment."
+            },
+            {
+              "name": "{timbre.ui.micro}",
+              "text": "Records up to 15 seconds. Play a single note, let it die away, then click {timbre.ui.arreter}."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "For a good result: a quiet place, a held note, and the microphone far enough away for the sound not to clip. A new import replaces the previous one: first save the one you want to keep."
+        }
+      ]
+    },
+    {
+      "id": "morphing",
+      "title": "Move from one sound to another",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[Morphing|morphing] blends your sound with another, in the proportion you want."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Click {timbre.lexique.morphing.titre} and choose the target sound.",
+            "Move the slider, or click {timbre.morphing.glisser} to hear a note pass from one to the other.",
+            "Untick what should not change. For example, keep only {timbre.morphing.aspects.envelopes} to give your sound the shape of the other, without its colour.",
+            "Click {timbre.morphing.garder} to adopt the blend, or {timbre.ui.fermer} to get your sound back untouched."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Train your ear with the challenge",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "{timbre.ui.defi} hides a mystery sound: set the bars to recreate it by ear. There are four levels, from three partials to a real instrument. The score goes from 0 to 100, and each hint costs 5 points. Only the balance of the partials counts, not the volume."
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "title": "Keep a sound and use it elsewhere",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "{timbre.bibliotheque.enregistrer} puts the sound in [My sounds|/sons]. If it is already there, you choose between {timbre.bibliotheque.mettreAJour} and {timbre.bibliotheque.copie}.",
+            "{timbre.synthe.ouvrir} sends it to the [analog synth|/synthe/analogique], where you can filter and modulate it.",
+            "In the [score|/partition], a sound from My sounds can play your piece."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "The current sound is kept from one visit to the next, but there is only one: choosing another from the list clears your changes. Save before you switch. Your sounds stay in this browser, on this device; the My sounds page lets you export them to a file."
+        }
+      ]
+    },
+    {
+      "id": "recettes",
+      "title": "Three recipes to try",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "These are starting points: adjust them by ear."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "An organ to your taste",
+              "text": "Start from {timbre.presets.son-pur} and go up to 8 partials. Hold a note and raise bars 2, 3, 4, 6 and 8, each a little lower than the one before. Lower the high ones for a rounder sound."
+            },
+            {
+              "name": "An imaginary bell",
+              "text": "Start from {timbre.presets.son-pur} and go up to 5 partials. Give them the frequencies 1, 2.4, 2.8, 4.1 and 5.4, then raise the bars. In the envelope: attack at its minimum, sustain at 0%, decay and release of a few seconds."
+            },
+            {
+              "name": "A piano that breathes",
+              "text": "Start from {timbre.presets.piano}. Raise the sustain to about 60%, lengthen the attack, then click {timbre.retouches.breathy.nom} two or three times."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "If something goes wrong",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "No sound",
+              "text": "Check the volume above the keyboard and that of the device. Also look at the {timbre.reglages.level.nom} bars: if they are all at the bottom, there is nothing to hear. Then play a note again: the browser waits for an action from you before it makes any sound."
+            },
+            {
+              "name": "The letters on the keyboard do not play",
+              "text": "An input field or a list still has the focus. Click elsewhere on the page, then try again."
+            },
+            {
+              "name": "The import finds no note",
+              "text": "The file probably contains a chord, several notes or too much noise. Try again with a single, clear note."
+            },
+            {
+              "name": "A bar changes nothing",
+              "text": "The partial may be silent: first raise its {timbre.reglages.level.nom}."
+            },
+            {
+              "name": "The MIDI keyboard is not recognised",
+              "text": "Access may have been refused: allow it in the site settings, in your browser, then click {timbre.midi.reessayer}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

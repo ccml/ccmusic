@@ -28,7 +28,10 @@
   <details class="options" (toggle)="onToggle($event)">
     <summary [title]="'synthe.looper.reglages' | translate">⋯</summary>
     <div class="popover">
-      <h3 class="first">{{ 'synthe.looper.tempo' | translate }}</h3>
+      <div class="title">
+        <h3 class="first">{{ 'synthe.looper.tempo' | translate }}</h3>
+        <app-manual-button chapter="looper" />
+      </div>
       <div class="tempo">
         <button type="button" [attr.aria-label]="('synthe.looper.tempo' | translate) + ' −1'" (click)="nudgeBpm(-1)">−</button>
         <input type="number" inputmode="numeric" [attr.aria-label]="('synthe.looper.tempo' | translate) + ' (BPM)'" [min]="minBpm" [max]="maxBpm" step="1"

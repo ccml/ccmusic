@@ -48,6 +48,8 @@
 .modular {
   flex: 1 1 0;
   min-height: 420px;
+  /* Le zoom et les câbles restent sous la barre, ses menus et l'écran d'allumage. */
+  isolation: isolate;
 }
 
 .panel-2d {
@@ -111,3 +113,11 @@
   }
 }
 
+/* Téléphone : la barre occupe le haut de l'écran, le bouton d'allumage passe dessous. */
+@media (max-width: 600px) {
+  .power {
+    justify-content: flex-end;
+    padding: 0 16px 40px;
+    text-align: center;
+  }
+}

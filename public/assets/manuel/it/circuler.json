@@ -1,0 +1,174 @@
+{
+  "intro": "Un suono creato in una pagina può servire nelle altre. Un timbro diventa la materia di un synth, una patch diventa lo strumento di uno spartito. Il punto d’incontro si chiama I miei suoni.",
+  "sections": [
+    {
+      "id": "trajet",
+      "title": "Chi può inviare che cosa a chi",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "sound-flow",
+          "caption": "I suoni vanno nel senso delle frecce."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Un timbro può andare dritto nel synth analogico, o passare da {menu.sons}.",
+            "Una patch, analogica o modulare, passa da {menu.sons}.",
+            "Lo spartito suona tutto ciò che si trova in {menu.sons}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timbre-synthe",
+      "title": "Dal Timbro al Synth",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Nella pagina [Timbro|/timbre], crea un suono.",
+            "Clicca {timbre.synthe.ouvrir}.",
+            "Accendi i synth e suona: senti il tuo timbro, attraverso il filtro."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "I tre VCO sono spenti per lasciar sentire solo il timbro. Alza il loro LEVEL per mescolarli. Il timbro occupa la sezione TIMBRE del [synth analogico|/manuel/analogique]."
+        },
+        {
+          "type": "text",
+          "text": "Nel [rack modulare|/manuel/modulaire], aggiungi un modulo ADDITIVO e scegli il timbro nel suo display. Prima deve essere salvato in I miei suoni."
+        }
+      ]
+    },
+    {
+      "id": "analogique-modulaire",
+      "title": "Dall’analogico al modulare",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Il modulo ANALOG IN porta il suono del synth analogico nel rack. Per provarlo, scegli il preset {synthe.presetsModulaires.fx.nom} nel modulare, torna all’analogico e suona: il suono passa per un’eco e un riverbero."
+        },
+        {
+          "type": "note",
+          "text": "Questo collegamento vale solo nel synth. Una patch del rack fatta con ANALOG IN resta muta nello spartito: lì il synth analogico non suona accanto a lei."
+        }
+      ]
+    },
+    {
+      "id": "vers-partition",
+      "title": "Da un suono allo Spartito",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Nel Timbro o nel Synth, clicca {synthe.bibliotheque.enregistrer} e dai un nome al suono.",
+            "Apri lo [Spartito|/partition].",
+            "Sotto {partition.clavier.titre}, scegli il tuo suono in {partition.son.mesSons}",
+            "Se vuoi, scegline un altro per la mano sinistra."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Lo spartito ricorda questa scelta. Se poi ritocchi il suono e clicchi {synthe.bibliotheque.mettreAJour}, lo spartito suonerà la nuova versione."
+        },
+        {
+          "type": "note",
+          "text": "I suoni con un attacco lungo, come i tappeti, si adattano male ai brani veloci: la nota finisce prima di essere davvero cominciata."
+        }
+      ]
+    },
+    {
+      "id": "mes-sons",
+      "title": "Mettere in ordine i suoni",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "La pagina [I miei suoni|/sons] li riunisce tutti."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{sons.ecouter}",
+              "text": "Fa sentire il suono, per riconoscerlo."
+            },
+            {
+              "name": "{sons.renommer}",
+              "text": "Cambia il suo nome. Gli spartiti che lo usano lo ritrovano."
+            },
+            {
+              "name": "{sons.supprimer}",
+              "text": "Lo cancella definitivamente. Gli spartiti che lo usavano suonano allora con lo strumento della pagina."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autre-appareil",
+      "title": "Passare un suono a un altro dispositivo",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "In [I miei suoni|/sons], clicca {sons.exporter} accanto al suono, o {sons.exporterTout}.",
+            "Invia il file all’altro dispositivo, per e-mail o con una chiavetta.",
+            "Sull’altro dispositivo, apri I miei suoni, clicca {sons.importer} e scegli il file."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Se il suono c’è già, viene conservata la versione più recente."
+        },
+        {
+          "type": "note",
+          "text": "Uno spartito condiviso non porta con sé i suoi suoni. Esporta anche quelli: una volta importati, lo spartito li ritrova da solo."
+        }
+      ]
+    },
+    {
+      "id": "copies",
+      "title": "Copia o collegamento",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Una domanda ricorre spesso: se modifico un timbro, che cosa cambia altrove?"
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Nello spartito",
+              "text": "Il suono è collegato. Un aggiornamento si sente subito."
+            },
+            {
+              "name": "In una patch del synth",
+              "text": "Il timbro è copiato. La patch non cambia finché non scegli di nuovo il timbro."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Se qualcosa non va",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Il mio suono non è nell’elenco",
+              "text": "Non è ancora salvato, o lo è in un altro browser."
+            },
+            {
+              "name": "L’importazione viene rifiutata",
+              "text": "Il file deve essere un’esportazione di suoni di CCMusic (.ccmusic.json). Se viene da una versione più recente, ricarica la pagina per aggiornare il sito."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

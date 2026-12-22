@@ -465,6 +465,29 @@ table.data {
   }
 }
 
+/* Page « Manuel » : le texte seul, en clair. */
+@media print {
+  :root:has(app-manuel) {
+    --bg: #fff;
+    --surface: #fff;
+    --surface2: #f3f3f3;
+    --line: #bbb;
+    --ink: #111;
+    --ink2: #555;
+    --accentInk: #0a4fb5;
+    --accentSoft: #eaf1fd;
+
+    .coque {
+      display: block;
+    }
+    .menu,
+    .barre-mobile,
+    .update-banner {
+      display: none;
+    }
+  }
+}
+
 /* ---------- Coque ---------- */
 .update-banner.echantillons {
   bottom: 72px;

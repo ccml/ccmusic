@@ -1,0 +1,197 @@
+{
+  "intro": "The looper records what you play, repeats it in a loop, and lets you play over it. Layer by layer, you build a piece all by yourself. It is in the synth’s control bar.",
+  "sections": [
+    {
+      "id": "premiere-boucle",
+      "title": "First loop in a minute",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Click {synthe.allumer} and choose a sound.",
+            "Click {synthe.looper.rec} and play a few notes.",
+            "Click {synthe.looper.rec} again: the loop closes and plays at once.",
+            "Click + {synthe.looper.couche}, then {synthe.looper.rec}, and play over it.",
+            "One last click on {synthe.looper.rec} ends the layer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commandes",
+      "title": "The controls",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "● {synthe.looper.rec}",
+              "text": "Starts a take, then ends it. For a first loop, a layer you have prepared or a new loop."
+            },
+            {
+              "name": "+ {synthe.looper.couche}",
+              "text": "Prepares a layer on top of the loop. Nothing is recorded until {synthe.looper.rec}. A second click cancels."
+            },
+            {
+              "name": "▶ and ■",
+              "text": "Plays or stops the loop, without erasing anything."
+            },
+            {
+              "name": "↶",
+              "text": "Removes the last layer. If only the base loop is left, it is erased."
+            },
+            {
+              "name": "✕",
+              "text": "Erases the loop and all its layers."
+            },
+            {
+              "name": "⋯",
+              "text": "Opens the settings: tempo, audio input, volume, MIDI pads."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "On an existing loop, {synthe.looper.rec} alone erases everything and starts again. To add without losing anything, always click + {synthe.looper.couche} first."
+        },
+        {
+          "type": "text",
+          "text": "The number after × is the number of layers. A loop lasts 60 seconds at most."
+        }
+      ]
+    },
+    {
+      "id": "en-mesure",
+      "title": "Stay in time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The hardest part is ending the take at the right moment. The looper helps you: it rounds the first take to the tempo you have chosen. The layers that follow have the same length."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.looper.tempo}",
+              "text": "In beats per minute. {synthe.looper.seq} uses the tempo of the sequencer in the modular rack."
+            },
+            {
+              "name": "{synthe.looper.calerSur}",
+              "text": "The unit used for rounding: a beat, or one, two or four bars. {synthe.looper.grilles.free} rounds nothing."
+            },
+            {
+              "name": "{synthe.looper.mesure}",
+              "text": "The number of beats per bar, from 2 to 7."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "If you stop too early, the take continues to the end of the bar. Too late, and the excess is cut."
+        },
+        {
+          "type": "note",
+          "text": "The looper has no metronome. To keep time, let the [rack sequencer|/manuel/modulaire] play, and use its tempo with {synthe.looper.seq}. The loop records both synths: what the sequencer plays will be in it."
+        }
+      ]
+    },
+    {
+      "id": "couches",
+      "title": "Work in layers",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Change the sound between two layers: what is recorded no longer moves.",
+            "Switch from analog to modular whenever you like, the loop carries on.",
+            "Start with the rhythm or the bass, then the chords, then the melody.",
+            "A layer went wrong? ↶ removes it, and the previous one comes back intact."
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.looper.volume}",
+              "text": "The volume of the loop alone. Lower it to hear yourself play better."
+            },
+            {
+              "name": "{synthe.looper.feedback}",
+              "text": "What remains of the older layers when you add one. At 100%, everything is kept. Below that, they fade little by little, and the loop evolves."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entree-audio",
+      "title": "Record a voice or an instrument",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open ⋯ and click {synthe.looper.activerEntree}.",
+            "Accept the request for access to the microphone.",
+            "Choose the input if you have several, then set {synthe.looper.gainEntree}. The IN label warns you when the sound clips.",
+            "Record as usual."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Without headphones, the microphone also picks up the loop coming from the speakers. And if {synthe.looper.ecouterEntree} is ticked, a loud howl can start. Wear headphones."
+        },
+        {
+          "type": "text",
+          "text": "If your voice comes in late against the loop, increase {synthe.looper.latence}. If it comes in early, decrease it."
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "title": "Control the looper with MIDI pads",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In ⋯, under {synthe.looper.pads}, click {synthe.midi.learn} next to a command, then hit the pad you want. A key or a pedal works too. That way your hands stay on the instrument."
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "title": "What the looper does not keep",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "The loop lives in the page’s memory. Reloading or closing the page erases it, and the looper has no export. The tempo, the volumes and the pads are remembered."
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "If something goes wrong",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{synthe.looper.rec} is greyed out",
+              "text": "The synths are not powered on: click {synthe.allumer}."
+            },
+            {
+              "name": "The loop is too long or too short",
+              "text": "Check the tempo and {synthe.looper.calerSur}, or choose {synthe.looper.grilles.free}."
+            },
+            {
+              "name": "A silence at the start of the loop",
+              "text": "The take begins as soon as you click. Play your first note as you click, or use a pad."
+            },
+            {
+              "name": "The microphone is refused",
+              "text": "Check the permission in the site settings, then in the computer’s settings."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

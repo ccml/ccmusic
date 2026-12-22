@@ -167,7 +167,7 @@ export function versMusicXml(p: Partition): string {
   l.push(`  <work><work-title>${echapper(p.titre)}</work-title></work>`);
   l.push('  <identification>');
   if (p.auteur) l.push(`    <creator type="composer">${echapper(p.auteur)}</creator>`);
-  l.push('    <encoding><software>MyPianoTool</software></encoding>');
+  l.push('    <encoding><software>CCMusic</software></encoding>');
   l.push('  </identification>');
   l.push('  <part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>');
   l.push('  <part id="P1">');

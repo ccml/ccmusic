@@ -213,6 +213,7 @@
             }
 
             <button type="button" class="chip" (click)="ouvrirPartage()">{{ 'partition.doc.partager' | translate }}</button>
+            <app-manual-button chapter="partition" />
         </div>
 
         <div class="etat-row">
@@ -543,7 +544,7 @@
 -->
 <app-pt-impression #impression [partition]="partition()" [titre]="partition().titre"
                    [sousTitre]="sousTitreImpression()" [auteur]="partition().auteur"
-                   [mention]="'MyPianoTool'"
+                   [mention]="'CCMusic'"
                    [motPage]="'partition.impr.page' | translate"
                    [motMesures]="'partition.impr.mesures' | translate"
                    [format]="pdfFormat()" [orientation]="pdfOrientation()"
@@ -1154,6 +1155,29 @@
   En dessous, les destinations — ici, ou un format précis. « Exporter » n'existe plus : exporter,
   c'est enregistrer dans un format.
 -->
+<!-- Travail non enregistré : que faire avant de le remplacer ou de quitter la page ? -->
+<ng-template #tplNonEnregistre let-modal>
+    <div class="modal-header">
+        <h2 class="modal-title">{{ 'partition.quitter.titre' | translate }}</h2>
+        <button type="button" class="btn-close" [attr.aria-label]="'partition.ouvrir.fermer' | translate"
+                (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body">
+        <p class="mb-3">{{ 'partition.quitter.texte' | translate: { titre: partition().titre } }}</p>
+        <div class="chips">
+            <button type="button" class="chip on" ngbAutofocus (click)="modal.close('enregistrer')">
+                {{ 'partition.doc.enregistrer' | translate }}
+            </button>
+            <button type="button" class="chip" (click)="modal.close('abandonner')">
+                {{ 'partition.quitter.abandonner' | translate }}
+            </button>
+            <button type="button" class="chip" (click)="modal.dismiss()">
+                {{ 'partition.texte.annuler' | translate }}
+            </button>
+        </div>
+    </div>
+</ng-template>
+
 <ng-template #tplEnregistrer let-modal>
     <div class="modal-header">
         <div>

@@ -1,0 +1,390 @@
+{
+  "intro": "A modular synth is a box of parts. Each module does just one thing; it is your cables that decide the sound. Here, everything is virtual: nothing can break, so experiment.",
+  "sections": [
+    {
+      "id": "premier-son",
+      "title": "First sound in a minute",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Click {synthe.allumer}.",
+            "Play a note: the starting patch is already wired.",
+            "Turn CUTOFF on the VCF module while the note is sounding.",
+            "Choose {synthe.presetsModulaires.berlin.nom} from the {synthe.rack.presetOption} list: the rack plays by itself.",
+            "Follow the cables from one module to the next, and turn one knob at a time to hear what it does."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Choosing a preset, {synthe.rack.patchDefaut} or {synthe.rack.vider} replaces the rack without asking, and this cannot be undone. First save what you want to keep."
+        }
+      ]
+    },
+    {
+      "id": "gestes",
+      "title": "Patch and arrange",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Plug in a cable",
+              "text": "Drag from an output to an input. One output can feed several inputs. An input takes only one cable: a new one replaces the old one. To bring several sounds together, use a MIXER."
+            },
+            {
+              "name": "Move or remove a cable",
+              "text": "Grab it by its input. Drop it on another input, or let go of it in empty space to remove it."
+            },
+            {
+              "name": "Add a module",
+              "text": "Choose it from the {synthe.rack.ajouterOption} list. The cross in its title removes it, along with its cables."
+            },
+            {
+              "name": "Move a module",
+              "text": "Drag it by its title. The order of the modules does not change the sound: only the cables count."
+            },
+            {
+              "name": "See the whole rack",
+              "text": "The − and + buttons change the zoom, {synthe.rack.ajuster} fits it to the width of the screen."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The knobs turn like those of the [analog synth|/manuel/analogique]: drag vertically, Shift for fine control, double-click for the default value. MIDI Learn, however, exists only on the analog synth."
+        },
+        {
+          "type": "text",
+          "text": "The rack is remembered in this browser: you will find it just as it was on your next visit."
+        }
+      ]
+    },
+    {
+      "id": "signaux",
+      "title": "The four kinds of signal",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Everything that travels through a cable is a signal. Its colour tells you what it is for."
+        },
+        {
+          "type": "figure",
+          "id": "signals",
+          "caption": "The colour of the jacks and cables.",
+          "legend": [
+            "Orange: audio, the sound itself.",
+            "Purple: pitch, labelled V/OCT. One step up, one octave higher.",
+            "Yellow: the gate, open or closed. It says when the note starts and when it ends.",
+            "Turquoise: modulation, labelled CV. It makes a control move."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Nothing stops you from connecting two different colours, and that is often where the surprises come from. A square LFO sent to a gate triggers notes at regular intervals."
+        }
+      ]
+    },
+    {
+      "id": "montage-son",
+      "title": "Patch 1: a first sound",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The basic patch of almost every synth: a source, a filter, an amplifier, an envelope."
+        },
+        {
+          "type": "figure",
+          "id": "basic-patch",
+          "caption": "MIDI → CV says which note to play, ADSR gives it its shape."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Click {synthe.rack.vider}, then add MIDI → CV, VCO, VCF, VCA, ADSR and OUTPUT.",
+            "Pitch: V/OCT on MIDI → CV to V/OCT on the VCO.",
+            "Sound: OUT on the VCO to IN on the VCF, OUT on the VCF to IN on the VCA, OUT on the VCA to L on OUTPUT.",
+            "Trigger: GATE on MIDI → CV to GATE on the ADSR.",
+            "Shape: ENV on the ADSR to CV on the VCA. Play: you have a synth.",
+            "Add a second cable from ENV to CV on the VCF: the filter now opens on every note."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "montage-vibrato",
+      "title": "Patch 2: a vibrato",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Start from patch 1."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Add an LFO.",
+            "Connect its BI output to the FM input of the VCO.",
+            "Set FM AMT on the VCO to about 0.02 and RATE on the LFO to about 5 Hz.",
+            "Raise FM AMT little by little: the vibrato turns into a siren."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Then move the cable from FM to CV on the VCF: the same movement now sweeps the filter."
+        }
+      ]
+    },
+    {
+      "id": "montage-sequence",
+      "title": "Patch 3: a sequence that plays by itself",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Start from patch 1 again."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Add a SEQUENCER.",
+            "Connect its V/OCT to that of the VCO, and its GATE to that of the ADSR. They replace the cables coming from MIDI → CV.",
+            "Turn the STEP knobs to write the melody, one per step.",
+            "Touch the light of a step to mute it.",
+            "Lower SUSTAIN on the ADSR to 0 and DECAY to about 200 ms: each note becomes short."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "The sequencer has no stop button. To silence it, remove the cable from its GATE output."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "The modules: sources",
+      "blocks": [
+        {
+          "type": "module",
+          "of": "midi",
+          "text": "Translates what you play, on the on-screen, computer or MIDI keyboard. Without it, the rack does not hear your notes. VEL follows how hard you strike, MOD the modulation wheel.",
+          "settings": {
+            "voices": "How many notes at once. With 1, the synth becomes monophonic: the last note wins, ideal for a bass or a solo.",
+            "bend": "The range of the pitch wheel, in semitones."
+          }
+        },
+        {
+          "type": "module",
+          "of": "vco",
+          "text": "The oscillator. With no cable in V/OCT, it always holds the same note.",
+          "settings": {
+            "wave": "The [waveform|onde], from the purest (SIN) to the richest (SAW).",
+            "octave": "Shifts by whole octaves.",
+            "fine": "Detunes, in hundredths of a semitone.",
+            "fm": "The amount of what arrives in FM. Very low for a vibrato, high for bell sounds with a second VCO."
+          }
+        },
+        {
+          "type": "module",
+          "of": "noise",
+          "text": "[Noise|bruit], for wind, waves or percussion.",
+          "settings": {
+            "color": "WHITE is bright, like a rush of air. PINK is duller, like rain.",
+            "level": "Its strength."
+          }
+        },
+        {
+          "type": "module",
+          "of": "additive",
+          "text": "Plays a [timbre|timbre] made on the [Timbre|/timbre] page, with its envelopes and noises. Choose it in the display. It needs V/OCT and GATE. If VEL is not connected, every note has the same strength.",
+          "settings": {
+            "octave": "Shifts by whole octaves.",
+            "level": "Its strength."
+          }
+        },
+        {
+          "type": "module",
+          "of": "analog",
+          "text": "Brings the [analog synth|/synthe/analogique] into the rack, to run it through a filter or an echo. As soon as it is patched, the analog synth no longer comes out directly.",
+          "settings": {
+            "level": "Its strength on entering the rack."
+          }
+        }
+      ]
+    },
+    {
+      "id": "traitement",
+      "title": "The modules: shaping the sound",
+      "blocks": [
+        {
+          "type": "module",
+          "of": "vcf",
+          "text": "The filter. It holds back some of the frequencies. The KEY input takes V/OCT: the filter then follows the note, and high notes stay as bright as low ones.",
+          "settings": {
+            "type": "LP keeps the lows, HP keeps the highs, BP keeps a band in the middle.",
+            "cutoff": "The frequency where it starts to act.",
+            "resonance": "Boosts the frequencies around CUTOFF. Raise it gently.",
+            "cvAmount": "The effect of what arrives in CV. To the right of centre, it opens the filter; to the left, it closes it."
+          }
+        },
+        {
+          "type": "module",
+          "of": "vca",
+          "text": "The amplifier: a door that you open with CV.",
+          "settings": {
+            "gain": "The basic opening. At 0, nothing passes until CV opens it: that is what you want with an ADSR.",
+            "cvAmount": "The effect of what arrives in CV."
+          }
+        },
+        {
+          "type": "module",
+          "of": "mixer",
+          "text": "Combines up to four signals into one.",
+          "settings": {
+            "level": "The level of each input.",
+            "master": "The level of the mix."
+          }
+        },
+        {
+          "type": "module",
+          "of": "delay",
+          "text": "An echo.",
+          "settings": {
+            "time": "The time between two repeats.",
+            "feedback": "How many times the echo repeats. Very high, it hardly ever dies away.",
+            "mix": "How much echo you hear. At 0, only the original sound."
+          }
+        },
+        {
+          "type": "module",
+          "of": "reverb",
+          "text": "The diffuse echo of a room or a cathedral.",
+          "settings": {
+            "size": "The length of the reverberation.",
+            "mix": "How much of it is in the sound."
+          }
+        },
+        {
+          "type": "module",
+          "of": "output",
+          "text": "The speakers. Without it, the rack is silent. A single cable in L is enough: it then comes out on both sides.",
+          "settings": {
+            "volume": "The volume of the rack."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mouvement",
+      "title": "The modules: adding movement",
+      "blocks": [
+        {
+          "type": "module",
+          "of": "adsr",
+          "text": "An [envelope|enveloppe], triggered by a gate. It makes no sound itself: it opens a VCA, a VCF or any other CV.",
+          "settings": {
+            "attack": "The rise time.",
+            "decay": "The time to fall to SUSTAIN.",
+            "sustain": "The level held while the gate is open.",
+            "release": "The time to die away once the gate has closed."
+          }
+        },
+        {
+          "type": "module",
+          "of": "lfo",
+          "text": "A slow, regular movement. BI swings either side of zero: use it for a vibrato. UNI stays positive: use it to open a VCA or a filter.",
+          "settings": {
+            "wave": "The shape of the movement. SQR also works as a clock.",
+            "rate": "The speed.",
+            "level": "The amount."
+          }
+        },
+        {
+          "type": "module",
+          "of": "seq",
+          "text": "Plays eight notes in a loop. A cable in CLOCK replaces its tempo: each pulse moves on one step. A pulse in RESET goes back to the first step.",
+          "settings": {
+            "step": "The note of the step, in semitones around middle C.",
+            "tempo": "The speed, at two steps per beat.",
+            "gate": "The length of each note, as a fraction of the step. Short is staccato; long is legato.",
+            "length": "The number of steps played before starting again."
+          }
+        },
+        {
+          "type": "module",
+          "of": "sh",
+          "text": "Takes the value of IN at each TRIG pulse, and holds it until the next one. If IN is empty, it picks at random. Send its output to the V/OCT of a VCO: you get the computer from old films.",
+          "settings": {
+            "level": "The range of the values."
+          }
+        },
+        {
+          "type": "module",
+          "of": "scope",
+          "text": "Draws the signal it receives. It does not change the sound: plug it in anywhere to understand what is going on. Drag its edge to change its width.",
+          "settings": {
+            "time": "The length of time shown on the screen.",
+            "scale": "The vertical magnification."
+          }
+        }
+      ]
+    },
+    {
+      "id": "voix",
+      "title": "Several notes at once",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A number after × in a module’s title shows how many notes it plays together. It comes from VOICES, on MIDI → CV, and is passed from module to module through the cables."
+        },
+        {
+          "type": "text",
+          "text": "The sequencer, the effects and the output have only one voice: the notes are mixed there. So place the ADSRs, VCFs and VCAs before DELAY and REVERB, otherwise all the notes would share the same envelope."
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "title": "Keep a patch",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Click {synthe.bibliotheque.enregistrer} next to {synthe.bibliotheque.mesSons}. You will find the patch in [My sounds|/sons], and the score can play it, as long as it contains a MIDI → CV module to receive the notes."
+        },
+        {
+          "type": "text",
+          "text": "The timbre in an ADDITIVE module is copied into the patch. If you later change that timbre on the Timbre page, choose it again in the display."
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "If something goes wrong",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "No sound",
+              "text": "Follow the cables back from OUTPUT. A VCA with GAIN at 0 needs an ADSR in CV, and the ADSR needs a cable in GATE."
+            },
+            {
+              "name": "A continuous sound, without playing",
+              "text": "The GAIN of a VCA is open, or a VCO goes straight to the output."
+            },
+            {
+              "name": "Every key gives the same note",
+              "text": "The V/OCT cable between MIDI → CV and the VCO is missing."
+            },
+            {
+              "name": "The analog synth has gone silent",
+              "text": "Its ANALOG IN module is patched in the rack. Remove that cable, or take it all the way to OUTPUT."
+            },
+            {
+              "name": "The patch is too tangled",
+              "text": "{synthe.rack.patchDefaut} reloads the starting patch."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

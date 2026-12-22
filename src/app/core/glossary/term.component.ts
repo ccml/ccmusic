@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { GLOSSARY, TermKey } from '../core/lessons/glossary';
+import { GLOSSARY, TermKey } from './glossary';
 
 let count = 0;
 

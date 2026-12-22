@@ -3,7 +3,7 @@ import { SAMPLE_RATE, createTimbre, loadProcessor } from '../audio/additive-proc
 import { detectPitch } from '../dsp/pitch';
 import { Timbre, parseTimbre } from '../timbre/timbre';
 import { LESSONS } from './lessons';
-import { parseRichText } from './rich-text';
+import { parseRichText } from '../../../../core/glossary/rich-text';
 import en from '../../../../../../public/i18n/en.json';
 import fr from '../../../../../../public/i18n/fr.json';
 import italian from '../../../../../../public/i18n/it.json';

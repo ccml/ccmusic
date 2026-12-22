@@ -19,6 +19,8 @@ import { AppUpdateService } from './core/pwa/app-update.service';
 import { OfflineSamplesService } from './core/pwa/offline-samples.service';
 import { LanguageService } from './core/i18n/language.service';
 import { numberFormat } from './core/i18n/number-format';
+import { ManualPanelComponent } from './core/manual/manual-panel.component';
+import { ManualService } from './core/manual/manual.service';
 import { BoutonClavierMidiComponent } from './core/ui/clavier-midi/bouton-clavier-midi.component';
 
 interface Page {
@@ -46,6 +48,7 @@ const CLE_REPLIE = 'ccmusic.menu.replie';
     TranslatePipe,
     LanguagePickerComponent,
     BoutonClavierMidiComponent,
+    ManualPanelComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
@@ -56,6 +59,7 @@ export class App {
   protected readonly update = inject(AppUpdateService);
   /** Application installée : les échantillons d'instruments se téléchargent pour le hors ligne. */
   protected readonly echantillons = inject(OfflineSamplesService);
+  protected readonly manuel = inject(ManualService);
   private readonly langue = inject(LanguageService);
   protected readonly pourcentEchantillons = computed(() => {
     const s = this.echantillons.status();
@@ -88,7 +92,12 @@ export class App {
         { path: '/theorie/lecons', label: 'menu.solfege' },
       ],
     },
-    { path: '/timbre', label: 'menu.timbre', icone: 'M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0', pages: [] },
+    {
+      path: '/timbre',
+      label: 'menu.timbre',
+      icone: 'M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0',
+      pages: [],
+    },
     {
       path: '/synthe',
       label: 'menu.synthe',
@@ -104,7 +113,18 @@ export class App {
       icone: 'M3 6h18M3 10h18M3 14h18M3 18h18M15 18V6',
       pages: [],
     },
-    { path: '/sons', label: 'menu.sons', icone: 'M4 4h6v16H4zM14 4l6 1.5-3.5 15-6-1.5z', pages: [] },
+    {
+      path: '/sons',
+      label: 'menu.sons',
+      icone: 'M4 4h6v16H4zM14 4l6 1.5-3.5 15-6-1.5z',
+      pages: [],
+    },
+    {
+      path: '/manuel',
+      label: 'menu.manuel',
+      icone: 'M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14',
+      pages: [],
+    },
     // « Pratique » n'est pas au menu : pages cachées, joignables par leur adresse seulement.
   ];
 

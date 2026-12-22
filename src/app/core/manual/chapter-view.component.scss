@@ -1,0 +1,140 @@
+// Les mots du lexique (core/glossary) attendent les couleurs de l'éditeur de timbre.
+:host {
+  --text: var(--ink);
+  --muted: var(--ink2);
+  --panel: var(--surface2);
+
+  display: block;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+nav {
+  margin-bottom: 24px;
+
+  ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  summary {
+    padding: 6px 0;
+    cursor: pointer;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+}
+
+p,
+ul,
+ol,
+dl,
+figure {
+  margin: 0 0 14px;
+}
+
+.intro {
+  font-size: 17px;
+}
+
+section {
+  margin-top: 36px;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  scroll-margin-top: calc(var(--entete-h, 0px) + 16px);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+article ul,
+article ol {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 12px;
+  color: color-mix(in srgb, var(--ink) 82%, var(--bg));
+}
+
+.note,
+.untranslated {
+  padding: 10px 14px;
+  background: var(--accentSoft);
+  border-radius: 8px;
+}
+
+pre {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--surface2);
+  border-radius: 8px;
+}
+
+figcaption {
+  margin: 8px 0 12px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+:host(.wide) {
+  @media (min-width: 1100px) {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 680px);
+    gap: 48px;
+
+    nav {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+    }
+  }
+}
+
+@media print {
+  nav {
+    display: none;
+  }
+
+  :host(.wide) {
+    display: block;
+  }
+
+  h2 {
+    break-after: avoid;
+  }
+
+  figure,
+  li,
+  dd {
+    break-inside: avoid;
+  }
+}

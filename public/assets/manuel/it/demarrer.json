@@ -1,0 +1,189 @@
+{
+  "intro": "CCMusic riunisce ciò che serve per capire la musica, creare suoni, suonarli e scrivere spartiti. Tutto avviene nel browser, senza account. Questo capitolo spiega ciò che vale per tutto il sito.",
+  "sections": [
+    {
+      "id": "ou-aller",
+      "title": "Dove andare per fare cosa",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "{menu.theorie}",
+              "text": "Le note, le scale e gli accordi, su una tastiera da ascoltare."
+            },
+            {
+              "name": "{menu.timbre}",
+              "text": "Vedere di che cosa è fatto un suono e crearne uno. [Leggi il capitolo Timbro|/manuel/timbre]."
+            },
+            {
+              "name": "{menu.synthe}",
+              "text": "Due sintetizzatori e un looper. L’[analogico|/manuel/analogique] è pronto da suonare; il [modulare|/manuel/modulaire] si collega da sé, cavo per cavo. Il [looper|/manuel/looper] li registra entrambi in loop."
+            },
+            {
+              "name": "{menu.partition}",
+              "text": "Scrivere, aprire, ascoltare e stampare uno spartito. [Leggi il capitolo Spartito|/manuel/partition]."
+            },
+            {
+              "name": "{menu.sons}",
+              "text": "I suoni che hai salvato. [Scopri come passano da una pagina all’altra|/manuel/circuler]."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Su ogni strumento, il pulsante «?» apre le istruzioni accanto allo strumento. Il tasto Esc le chiude."
+        }
+      ]
+    },
+    {
+      "id": "premier-son",
+      "title": "Sentire un primo suono",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Un browser non emette alcun suono finché non hai fatto qualcosa nella pagina: basta un clic."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Apri la pagina [Timbro|/timbre].",
+            "Clicca un tasto della tastiera, in fondo alla pagina.",
+            "Senti una nota: è tutto pronto."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Nel synth bisogna prima cliccare {synthe.allumer}."
+        }
+      ]
+    },
+    {
+      "id": "clavier-ordinateur",
+      "title": "Suonare con la tastiera del computer",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Suona nel Timbro e nel Synth. Conta la posizione dei tasti, non la lettera stampata: la disposizione è la stessa sulle tastiere QWERTY e AZERTY."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Fila di lettere in basso",
+              "text": "I tasti bianchi di un’ottava, dal do al si. Su una tastiera QWERTY: Z X C V B N M."
+            },
+            {
+              "name": "Fila di lettere in alto",
+              "text": "L’ottava successiva, a partire dalla Q su una tastiera QWERTY."
+            },
+            {
+              "name": "Le file appena sopra",
+              "text": "I tasti neri, disposti come su un pianoforte."
+            },
+            {
+              "name": "Frecce sinistra e destra",
+              "text": "Un’ottava più in basso, un’ottava più in alto."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Alcune tastiere di computer non trasmettono tre o quattro tasti alla volta. Se in un accordo manca una nota, prova altri tasti, o una tastiera MIDI."
+        }
+      ]
+    },
+    {
+      "id": "clavier-midi",
+      "title": "Collegare una tastiera MIDI",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Collega la tastiera al computer e accendila.",
+            "Clicca {midi.activer} nel menu.",
+            "Accetta la richiesta del browser.",
+            "Suona: la nota si sente e si illumina sullo schermo."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Serve Chrome, Edge o Firefox: Safari non gestisce le tastiere MIDI. Se hai rifiutato la richiesta per errore, autorizza il MIDI nelle impostazioni del sito, a sinistra dell’indirizzo, poi clicca di nuovo."
+        }
+      ]
+    },
+    {
+      "id": "langue",
+      "title": "Cambiare lingua e comprimere il menu",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Il sito esiste in francese, in inglese e in italiano. La scelta è nel menu e viene ricordata da una visita all’altra.",
+            "I nomi delle note seguono la lingua. Solo i tasti delle tastiere mantengono ovunque le lettere internazionali: C per do, D per re, e così via.",
+            "{menu.replier} riduce il menu alle sue icone e lascia più spazio allo strumento."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hors-ligne",
+      "title": "Installare il sito e suonare offline",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Puoi installare CCMusic come un’applicazione, dal menu del browser o dall’icona di installazione vicino all’indirizzo. Su iPhone e iPad, tocca Condividi, poi «Aggiungi alla schermata Home»."
+        },
+        {
+          "type": "text",
+          "text": "Una volta installato, scarica gli strumenti campionati, circa 23 MB. Un messaggio ti avvisa quando sono disponibili offline. In una semplice scheda, ogni strumento viene scaricato solo quando lo scegli."
+        },
+        {
+          "type": "note",
+          "text": "Due funzioni hanno sempre bisogno di Internet: riconoscere la foto di uno spartito, e condividere uno spartito con un codice di quattro cifre."
+        }
+      ]
+    },
+    {
+      "id": "sauvegarde",
+      "title": "Dove si trova il tuo lavoro",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "I tuoi suoni e i tuoi spartiti sono salvati in questo browser, su questo dispositivo. Niente viene inviato altrove, tranne quando fai riconoscere o condividi uno spartito."
+        },
+        {
+          "type": "note",
+          "text": "Cancellare i dati del sito cancella anche i tuoi suoni e i tuoi spartiti. Conserva una copia di ciò che conta: {sons.exporterTout} in [I miei suoni|/sons], e il salvataggio in un file nello [Spartito|/partition]."
+        }
+      ]
+    },
+    {
+      "id": "problemes",
+      "title": "Se qualcosa non va",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            {
+              "name": "Nessun suono",
+              "text": "Controlla il volume del dispositivo, quello della pagina e l’uscita audio scelta. Su un telefono, controlla anche la modalità silenziosa. Poi clicca una volta nella pagina."
+            },
+            {
+              "name": "Il suono arriva in ritardo",
+              "text": "Le cuffie Bluetooth aggiungono un ritardo che il sito non può eliminare. Meglio delle cuffie con filo."
+            },
+            {
+              "name": "Il suono gracchia",
+              "text": "Chiudi le altre schede e suona meno note alla volta."
+            },
+            {
+              "name": "Viene annunciata una nuova versione",
+              "text": "Salva il tuo lavoro, poi clicca {maj.recharger}."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
